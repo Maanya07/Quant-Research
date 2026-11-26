@@ -28,6 +28,9 @@ SHY: 2015-01-02 to 2026-11-18, 2966 days, 101 events
 SHYG: 2015-01-02 to 2026-11-18, 2966 days, 75 events
    duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
    worst discount: -1.59% on 2020-03-20 | event cutoff: -0.12%
+SUB: 2015-01-02 to 2026-11-18, 2966 days, 56 events
+   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
+   worst discount: -5.90% on 2020-03-19 | event cutoff: -0.09%
 TLT: 2015-01-02 to 2026-11-18, 2966 days, 88 events
    duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
    worst discount: -4.98% on 2020-03-11 | event cutoff: -0.16%

@@ -37,7 +37,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-TICKERS = ["SHY", "IEF", "TLT", "LQD", "IGSB", "HYG", "SHYG", "MUB", "EMB"]
+TICKERS = ["SHY", "IEF", "TLT", "LQD", "IGSB", "HYG", "SHYG", "MUB", "EMB", "SUB"]
 START = "2015-01-01"
 EVENT_PCT = 0.05   # "large discount" = bottom 5% of a fund's own discount history
 MIN_GAP = 5        # events at least 5 trading days apart
@@ -366,6 +366,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         nav = load_ishares_nav(nav_path)
         nav = nav[nav["date"] >= pd.Timestamp(args.start)]
+        nav = nav[nav["date"] <= pd.Timestamp("2026-11-18")]
         close, divs = fetch_prices(t, args.start, price_dir, args.offline)
 
         n_close = len(close)
