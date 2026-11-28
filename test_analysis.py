@@ -1,0 +1,216 @@
+"""Tests for analysis.py. Run with:  python -m unittest -v test_analysis
+
+The outcome tests use tiny panels whose answers can be written down by hand: an event at
+session 5 with a 2% discount (close 98, NAV 100) followed by five sessions of a chosen path.
+"""
+
+import math
+import unittest
+
+import numpy as np
+import pandas as pd
+
+import analysis as A
+
+LN98 = math.log(0.98)
+
+
+def fund(closes, navs, divs=None, ticker="LQD", category="Investment grade", event_pos=5,
+         start="2021-03-01"):
+    n = len(closes)
+    df = pd.DataFrame({"ticker": ticker, "category": category,
+                       "date": pd.bdate_range(start, periods=n),
+                       "close": np.asarray(closes, float), "nav": np.asarray(navs, float),
+                       "div": np.zeros(n) if divs is None else np.asarray(divs, float)})
+    df["discount"] = df["close"] / df["nav"] - 1
+    df["log_gap"] = np.log(df["close"] / df["nav"])
+    df["event"] = False
+    df["event_q5"] = False
+    if event_pos is not None:
+        df.loc[event_pos, "event"] = True
+    return df
+
+
+def outcome(closes_after, navs_after, divs_after=None):
+    """Event at session 5 (close 98, NAV 100, flat before); return the h=1..5 event row."""
+    closes = [98.0] * 6 + list(closes_after)
+    navs = [100.0] * 6 + list(navs_after)
+    divs = [0.0] * 6 + list(divs_after if divs_after is not None else [0.0] * len(closes_after))
+    rp = A.add_returns(fund(closes, navs, divs))
+    return A.event_table(rp, "event").iloc[0]
+
+
+class TestKnownOutcomes(unittest.TestCase):
+    def test_price_only_convergence(self):
+        e = outcome([100] * 5, [100] * 5)
+        self.assertAlmostEqual(e["RP_5"], math.log(100 / 98))
+        self.assertAlmostEqual(e["RN_5"], 0.0)
+        self.assertAlmostEqual(e["dg_5"], -LN98)
+        self.assertAlmostEqual(e["price_share_5"], 1.0)
+        self.assertAlmostEqual(e["nav_share_5"], 0.0)
+        self.assertEqual(e["group_5"], "narrowed")
+
+    def test_nav_only_convergence(self):
+        e = outcome([98] * 5, [98] * 5)
+        self.assertAlmostEqual(e["RP_5"], 0.0)
+        self.assertAlmostEqual(e["RN_5"], LN98)
+        self.assertAlmostEqual(e["price_share_5"], 0.0)
+        self.assertAlmostEqual(e["nav_share_5"], 1.0)
+        self.assertEqual(e["group_5"], "narrowed")
+
+    def test_mixed_movement(self):
+        e = outcome([99] * 5, [99] * 5)
+        self.assertAlmostEqual(e["price_share_5"], math.log(99 / 98) / -LN98)
+        self.assertAlmostEqual(e["nav_share_5"], -math.log(0.99) / -LN98)
+        self.assertAlmostEqual(e["price_share_5"] + e["nav_share_5"], 1.0)   # no distribution
+
+    def test_widening_gap(self):
+        e = outcome([97] * 5, [100] * 5)
+        self.assertLess(e["dg_5"], 0)
+        self.assertEqual(e["group_5"], "widened")
+
+    def test_distribution_without_economic_return(self):
+        # Session 6 goes ex a $1 distribution; price and NAV fall by exactly the cash paid.
+        e = outcome([97] * 5, [99] * 5, [1.0, 0, 0, 0, 0])
+        self.assertAlmostEqual(e["RP_1"], 0.0, places=12)     # total returns are zero
+        self.assertAlmostEqual(e["RN_1"], 0.0, places=12)
+        expected_dg = math.log(97 / 99) - LN98                # the raw gap still moves
+        self.assertAlmostEqual(e["dg_1"], expected_dg, places=12)
+        self.assertNotAlmostEqual(e["dg_1"], 0.0, places=6)
+        self.assertAlmostEqual(e["approx_resid_1"], -expected_dg, places=12)
+        self.assertAlmostEqual(e["div_1"], 1.0)
+
+    def test_overshoot_share_is_not_clipped(self):
+        e = outcome([101] * 5, [100.5] * 5)
+        self.assertGreater(e["price_share_5"], 1.0)
+        self.assertLess(e["nav_share_5"], 0.0)
+
+    def test_horizons_use_sessions_t_plus_1_to_t_plus_h(self):
+        e = outcome([99, 100, 100, 100, 100], [100] * 5)
+        self.assertAlmostEqual(e["RP_1"], math.log(99 / 98))
+        self.assertAlmostEqual(e["RP_3"], math.log(100 / 98))
+
+
+class TestClassifications(unittest.TestCase):
+    def test_closure_group_boundaries(self):
+        g0 = np.array([-0.02] * 4)
+        dg = np.array([0.005, 0.005 - 1e-12, 0.0, -1e-12])  # 0.25 * |g0| = 0.005
+        self.assertEqual(list(A.closure_group(dg, g0)),
+                         ["narrowed", "insufficiently narrowed", "insufficiently narrowed", "widened"])
+
+    def test_formation_rule(self):
+        d5 = np.array([-0.01, -0.01, 0.0, 0.01, -0.01])
+        d1 = np.array([-0.005, -0.0049, -0.02, -0.02, 0.002])
+        self.assertEqual(list(A.formation(d1, d5)),
+                         ["sudden", "slow buildup", "slow buildup", "slow buildup", "slow buildup"])
+
+    def test_size_buckets(self):
+        d = np.array([-0.001, -0.0025, -0.0049, -0.005, -0.01, -0.0101])
+        self.assertEqual(list(A.size_bucket(d)),
+                         ["<25bp", "25-50bp", "25-50bp", "50-100bp", "50-100bp", ">100bp"])
+
+    def test_market_conditions_and_split(self):
+        dates = ["2020-02-29", "2020-03-01", "2020-03-22", "2020-03-23", "2020-04-30",
+                 "2020-05-01", "2022-01-01", "2022-12-31", "2023-01-02"]
+        self.assertEqual(list(A.market_conditions(dates)),
+                         ["calm", "credit stress", "credit stress", "credit stress", "credit stress",
+                          "calm", "rate stress", "rate stress", "calm"])
+        self.assertEqual(list(A.market_conditions(dates, split=True))[1:5],
+                         ["credit stress, before 3/23", "credit stress, before 3/23",
+                          "credit stress, from 3/23", "credit stress, from 3/23"])
+
+
+class TestFundsStaySeparate(unittest.TestCase):
+    def test_returns_and_windows_do_not_cross_fund_boundaries(self):
+        a = fund([98] * 6 + [100] * 5, [100] * 11, ticker="AAA", event_pos=None)
+        b = fund([50] * 11, [50] * 11, ticker="BBB", event_pos=None)
+        rp = A.add_returns(pd.concat([a, b], ignore_index=True))
+        first_b = rp[rp.ticker == "BBB"].iloc[0]
+        last_a = rp[rp.ticker == "AAA"].iloc[-1]
+        self.assertTrue(np.isnan(first_b["rP"]))       # not ln(50 / 100)
+        self.assertTrue(np.isnan(last_a["RP_1"]))      # no forward data inside AAA
+        self.assertTrue(np.isnan(rp[rp.ticker == "AAA"].iloc[-5]["RP_5"]))
+
+    def test_cumulative_paths_known_values(self):
+        rp = A.add_returns(fund([98] * 6 + [100] * 5, [100] * 11))
+        keys = pd.DataFrame({"ticker": ["LQD"], "date": [rp.loc[5, "date"]]})
+        d = A.cumulative_paths(rp, keys).set_index("k")
+        self.assertAlmostEqual(d.loc[-5, "price"], 0.0)
+        self.assertAlmostEqual(d.loc[0, "price"], 0.0)
+        self.assertAlmostEqual(d.loc[1, "price"], math.log(100 / 98))
+        self.assertAlmostEqual(d.loc[5, "nav"], 0.0)
+
+
+class TestUncertainty(unittest.TestCase):
+    def test_clustered_mean_matches_hand_formula(self):
+        y = np.array([1.0, 2.0, 3.0, 10.0])
+        m = A.clustered_mean(y, ["a", "a", "b", "c"])
+        # residuals -3,-2,-1,6; cluster sums -5,-1,6; CR1 factor G/(G-1) = 1.5
+        se = math.sqrt(1.5 * (25 + 1 + 36) / 16)
+        self.assertAlmostEqual(m["mean"], 4.0)
+        self.assertAlmostEqual(m["se"], se)
+        self.assertAlmostEqual(m["ci_high"] - m["mean"], 4.302652729911275 * se, places=6)  # t(2)
+
+    def test_clustered_mean_reports_insufficient_observations(self):
+        m = A.clustered_mean([0.5, 0.7], ["w1", "w1"])
+        self.assertTrue(np.isnan(m["ci_low"]))
+        self.assertIn("insufficient", m["status"])
+
+    def test_newey_west_matches_hand_formula(self):
+        rng = np.random.default_rng(0)
+        e = rng.normal(size=12)
+        y = 3.0 + e
+        X = np.ones((12, 1))
+        beta, resid, XtX_inv = A.ols(y, X)
+        dates = pd.bdate_range("2021-01-01", periods=12)
+        V = A.cov_driscoll_kraay(X, resid, dates, 2, XtX_inv)
+        S = resid @ resid
+        for l, w in ((1, 2 / 3), (2, 1 / 3)):
+            S += 2 * w * (resid[l:] @ resid[:-l])
+        self.assertAlmostEqual(V[0, 0], S / 144)
+
+    def test_driscoll_kraay_does_not_count_a_duplicated_fund_as_new_information(self):
+        rng = np.random.default_rng(1)
+        n = 40
+        x = rng.normal(size=n)
+        y = 0.5 * x + rng.normal(size=n)
+        dates = pd.bdate_range("2021-01-01", periods=n)
+        X1 = np.column_stack([np.ones(n), x])
+        b1, e1, i1 = A.ols(y, X1)
+        se1 = np.sqrt(A.cov_driscoll_kraay(X1, e1, dates, 3, i1)[1, 1])
+        X2 = np.vstack([X1, X1])                     # same fund twice, same dates
+        b2, e2, i2 = A.ols(np.r_[y, y], X2)
+        se2 = np.sqrt(A.cov_driscoll_kraay(X2, e2, np.r_[dates, dates], 3, i2)[1, 1])
+        self.assertAlmostEqual(se1, se2)
+        # treating the stacked rows as independent would wrongly shrink the SE by sqrt(2)
+        naive = np.sqrt(A.cov_cluster(X2, e2, np.arange(2 * n), i2)[1, 1])
+        self.assertLess(naive, 0.8 * se2)
+
+    def test_ratio_share_delta_method(self):
+        theta = np.array([-0.2, 0.8])
+        cov = np.diag([0.01, 0.04])
+        share, se = A.ratio_share(theta, cov, np.array([1.0, 0]), np.array([0, 1.0]))
+        self.assertAlmostEqual(share, 0.2)
+        self.assertAlmostEqual(se, math.sqrt(0.8 ** 2 * 0.01 + 0.2 ** 2 * 0.04))
+
+    def test_unidentified_terms_are_reported_not_silently_dropped(self):
+        df = pd.DataFrame({"category": ["Investment grade", "High yield"] * 3,
+                           "size": ["25-50bp"] * 6, "formation": ["sudden", "slow buildup"] * 3,
+                           "conditions": ["calm"] * 6})
+        X, names, dropped = A.dummies(df, ["category", "size", "formation", "conditions"])
+        self.assertIn("category[High yield]", names)
+        self.assertIn("conditions[credit stress]", dropped)
+        self.assertIn("not identified", dropped["conditions[credit stress]"])
+        # High yield and sudden are identical columns here -> one is reported as collinear
+        self.assertIn("formation[sudden]", dropped)
+        self.assertEqual(np.linalg.matrix_rank(X), X.shape[1])
+
+    def test_regression_with_one_cluster_is_reported_not_estimable(self):
+        X = np.column_stack([np.ones(4), [0, 1, 0, 1]])
+        fit = A.fit_clustered(np.array([1.0, 2, 3, 4]), X, ["Intercept", "x"], ["w"] * 4)
+        self.assertTrue(np.isnan(fit.beta).all())
+        self.assertIn("not estimable", fit.notes[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

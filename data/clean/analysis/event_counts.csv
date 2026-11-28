@@ -1,0 +1,32 @@
+threshold,by,group,events,weeks,events_calm,weeks_calm,events_credit stress,weeks_credit stress,events_rate stress,weeks_rate stress
+primary -0.25%,ticker,EMB,58,58,41,41,2,2,15,15
+primary -0.25%,ticker,HYG,58,58,39,39,4,4,15,15
+primary -0.25%,ticker,IEF,4,4,2,2,2,2,0,0
+primary -0.25%,ticker,IGSB,5,5,3,3,1,1,1,1
+primary -0.25%,ticker,LQD,26,26,16,16,2,2,8,8
+primary -0.25%,ticker,MUB,18,18,12,12,3,3,3,3
+primary -0.25%,ticker,SHYG,35,35,19,19,3,3,13,13
+primary -0.25%,ticker,SUB,6,6,4,4,1,1,1,1
+primary -0.25%,ticker,TLT,46,46,42,42,4,4,0,0
+primary -0.25%,ticker,ALL,256,146,178,110,22,7,56,29
+primary -0.25%,category,Treasury,50,47,44,42,6,5,0,0
+primary -0.25%,category,Investment grade,31,30,19,18,3,3,9,9
+primary -0.25%,category,High yield,93,69,58,45,7,4,28,20
+primary -0.25%,category,Muni,24,23,16,16,4,3,4,4
+primary -0.25%,category,Emerging markets,58,58,41,41,2,2,15,15
+q5 robustness,ticker,EMB,86,86,65,65,2,2,19,19
+q5 robustness,ticker,HYG,79,79,57,57,4,4,18,18
+q5 robustness,ticker,IEF,88,88,83,83,5,5,0,0
+q5 robustness,ticker,IGSB,67,67,53,53,2,2,12,12
+q5 robustness,ticker,LQD,77,77,62,62,2,2,13,13
+q5 robustness,ticker,MUB,69,69,57,57,3,3,9,9
+q5 robustness,ticker,SHY,97,97,91,91,5,5,1,1
+q5 robustness,ticker,SHYG,69,69,46,46,4,4,19,19
+q5 robustness,ticker,SUB,53,53,49,49,1,1,3,3
+q5 robustness,ticker,TLT,81,81,77,77,4,4,0,0
+q5 robustness,ticker,ALL,766,341,640,295,32,9,94,37
+q5 robustness,category,Treasury,266,159,251,150,14,8,1,1
+q5 robustness,category,Investment grade,144,117,115,98,4,2,25,17
+q5 robustness,category,High yield,148,102,103,75,8,5,37,22
+q5 robustness,category,Muni,122,110,106,95,4,3,12,12
+q5 robustness,category,Emerging markets,86,86,65,65,2,2,19,19

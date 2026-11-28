@@ -1,0 +1,271 @@
+category,h,kind,equation,term,estimate,se,p_value,n_obs,n_credit_days,n_rate_days,lags,population
+Treasury,1,coefficient,RP,const,0.00011432934477333042,8.307931410642018e-05,0.16877614216944303,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,coefficient,RN,const,-0.0001759395173431875,8.222977746700592e-05,0.03238643237328211,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,coefficient,RP,g,-0.15708258381402546,0.12470847241217958,0.20781429762587356,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,coefficient,RN,g,0.8114396236288346,0.12307046987068598,4.301774353318722e-11,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,coefficient,RP,credit,0.0013867390991753885,0.0013798495917057008,0.3149002489803959,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,coefficient,RN,credit,0.0024547956865878092,0.0013150366234684025,0.0619417064479479,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,coefficient,RP,rate,-0.0005170941863339556,0.000505331188583768,0.30617651765104403,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,coefficient,RN,rate,-0.0004938666358829809,0.0005031321577963371,0.32630467643801664,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,coefficient,RP,g_x_credit,0.32097600106240765,0.4568928000103073,0.4823553821566491,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,coefficient,RN,g_x_credit,-0.23643993126089924,0.40412091386598104,0.5584991387946939,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,coefficient,RP,g_x_rate,-0.48343739438450056,1.0875349044826967,0.6566624328034179,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,coefficient,RN,g_x_rate,-0.8610399065339914,1.0807899468136617,0.4256389599735876,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,implied share,,calm,0.16218790091428323,0.12799123452504307,,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,implied share,,credit stress,-0.398664353154718,1.1441703819234372,,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,implied share,,rate stress,1.083937433969826,1.81642430870933,,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,share difference,,credit stress minus calm,-0.5608522540690012,1.151306917805182,0.6261562890291021,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,share difference,,rate stress minus calm,0.9217495330555427,1.8209280670541084,0.6127178950483742,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,1,share difference,,credit stress minus rate stress,-1.482601787124544,2.1467471048404896,0.48979989502399535,8895,129,747,0,every Treasury fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Treasury,3,coefficient,RP,const,0.00031499461178617643,0.00019997552459964738,0.11521817377830579,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,coefficient,RN,const,5.035428992112666e-05,0.00019876455818371554,0.8000083000850495,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,coefficient,RP,g,-0.41773898373943674,0.2376267972533102,0.07875390078247622,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,coefficient,RN,g,0.47387099975294217,0.24105245211909707,0.04931688124588444,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,coefficient,RP,credit,0.0021683421193421804,0.0026672703000807318,0.41625000848994986,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,coefficient,RN,credit,0.0035965810678115,0.002823683332624633,0.20276277465045933,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,coefficient,RP,rate,-0.002029823003419571,0.0010209478985311901,0.04679234806116667,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,coefficient,RN,rate,-0.0020691007958868403,0.0010159189554464255,0.04168222093171659,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,coefficient,RP,g_x_credit,0.24945066161699825,0.7263759706287508,0.7312839386438937,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,coefficient,RN,g_x_credit,-0.02533228768419648,0.6093714421062437,0.9668405513090186,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,coefficient,RP,g_x_rate,-0.17074149720812767,1.9705825033586957,0.930953543795542,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,coefficient,RN,g_x_rate,-0.4011209558619651,1.9598993052980538,0.8378345992098036,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,implied share,,calm,0.4685221021227017,0.26774930048636053,,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,implied share,,credit stress,0.2728290311450226,1.0547143045803054,,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,implied share,,rate stress,0.8899777896540074,2.947361894714005,,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,share difference,,credit stress minus calm,-0.19569307097767907,1.0881873100972075,0.8572828947427737,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,share difference,,rate stress minus calm,0.42145568753130574,2.956447070279458,0.886641806047579,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,3,share difference,,credit stress minus rate stress,-0.6171487585089848,3.1303936497984504,0.8437122440285774,8889,129,747,2,every Treasury fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Treasury,5,coefficient,RP,const,0.0004413361473769889,0.00031084241736859306,0.1556639633515412,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,coefficient,RN,const,0.0001650879406677577,0.00030992386810919345,0.5942602631605691,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,coefficient,RP,g,-0.41982266988206146,0.2854368949785997,0.14134323668768797,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,coefficient,RN,g,0.5145681089578369,0.2875622509088382,0.07354805924202795,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,coefficient,RP,credit,0.003502601682961254,0.002987697116581596,0.24105992735820614,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,coefficient,RN,credit,0.004941814189875923,0.0032144296400450174,0.1241991885444187,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,coefficient,RP,rate,-0.00364813988472984,0.001538314818028028,0.017715227281387278,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,coefficient,RN,rate,-0.0036675520858342036,0.0015306797666016793,0.016573809232011173,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,coefficient,RP,g_x_credit,0.613454179759784,1.0432525426440844,0.5565183412341459,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,coefficient,RN,g_x_credit,0.3260504845646412,0.9969238406575445,0.7436251046428126,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,coefficient,RP,g_x_rate,0.5969899608608997,3.13306833771108,0.8488822205866363,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,coefficient,RN,g_x_rate,0.2927673754808263,3.109072461146047,0.9249776867457393,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,implied share,,calm,0.44930095564865935,0.3061818539985304,,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,implied share,,credit stress,-0.2992818786843676,1.5769821221741485,,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,implied share,,rate stress,-0.2811428644250247,4.9713867095787165,,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,share difference,,credit stress minus calm,-0.748582834333027,1.6048871002327179,0.6409008997701456,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,share difference,,rate stress minus calm,-0.730443820073684,4.974774196968653,0.8832665657426926,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Treasury,5,share difference,,credit stress minus rate stress,-0.018139014259342945,5.215511329662012,0.9972250448068704,8883,129,747,4,every Treasury fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,1,coefficient,RP,const,0.0001624021136128007,5.915047429255498e-05,0.0060404802734137925,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,coefficient,RN,const,-0.00017920203735616755,5.4334510375051004e-05,0.0009733260055125564,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,coefficient,RP,g,-0.009784808609149903,0.049956034237207236,0.8447131695419915,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,coefficient,RN,g,0.41371109122410465,0.04252217250514564,2.261375868886877e-22,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,coefficient,RP,credit,-0.00040721647365413063,0.002555440011838096,0.8733909384190706,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,coefficient,RN,credit,5.307763947462488e-05,0.0011249144813305577,0.9623668100221564,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,coefficient,RP,rate,-0.0005792226648110022,0.0004195274938861961,0.1673851130257924,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,coefficient,RN,rate,-0.0008547432087329162,0.000368091550508726,0.020227870616916475,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,coefficient,RP,g_x_credit,0.11683743374266642,0.22450586514241674,0.6027705896477658,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,coefficient,RN,g_x_credit,-0.057491079354051185,0.09508441712536499,0.5454235530772711,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,coefficient,RP,g_x_rate,-0.04171863989783341,0.21407055431220395,0.845484806145852,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,coefficient,RN,g_x_rate,0.10552856802191231,0.19276850589672903,0.5840787001691994,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,implied share,,calm,0.023104848507394127,0.11726803090590786,,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,implied share,,credit stress,-0.4296414010502552,1.1255745829803525,,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,implied share,,rate stress,0.09023928245012182,0.36071518341491354,,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,share difference,,credit stress minus calm,-0.45274624955764936,1.1316668824896958,0.6891047775280317,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,share difference,,rate stress minus calm,0.0671344339427277,0.37929834513032573,0.8595112332060104,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,1,share difference,,credit stress minus rate stress,-0.5198806835003771,1.1819617529334234,0.6600489340174598,5930,86,498,0,every Investment grade fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Investment grade,3,coefficient,RP,const,0.00043214698295750245,0.00013325081958433406,0.0011823281128807972,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,coefficient,RN,const,-2.970969055326583e-05,0.0001279274261537597,0.816352673220765,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,coefficient,RP,g,0.0367984464842132,0.09788771610849922,0.7069726024362109,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,coefficient,RN,g,0.6125945781689596,0.08742365356460216,2.4314348594270845e-12,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,coefficient,RP,credit,-0.0017711037095246196,0.008488498295013917,0.834723448849136,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,coefficient,RN,credit,-0.0009959530522041474,0.005062502388033358,0.8440377567202275,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,coefficient,RP,rate,-0.0020565155399369446,0.0009129873202068043,0.024289890636684925,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,coefficient,RN,rate,-0.002476659083071551,0.0008394964803019756,0.003175969783694614,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,coefficient,RP,g_x_credit,-0.001500076436262703,0.5940204816606789,0.9979851089426092,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,coefficient,RN,g_x_credit,0.08376541455878338,0.32598829624417125,0.7972109259804576,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,coefficient,RP,g_x_rate,0.19274991614586312,0.3875952292349344,0.6189796789661631,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,coefficient,RN,g_x_rate,0.4262044079920838,0.36458699225468544,0.24240118468114924,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,implied share,,calm,-0.06390881157284448,0.17151867513066468,,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,implied share,,credit stress,-0.053396489581196666,0.908632475468388,,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,implied share,,rate stress,-0.2836554658784175,0.4719201265926663,,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,share difference,,credit stress minus calm,0.01051232199164781,0.9246557891907214,0.9909291232144531,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,share difference,,rate stress minus calm,-0.21974665430557302,0.5022353344780391,0.6617217861154241,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,3,share difference,,credit stress minus rate stress,0.23025897629722084,1.023875764611626,0.8220651865633213,5926,86,498,2,every Investment grade fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Investment grade,5,coefficient,RP,const,0.0007096135319259086,0.00020469308538349074,0.0005268511697636024,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,coefficient,RN,const,0.00021553817343846415,0.00019906199328575472,0.27891092836104636,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,coefficient,RP,g,0.06493275625164932,0.14636911679178785,0.6573149292861702,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,coefficient,RN,g,0.6866719930900339,0.1367835245543497,5.163471766476104e-07,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,coefficient,RP,credit,-0.0035393673765938944,0.01402177306656844,0.8007169157503731,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,coefficient,RN,credit,-0.002682207494127858,0.009791315239325965,0.7841327251581085,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,coefficient,RP,rate,-0.0032679571306737936,0.0013156418622123779,0.012994277922491842,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,coefficient,RN,rate,-0.0036538881223641016,0.0012439735130018337,0.003311139305170644,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,coefficient,RP,g_x_credit,-0.1761595386332209,0.8144832152195198,0.8287665227411175,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,coefficient,RN,g_x_credit,0.09529235488696905,0.5788772555282911,0.8692463774654605,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,coefficient,RP,g_x_rate,0.31382877718357693,0.5317387087153251,0.5550608693945209,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,coefficient,RN,g_x_rate,0.4782155778136744,0.5077097441443217,0.34624003829355243,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,implied share,,calm,-0.1044372823916339,0.23740055290247017,,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,implied share,,credit stress,0.1245274147952177,0.8635534598103137,,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,implied share,,rate stress,-0.4818076432818978,0.6666521402630383,,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,share difference,,credit stress minus calm,0.22896469718685158,0.8954765886182255,0.7981899688317602,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,share difference,,rate stress minus calm,-0.3773703608902639,0.7079931811228346,0.5940238075231277,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Investment grade,5,share difference,,credit stress minus rate stress,0.6063350580771155,1.090939803136562,0.5783534041263659,5922,86,498,4,every Investment grade fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,1,coefficient,RP,const,0.0004335426657254019,0.0001188260429498807,0.000263725386729099,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,coefficient,RN,const,-0.0006180254444468872,7.255320794982128e-05,1.6199996502513822e-17,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,coefficient,RP,g,-0.0829700822669678,0.04462803964363672,0.06300631676021128,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,coefficient,RN,g,0.3892087251471532,0.02641127191036425,3.759676398645686e-49,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,coefficient,RP,credit,-0.0025070956433054063,0.003680145574068798,0.4957139217978741,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,coefficient,RN,credit,-0.004630983165521169,0.002310111385366509,0.04499962629835226,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,coefficient,RP,rate,-0.0005975443289520145,0.0005513634585226116,0.27847229692082887,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,coefficient,RN,rate,-0.00045274056696334854,0.00036044339461517333,0.2090921686418732,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,coefficient,RP,g_x_credit,0.09287415210973064,0.27286814874649706,0.7335833708905345,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,coefficient,RN,g_x_credit,0.12098835370395976,0.16966344672817615,0.47577895671547554,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,coefficient,RP,g_x_rate,-0.01949598184707794,0.15543569986210057,0.9001847585916188,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,coefficient,RN,g_x_rate,0.09951371376667612,0.10268999153364604,0.33251063548007387,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,implied share,,calm,0.17571750566560157,0.08604229472445378,,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,implied share,,credit stress,-0.019796538557262836,0.5422962610524178,,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,implied share,,rate stress,0.17332215289919867,0.23535170773143324,,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,share difference,,credit stress minus calm,-0.1955140442228644,0.5490796947920052,0.7217837280795666,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,share difference,,rate stress minus calm,-0.002395352766402903,0.2505867171530681,0.9923731556636655,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,1,share difference,,credit stress minus rate stress,-0.1931186914564615,0.5911646649483829,0.7439137434247689,5930,86,498,0,every High yield fund-day 2015-01-02..2026-11-18 with 1 later sessions
+High yield,3,coefficient,RP,const,0.0010553926261940608,0.0002350761477914464,7.136451960518861e-06,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,coefficient,RN,const,-0.0004712743427448343,0.00018367032081110238,0.010291710668817114,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,coefficient,RP,g,-0.14058724045831003,0.07978239586274957,0.0780467274924854,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,coefficient,RN,g,0.5466555005197192,0.062341683777822794,1.8074146705048498e-18,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,coefficient,RP,credit,-0.0072563023802871005,0.01075212569415578,0.49975745711929,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,coefficient,RN,credit,-0.01199273869197603,0.0084353772649329,0.15510775390224196,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,coefficient,RP,rate,-0.0016564978572543442,0.0011267618395185345,0.14152379120103406,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,coefficient,RN,rate,-0.001498862032452105,0.0009036359148456727,0.09717600495335833,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,coefficient,RP,g_x_credit,0.17512844408115127,0.4494207149086325,0.6967761824967376,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,coefficient,RN,g_x_credit,0.4303610064234536,0.3687002530758321,0.24311420274157192,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,coefficient,RP,g_x_rate,-0.02617876283823579,0.22613184537140796,0.9078366528127925,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,coefficient,RN,g_x_rate,0.15597188186806635,0.18520419245338757,0.39969743578523387,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,implied share,,calm,0.20456707954199332,0.11003675130815352,,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,implied share,,credit stress,-0.03664945224681528,0.47267704832846197,,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,implied share,,rate stress,0.1918188084273015,0.23433150459844806,,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,share difference,,credit stress minus calm,-0.2412165317888086,0.4853158347751566,0.6191678924188941,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,share difference,,rate stress minus calm,-0.012748271114691817,0.25896439615123434,0.960737684255119,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,3,share difference,,credit stress minus rate stress,-0.2284682606741168,0.5275744933787834,0.6649755179743668,5926,86,498,2,every High yield fund-day 2015-01-02..2026-11-18 with 3 later sessions
+High yield,5,coefficient,RP,const,0.001483230477357807,0.0003288731913736148,6.481611911372452e-06,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,coefficient,RN,const,-0.00015436674332926234,0.00028897271399002555,0.5932091073212185,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,coefficient,RP,g,-0.12065376943081105,0.10725502319728132,0.2606211629995203,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,coefficient,RN,g,0.617750218616145,0.09365932185023088,4.2321048195606126e-11,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,coefficient,RP,credit,-0.010504921603388057,0.020347734259296937,0.605665954616754,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,coefficient,RN,credit,-0.016444246997814112,0.017717359661913772,0.35333329018679194,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,coefficient,RP,rate,-0.00258893845268188,0.0016147193645539937,0.10886038790784204,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,coefficient,RN,rate,-0.002243440863008464,0.0013943973883515433,0.1076390086188042,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,coefficient,RP,g_x_credit,0.041956884748833606,0.8021835484736717,0.9582869861954362,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,coefficient,RN,g_x_credit,0.45204070253466394,0.7060736278448273,0.5220311982130341,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,coefficient,RP,g_x_rate,0.020334048468303657,0.2769268342952078,0.9414659252143494,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,coefficient,RN,g_x_rate,0.08280655550669433,0.2390715284779355,0.7290667103254469,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,implied share,,calm,0.16339804684686848,0.14171230020639375,,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,implied share,,credit stress,0.06852217697245214,0.6860705028504243,,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,implied share,,rate stress,0.12526241134323296,0.3129682467300232,,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,share difference,,credit stress minus calm,-0.09487586987441635,0.7008529176214936,0.8923177512640226,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,share difference,,rate stress minus calm,-0.03813563550363552,0.34327012683404035,0.9115409194562183,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+High yield,5,share difference,,credit stress minus rate stress,-0.05674023437078082,0.7540834558208384,0.9400205989644981,5922,86,498,4,every High yield fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,1,coefficient,RP,const,0.0001657239286131048,4.0141612577829656e-05,3.651658759317313e-05,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,coefficient,RN,const,-0.00013881739001579248,3.883646901389046e-05,0.00035102105319107093,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,coefficient,RP,g,-0.06911296820701265,0.028643705240400056,0.015828326090341346,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,coefficient,RN,g,0.2480865944212338,0.03404301124747936,3.1588665593762125e-13,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,coefficient,RP,credit,-0.0009321275565539506,0.0017850386148458405,0.6015387334483226,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,coefficient,RN,credit,0.0006589939860477021,0.0010659117204622178,0.5364142253304767,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,coefficient,RP,rate,-0.00046557601026452875,0.0002203564379844926,0.034615197626439345,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,coefficient,RN,rate,-0.0009118603607683245,0.00017634894745776456,2.331277294646903e-07,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,coefficient,RP,g_x_credit,0.01978078540150876,0.2145542913532939,0.9265432864053325,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,coefficient,RN,g_x_credit,0.022343660047599516,0.0788125314617904,0.7767905923927356,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,coefficient,RP,g_x_rate,0.1323656676379991,0.09568377300923088,0.16655270447910975,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,coefficient,RN,g_x_rate,0.2172613283339364,0.07979767816816521,0.006476018495642357,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,implied share,,calm,0.21788481558536102,0.08245997010792311,,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,implied share,,credit stress,0.15427760441786917,0.5823666143629553,,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,implied share,,rate stress,-0.15730776135082264,0.2394208668833964,,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,share difference,,credit stress minus calm,-0.06360721116749185,0.5881755861940982,0.9138820719523512,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,share difference,,rate stress minus calm,-0.3751925769361837,0.2532232180693476,0.13842882614319094,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,1,share difference,,credit stress minus rate stress,0.3115853657686918,0.6296611986010967,0.6207087856773081,5930,86,498,0,every Muni fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Muni,3,coefficient,RP,const,0.00029503874079751916,9.226880224571919e-05,0.0013857625686611859,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,coefficient,RN,const,-0.00011909799986011827,9.136462989624828e-05,0.19238841507330218,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,coefficient,RP,g,-0.001365570008222821,0.05335248273129695,0.9795801766561052,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,coefficient,RN,g,0.4320118697545248,0.05546099615092632,6.7289857459982905e-15,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,coefficient,RP,credit,-0.004158859635133386,0.005299208946229967,0.4325663635353505,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,coefficient,RN,credit,-0.0009298798942863156,0.003583233633238383,0.7952428580365611,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,coefficient,RP,rate,-0.001544952617912425,0.0005841093505323618,0.008169778416694607,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,coefficient,RN,rate,-0.0024871009983919914,0.0005564910344813956,7.849207377212206e-06,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,coefficient,RP,g_x_credit,-0.5148604632992493,0.4018087485207905,0.2000682910039948,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,coefficient,RN,g_x_credit,-0.248105501566656,0.2534946827078682,0.3277082367667963,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,coefficient,RP,g_x_rate,0.39224672772352753,0.24482341301822536,0.10911982799662998,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,coefficient,RN,g_x_rate,0.6828140068312154,0.23376000877786615,0.0034890493508030265,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,implied share,,calm,0.0031509946825344715,0.12307841987000068,,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,implied share,,credit stress,0.7373263002896564,0.40217555368603286,,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,implied share,,rate stress,-0.5399323284313658,0.34784097494908045,,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,share difference,,credit stress minus calm,0.734175305607122,0.42053802732775913,0.0808457037486295,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,share difference,,rate stress minus calm,-0.5430833231139003,0.3687616645467395,0.14082607997010843,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,3,share difference,,credit stress minus rate stress,1.2772586287210221,0.5317316238820036,0.016302416915404776,5926,86,498,2,every Muni fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Muni,5,coefficient,RP,const,0.0004852212932820417,0.00014438448113022808,0.0007776789920622476,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,coefficient,RN,const,1.4565506398581348e-05,0.00014251372597176,0.9185945659904728,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,coefficient,RP,g,-0.00048152145752348026,0.07800882949397625,0.9950749665211857,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,coefficient,RN,g,0.49505183538384023,0.07913366621728675,3.952448976767707e-10,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,coefficient,RP,credit,-0.008431278074637224,0.007980790082106348,0.2907642524967181,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,coefficient,RN,credit,-0.004558798654706294,0.005271927058558288,0.3871864611698086,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,coefficient,RP,rate,-0.002704768996978211,0.0009156526521532166,0.0031376054084166494,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,coefficient,RN,rate,-0.0036854386973600353,0.0008976807158631775,4.034208330631568e-05,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,coefficient,RP,g_x_credit,-1.2316743603908653,0.5877176867603673,0.03610965701620338,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,coefficient,RN,g_x_credit,-0.8445986665688489,0.3595823628365694,0.018832386816481684,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,coefficient,RP,g_x_rate,0.7520735699876865,0.3468734056762322,0.030147276627725886,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,coefficient,RN,g_x_rate,1.0324551101721513,0.35348614719342025,0.003491567928449005,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,implied share,,calm,0.000971723600188697,0.15741582872771342,,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,implied share,,credit stress,1.3960381223399927,0.30739952546743143,,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,implied share,,rate stress,-0.9686526852507952,0.4458465825495243,,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,share difference,,credit stress minus calm,1.395066398739804,0.3450021406618999,5.262644237480028e-05,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,share difference,,rate stress minus calm,-0.9696244088509839,0.47195568292263973,0.03992907330747145,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Muni,5,share difference,,credit stress minus rate stress,2.364690807590788,0.5415474526102867,1.2622783978613551e-05,5922,86,498,4,every Muni fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,1,coefficient,RP,const,0.0004867661896506475,0.00015767059544353416,0.0020202777514671936,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,coefficient,RN,const,-0.0010742281742682513,0.0001119149016626254,8.102498814354125e-22,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,coefficient,RP,g,-0.08007536584373363,0.0476638698426745,0.0929570524050764,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,coefficient,RN,g,0.4800705199040651,0.03431897355450186,1.8326907717168063e-44,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,coefficient,RP,credit,-0.002730513541691146,0.003707226668972619,0.4614033136709723,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,coefficient,RN,credit,-0.00017735777478575628,0.002162174948965447,0.9346248566434884,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,coefficient,RP,rate,-0.0004997426922808147,0.0009080099539721416,0.582064673968897,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,coefficient,RN,rate,-0.0018290984862573462,0.0005355281807972604,0.0006366416310575906,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,coefficient,RP,g_x_credit,0.2835712010866331,0.26406754303051166,0.28288606263794447,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,coefficient,RN,g_x_credit,-0.012301789226366955,0.13058208549197667,0.924944464569547,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,coefficient,RP,g_x_rate,-0.09015932592761372,0.13294498889145528,0.49766380278400213,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,coefficient,RN,g_x_rate,-0.0013806929195080862,0.08070743528318496,0.9863509498511033,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,implied share,,calm,0.14295448361069807,0.0794982325164697,,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,implied share,,credit stress,-0.7700215904022054,1.429563719811708,,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,implied share,,rate stress,0.2623335794087661,0.16706345461850095,,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,share difference,,credit stress minus calm,-0.9129760740129035,1.431772467249992,0.5236986477541754,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,share difference,,rate stress minus calm,0.11937909579806805,0.18501396391167513,0.5187692668272839,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,1,share difference,,credit stress minus rate stress,-1.0323551698109714,1.4392924049236677,0.4732101261850402,2965,43,249,0,every Emerging markets fund-day 2015-01-02..2026-11-18 with 1 later sessions
+Emerging markets,3,coefficient,RP,const,0.0012665880846852013,0.00029455094244521023,1.7074831792614946e-05,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,coefficient,RN,const,-0.0007144139956998817,0.00024493491731774096,0.003536987945765634,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,coefficient,RP,g,-0.16922613456211838,0.0785201923138376,0.031146768606382658,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,coefficient,RN,g,0.5429682930554055,0.06424244851991248,2.8669397302057576e-17,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,coefficient,RP,credit,-0.009496024955044974,0.010397941448747193,0.3611057665081825,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,coefficient,RN,credit,-0.005338840316083912,0.006699037309694354,0.42547638307517366,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,coefficient,RP,rate,-0.002737744345692635,0.001694329821485686,0.10613166181790941,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,coefficient,RN,rate,-0.0046959424111661435,0.0013764951534034169,0.000646014752137594,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,coefficient,RP,g_x_credit,0.5185397215961758,0.511572997081342,0.3107649500961619,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,coefficient,RN,g_x_credit,0.39771733568396933,0.29862538161422847,0.1829170549612127,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,coefficient,RP,g_x_rate,0.003491884427973983,0.19465049368007706,0.9856873147815192,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,coefficient,RN,g_x_rate,0.1617628513479886,0.16297129569237845,0.3209122741312511,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,implied share,,calm,0.237612269908126,0.10426078347194793,,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,implied share,,credit stress,-0.5906832964689283,1.0744192216197637,,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,implied share,,rate stress,0.19039728767413644,0.1966681969254064,,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,share difference,,credit stress minus calm,-0.8282955663770543,1.0794731202326004,0.4428944453762137,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,share difference,,rate stress minus calm,-0.047214982233989566,0.2227605730000748,0.8321429645249481,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,3,share difference,,credit stress minus rate stress,-0.7810805841430647,1.0922705907731418,0.474548450542413,2963,43,249,2,every Emerging markets fund-day 2015-01-02..2026-11-18 with 3 later sessions
+Emerging markets,5,coefficient,RP,const,0.001732994193048902,0.0004283988388073543,5.2260134936994986e-05,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,coefficient,RN,const,-0.00035866141584735804,0.00037842086271550746,0.3432391894525939,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,coefficient,RP,g,-0.15586508206806235,0.1062860951610944,0.1425210257663112,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,coefficient,RN,g,0.5998140401213703,0.0919418442539536,6.852902276297912e-11,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,coefficient,RP,credit,-0.016738846466825528,0.018213506096027156,0.35807735488536807,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,coefficient,RN,credit,-0.01171426075000143,0.01320737579611536,0.37510668522217927,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,coefficient,RP,rate,-0.005213123557178856,0.0024693963991784273,0.03476438495491211,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,coefficient,RN,rate,-0.0067329292053584745,0.002185696153298489,0.002066875815310086,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,coefficient,RP,g_x_credit,0.3111099152372571,0.9386778006900632,0.7403165440379225,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,coefficient,RN,g_x_credit,0.37655314825729813,0.6581815898261477,0.5672465501943535,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,coefficient,RP,g_x_rate,0.15210877111659807,0.298717922071332,0.6106082768879784,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,coefficient,RN,g_x_rate,0.17875961913202404,0.2454336512976508,0.4664043013834267,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,implied share,,calm,0.20625828806342264,0.13600982128982822,,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,implied share,,credit stress,-0.18906419023214976,1.2021696225814795,,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,implied share,,rate stress,0.004801440689381573,0.3557558181562552,,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,share difference,,credit stress minus calm,-0.39532247829557243,1.2091579930914125,0.743713038727289,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,share difference,,rate stress minus calm,-0.20145684737404107,0.3815406182949585,0.5974931492777737,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions
+Emerging markets,5,share difference,,credit stress minus rate stress,-0.19386563092153133,1.2537041132618665,0.8771096447427602,2961,43,249,4,every Emerging markets fund-day 2015-01-02..2026-11-18 with 5 later sessions

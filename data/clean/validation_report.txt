@@ -1,39 +1,49 @@
 VALIDATION REPORT
 ============================================================
-Events are PROVISIONAL: first day of each episode at or below the fund's
-full-sample 5% discount quantile, >= 5 sessions apart. Rule and
-threshold pending specification agreement.
+Sample window: 2015-01-01 to 2026-11-18 (END applied to NAV and prices).
+Event rules (spec.md section 8; spec.md is an unsigned draft):
+  event     (primary)    discount <= -0.25%, same cutoff for every fund
+  event_q5  (robustness) discount <= the fund's own full-sample 5% quantile
+            (uses the whole sample, so it has look-ahead)
+  Both: only the first qualifying session of a continuous episode; previous event at
+  session t-6 or earlier; at least 5 sessions of data before and after.
+  An episode whose first session fails a rule produces no event. Sessions are the
+  fund's own panel rows (Columbus/Veterans Day already dropped).
 ============================================================
-EMB: 2015-01-02 to 2026-11-18, 2966 days, 90 events
-   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
-   worst discount: -7.72% on 2020-03-18 | event cutoff: -0.16%
-HYG: 2015-01-02 to 2026-11-18, 2966 days, 86 events
-   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
-   worst discount: -1.28% on 2020-03-20 | event cutoff: -0.21%
-IEF: 2015-01-02 to 2026-11-18, 2966 days, 93 events
-   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
-   worst discount: -1.08% on 2020-03-11 | event cutoff: -0.05%
-IGSB: 2015-01-02 to 2026-11-18, 2966 days, 74 events
-   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
-   worst discount: -6.93% on 2020-03-19 | event cutoff: -0.04%
-LQD: 2015-01-02 to 2026-11-18, 2966 days, 80 events
-   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
-   worst discount: -5.08% on 2020-03-19 | event cutoff: -0.12%
-MUB: 2015-01-02 to 2026-11-18, 2966 days, 76 events
-   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
-   worst discount: -5.77% on 2020-03-18 | event cutoff: -0.14%
-SHY: 2015-01-02 to 2026-11-18, 2966 days, 101 events
-   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
-   worst discount: -0.11% on 2025-04-04 | event cutoff: -0.01%
-SHYG: 2015-01-02 to 2026-11-18, 2966 days, 75 events
-   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
-   worst discount: -1.59% on 2020-03-20 | event cutoff: -0.12%
-SUB: 2015-01-02 to 2026-11-18, 2966 days, 56 events
-   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
-   worst discount: -5.90% on 2020-03-19 | event cutoff: -0.09%
-TLT: 2015-01-02 to 2026-11-18, 2966 days, 88 events
-   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0
-   worst discount: -4.98% on 2020-03-11 | event cutoff: -0.16%
+EMB (Emerging markets): 2015-01-02 to 2026-11-18, 2966 days, 58 events, 86 event_q5
+   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0 | largest |daily log move| NAV 5.57%, close 9.67%
+   worst discount: -7.72% on 2020-03-18 | q5 cutoff: -0.16%
+HYG (High yield): 2015-01-02 to 2026-11-18, 2966 days, 58 events, 79 event_q5
+   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0 | largest |daily log move| NAV 4.06%, close 6.34%
+   worst discount: -1.28% on 2020-03-20 | q5 cutoff: -0.21%
+IEF (Treasury): 2015-01-02 to 2026-11-18, 2966 days, 4 events, 88 event_q5
+   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0 | largest |daily log move| NAV 2.22%, close 2.61%
+   worst discount: -1.08% on 2020-03-11 | q5 cutoff: -0.05%
+IGSB (Investment grade): 2015-01-02 to 2026-11-18, 2966 days, 5 events, 67 event_q5
+   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0 | largest |daily log move| NAV 1.41%, close 3.87%
+   worst discount: -6.93% on 2020-03-19 | q5 cutoff: -0.04%
+LQD (Investment grade): 2015-01-02 to 2026-11-18, 2966 days, 26 events, 77 event_q5
+   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0 | largest |daily log move| NAV 5.15%, close 7.13%
+   worst discount: -5.08% on 2020-03-19 | q5 cutoff: -0.12%
+MUB (Muni): 2015-01-02 to 2026-11-18, 2966 days, 18 events, 69 event_q5
+   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0 | largest |daily log move| NAV 3.51%, close 6.35%
+   worst discount: -5.77% on 2020-03-18 | q5 cutoff: -0.14%
+SHY (Treasury): 2015-01-02 to 2026-11-18, 2966 days, 0 events, 97 event_q5
+   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0 | largest |daily log move| NAV 0.99%, close 0.99%
+   worst discount: -0.11% on 2025-04-04 | q5 cutoff: -0.01%
+SHYG (High yield): 2015-01-02 to 2026-11-18, 2966 days, 35 events, 69 event_q5
+   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0 | largest |daily log move| NAV 3.15%, close 5.32%
+   worst discount: -1.59% on 2020-03-20 | q5 cutoff: -0.12%
+SUB (Muni): 2015-01-02 to 2026-11-18, 2966 days, 6 events, 53 event_q5
+   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0 | largest |daily log move| NAV 1.53%, close 4.14%
+   worst discount: -5.90% on 2020-03-19 | q5 cutoff: -0.09%
+TLT (Treasury): 2015-01-02 to 2026-11-18, 2966 days, 46 events, 81 event_q5
+   duplicate dates: 0 | missing values: 0 | days with |gap| > 10%: 0 | largest |daily log move| NAV 7.17%, close 7.25%
+   worst discount: -4.98% on 2020-03-11 | q5 cutoff: -0.16%
+============================================================
+Total: 256 primary events, 766 event_q5.
+Split check: no share splits are visible if no daily NAV or close log move is near
+ln(2) or larger (see 'largest |daily log move|' above).
 ============================================================
 LQD on 2020-03-19: -5.08%  (expect roughly -5%)
 ============================================================
@@ -48,3 +58,5 @@ Corrections and warnings (data/corrections/):
    SHYG: 2 distribution(s) added per dividend_supplements.csv
    MUB: 1 cached close(s) excluded per price_exclusions.csv
    EMB: 1 cached close(s) excluded per price_exclusions.csv
+   SUB: 5 cached close(s) after END=2026-11-18 dropped (2026-11-19 to 2026-11-25)
+   SUB: 2 distribution(s) added per dividend_supplements.csv
