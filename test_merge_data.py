@@ -165,50 +165,125 @@ class TestCorrections(unittest.TestCase):
         self.assertTrue(df.empty)
 
 
-class TestEvents(unittest.TestCase):
-    def test_first_day_of_cluster_flagged_and_spacing_enforced(self):
-        n = 40
+def _panel(disc, ticker="A"):
+    return pd.DataFrame({"ticker": ticker, "date": pd.bdate_range("2021-01-01", periods=len(disc)),
+                         "discount": np.asarray(disc, dtype=float)})
+
+
+def _flagged(arr):
+    return [int(i) for i in np.flatnonzero(arr)]
+
+
+class TestEventRules(unittest.TestCase):
+    """spec.md section 8, via mark_events (one fund, session order)."""
+
+    def test_threshold_boundary_is_inclusive_at_minus_25bp(self):
+        disc = np.zeros(40)
+        disc[10] = -0.0025          # exactly -0.25% qualifies
+        disc[20] = -0.002499        # just above the cutoff: no event
+        disc[30] = -0.0026
+        self.assertEqual(_flagged(md.mark_events(disc, md.EVENT_THRESHOLD)), [10, 30])
+
+    def test_only_first_session_of_a_continuous_episode(self):
+        disc = np.zeros(60)
+        disc[10:30] = -0.01         # 20-session episode -> one event, on day 10
+        self.assertEqual(_flagged(md.mark_events(disc, md.EVENT_THRESHOLD)), [10])
+
+    def test_spacing_previous_event_must_be_t_minus_6_or_earlier(self):
+        disc = np.zeros(40)
+        disc[[10, 15]] = -0.01      # 15 - 10 = 5 sessions: blocked
+        disc[[25, 31]] = -0.01      # 31 - 25 = 6 sessions: allowed
+        self.assertEqual(_flagged(md.mark_events(disc, md.EVENT_THRESHOLD)), [10, 25, 31])
+
+    def test_blocked_episode_never_fires_later_in_the_same_episode(self):
+        disc = np.zeros(40)
+        disc[10] = -0.01
+        disc[13:25] = -0.01         # starts 3 sessions after the event: no event at 13,
+        self.assertEqual(_flagged(md.mark_events(disc, md.EVENT_THRESHOLD)), [10])  # nor at 16+
+
+    def test_needs_five_sessions_before(self):
+        disc = np.zeros(30)
+        disc[4] = -0.01             # only 4 sessions before: excluded
+        disc[11] = -0.01
+        self.assertEqual(_flagged(md.mark_events(disc, md.EVENT_THRESHOLD)), [11])
+        disc = np.zeros(30)
+        disc[5] = -0.01             # exactly 5 sessions before: allowed
+        self.assertEqual(_flagged(md.mark_events(disc, md.EVENT_THRESHOLD)), [5])
+
+    def test_left_censored_episode_does_not_fire_once_inside_the_sample(self):
+        disc = np.zeros(30)
+        disc[0:9] = -0.01           # episode already running at the sample start
+        self.assertEqual(_flagged(md.mark_events(disc, md.EVENT_THRESHOLD)), [])
+
+    def test_needs_five_sessions_after(self):
+        n = 30
         disc = np.zeros(n)
-        disc[[10, 11, 12]] = -0.02   # one cluster -> only day 10 flagged
-        disc[14] = -0.02             # within 5 trading days of day 10 -> skipped
-        disc[20] = -0.02             # far enough -> flagged
-        panel = pd.DataFrame({"ticker": "A",
-                              "date": pd.bdate_range("2021-01-01", periods=n),
-                              "discount": disc})
-        out = md.flag_events(panel, pct=0.10, min_gap=5)
-        flagged = list(np.flatnonzero(out["event"].to_numpy()))
-        self.assertEqual(flagged, [10, 20])
-
-    def test_one_event_per_continuous_episode(self):
-        # One unbroken 20-day run below the cutoff is one episode: only its first day is an
-        # event, not every fifth session inside the run.
-        n = 60
+        disc[n - 5] = -0.01         # only 4 sessions after: excluded
+        self.assertEqual(_flagged(md.mark_events(disc, md.EVENT_THRESHOLD)), [])
         disc = np.zeros(n)
-        disc[10:30] = -0.02          # continuous episode -> only day 10
-        disc[33] = -0.02             # new episode starting 23 sessions after day 10 -> flagged
-        disc[36:45] = -0.02          # starts only 3 sessions after day 33 -> blocked, and no
-                                     # later day of this episode becomes an event either
-        disc[50] = -0.02             # new episode, far enough -> flagged
-        panel = pd.DataFrame({"ticker": "A",
-                              "date": pd.bdate_range("2021-01-01", periods=n),
-                              "discount": disc})
-        out = md.flag_events(panel, pct=0.5, min_gap=5)   # cutoff = -2%
-        self.assertEqual(list(np.flatnonzero(out["event"].to_numpy())), [10, 33, 50])
+        disc[n - 6] = -0.01         # exactly 5 sessions after: allowed
+        self.assertEqual(_flagged(md.mark_events(disc, md.EVENT_THRESHOLD)), [n - 6])
 
-    def test_event_output_is_labelled_provisional(self):
-        panel = pd.DataFrame({"ticker": "A", "date": pd.bdate_range("2021-01-01", periods=20),
-                              "discount": np.linspace(-0.01, 0.01, 20)})
-        out = md.flag_events(panel, pct=0.05, min_gap=5)
-        self.assertTrue((out["event_status"] == "provisional").all())
+    def test_edge_excluded_start_does_not_block_a_later_event(self):
+        disc = np.zeros(30)
+        disc[3] = -0.01             # too early, not an event ...
+        disc[7] = -0.01             # ... so it cannot block this one (only 4 sessions later)
+        self.assertEqual(_flagged(md.mark_events(disc, md.EVENT_THRESHOLD)), [7])
 
-    def test_threshold_is_computed_within_each_fund(self):
-        dates = pd.bdate_range("2021-01-01", periods=20)
-        a = pd.DataFrame({"ticker": "A", "date": dates, "discount": np.linspace(-0.001, 0.001, 20)})
-        b = pd.DataFrame({"ticker": "B", "date": dates, "discount": np.linspace(-0.05, 0.05, 20)})
-        out = md.flag_events(pd.concat([a, b]), pct=0.05, min_gap=5)
-        # each fund gets its own event even though A's discounts are tiny
-        self.assertTrue(out.loc[out["ticker"] == "A", "event"].any())
-        self.assertTrue(out.loc[out["ticker"] == "B", "event"].any())
+
+class TestFlagEvents(unittest.TestCase):
+    def test_primary_cutoff_is_the_same_for_every_fund(self):
+        disc = np.zeros(30)
+        disc[10] = -0.003
+        a = _panel(disc, "A")
+        b = _panel(disc * 10, "B")
+        out = md.flag_events(pd.concat([a, b]))
+        self.assertEqual(_flagged(out.loc[out.ticker == "A", "event"]), [10])
+        self.assertEqual(_flagged(out.loc[out.ticker == "B", "event"]), [10])
+
+    def test_q5_threshold_is_computed_within_each_fund(self):
+        dates = pd.bdate_range("2021-01-01", periods=40)
+        a = pd.DataFrame({"ticker": "A", "date": dates, "discount": np.linspace(-0.001, 0.001, 40)})
+        b = pd.DataFrame({"ticker": "B", "date": dates, "discount": np.linspace(-0.05, 0.05, 40)})
+        out = md.flag_events(pd.concat([a, b]))
+        q = out.groupby("ticker")["q5_threshold"].first()
+        self.assertAlmostEqual(q["A"], a["discount"].quantile(0.05))
+        self.assertAlmostEqual(q["B"], b["discount"].quantile(0.05))
+        # A's discounts never reach -0.25%, so it has q5 events only; neither gets a primary
+        # event here because the lowest values sit in the first 5 sessions (edge rule).
+        self.assertFalse(out.loc[out.ticker == "A", "event"].any())
+
+    def test_q5_uses_the_same_episode_spacing_and_edge_rules(self):
+        disc = np.zeros(100)
+        disc[10:16] = -0.0010       # bottom 6% of this fund: one episode -> one q5 event
+        out = md.flag_events(_panel(disc))
+        self.assertLess(out["q5_threshold"].iloc[0], 0)
+        self.assertEqual(_flagged(out["event_q5"]), [10])
+        self.assertFalse(out["event"].any())    # -0.10% is not a primary event
+
+    def test_rows_are_sorted_by_date_within_fund_before_marking(self):
+        disc = np.zeros(30)
+        disc[12] = -0.01
+        shuffled = _panel(disc).sample(frac=1, random_state=0)
+        out = md.flag_events(shuffled)
+        self.assertEqual(out.loc[out["event"], "date"].tolist(), [pd.bdate_range("2021-01-01", periods=30)[12]])
+
+
+class TestCategoryAndWindow(unittest.TestCase):
+    def test_category_mapping_matches_spec(self):
+        self.assertEqual(md.category_for("TLT"), "Treasury")
+        self.assertEqual(md.category_for("IGSB"), "Investment grade")
+        self.assertEqual(md.category_for("SHYG"), "High yield")
+        self.assertEqual(md.category_for("SUB"), "Muni")
+        self.assertEqual(md.category_for("EMB"), "Emerging markets")
+        self.assertEqual(set(md.CATEGORY), set(md.TICKERS))
+        with self.assertRaises(KeyError):
+            md.category_for("XYZ")
+
+    def test_end_date_drops_later_prices_even_without_an_exclusion(self):
+        dates = pd.to_datetime(["2014-12-31", "2015-01-02", "2026-11-18", "2026-11-19", "2026-11-25"])
+        self.assertEqual(list(md.in_window(dates)), [False, True, True, False, False])
+        self.assertEqual(md.END, "2026-11-18")
 
 
 if __name__ == "__main__":

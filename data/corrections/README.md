@@ -31,3 +31,9 @@ gap, the cache value wins and nothing is counted twice.
   table on the SHYG product page, all retrieved 2026-11-19. These are all iShares
   publications, not independent sources. Day-over-day NAV changes cannot confirm the
   amounts, because March 2016 high-yield market moves swamp a ~$0.21 drop.
+- SUB, ex-date 2016-03-01, $0.070133, and ex-date 2016-04-01, $0.065497 (added 2026-11-28).
+  This is the same yfinance gap as SHYG. Confirmed in the `Distributions` sheet and the
+  `Historical` sheet's `Ex-Dividends` column of `data/raw/nav/SUB.xls` (sha256 in the CSV),
+  and in the distribution table on the SUB product page, retrieved 2026-11-28. These are all
+  iShares publications. `SUB.xls` was added by Om in commit afb299c; its retrieval URL and
+  time are not yet recorded in `data/raw/nav/SOURCES.md`.

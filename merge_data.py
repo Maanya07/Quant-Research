@@ -7,8 +7,12 @@ What it does
   3. Joins price and NAV by date, drops bond-market holidays, moves any dividend that
      falls on a dropped day to the next trading day.
   4. Computes the daily discount (close / NAV - 1) and log gap (ln(close / NAV)).
-  5. Flags "large discount" events (PROVISIONAL): bottom 5% of each fund's own history,
-     first day of each continuous episode, events at least 5 trading days apart.
+  5. Flags large-discount events per spec.md section 8:
+       event     primary: discount <= -0.25% (same for every fund)
+       event_q5  robustness: discount <= the fund's own full-sample 5% quantile (look-ahead)
+     Both use the same rules: only the first qualifying session of a continuous episode,
+     the previous event at session t-6 or earlier, and at least 5 sessions of data before
+     and after the event.
   6. Writes a validation report and one discount chart per fund.
 
 Folder layout (relative to where you run it)
@@ -38,10 +42,19 @@ import numpy as np
 import pandas as pd
 
 TICKERS = ["SHY", "IEF", "TLT", "LQD", "IGSB", "HYG", "SHYG", "MUB", "EMB", "SUB"]
+CATEGORY = {                      # spec.md section 4
+    "SHY": "Treasury", "IEF": "Treasury", "TLT": "Treasury",
+    "IGSB": "Investment grade", "LQD": "Investment grade",
+    "SHYG": "High yield", "HYG": "High yield",
+    "SUB": "Muni", "MUB": "Muni",
+    "EMB": "Emerging markets",
+}
 START = "2015-01-01"
-EVENT_PCT = 0.05   # "large discount" = bottom 5% of a fund's own discount history
-MIN_GAP = 5        # events at least 5 trading days apart
-EVENT_STATUS = "provisional"   # event rule/threshold not yet agreed (see docs/spec_comparison.md)
+END = "2026-11-18"                # frozen snapshot end (spec.md section 5); applied to NAV and prices
+EVENT_THRESHOLD = -0.0025         # primary event: discount <= -0.25% (spec.md section 8)
+EVENT_PCT = 0.05                  # robustness event_q5: bottom 5% of the fund's own full sample
+MIN_SPACING = 6                   # previous event at session t-6 or earlier
+EDGE = 5                          # sessions of data required before and after an event
 
 SS_NS = "urn:schemas-microsoft-com:office:spreadsheet"
 
@@ -254,30 +267,56 @@ def merge_fund(ticker: str, close: pd.Series, nav: pd.DataFrame, divs: pd.Series
 
 # --------------------------------------------------------------------------- events
 
-def flag_events(panel: pd.DataFrame, pct: float = EVENT_PCT, min_gap: int = MIN_GAP) -> pd.DataFrame:
-    """Flag large-discount events within each fund. PROVISIONAL pending the agreed spec.
+def category_for(ticker: str) -> str:
+    if ticker not in CATEGORY:
+        raise KeyError(f"No category for {ticker}; add it to CATEGORY (spec.md section 4)")
+    return CATEGORY[ticker]
 
-    A day is a candidate if its discount is at or below the fund's own `pct` quantile.
-    An episode is an unbroken run of candidate rows; only its first day can be an event,
-    and only if it is at least `min_gap` rows (trading days in the panel) after the
-    previous event. A run starting too soon produces no event at all; later days of the
-    same run never fire. The first row of the sample counts as an episode start.
+
+def in_window(dates, start: str = START, end: str = END) -> np.ndarray:
+    """True for dates inside [start, end] (inclusive)."""
+    d = pd.DatetimeIndex(pd.to_datetime(dates)).normalize()
+    return np.asarray((d >= pd.Timestamp(start)) & (d <= pd.Timestamp(end)))
+
+
+def mark_events(discount, cutoff: float, min_spacing: int = MIN_SPACING, edge: int = EDGE) -> np.ndarray:
+    """Event flags for ONE fund's discounts in session order (spec.md section 8).
+
+    A session qualifies if discount <= cutoff. An episode is an unbroken run of qualifying
+    sessions. A session is an event only if it is the first session of its episode, the
+    previous event was at least `min_spacing` sessions earlier (t-6 or earlier for 6), and
+    at least `edge` sessions exist before and after it. An episode whose first session fails
+    any rule produces no event at all, and later days of the same episode never fire.
+    Sessions that fail the rules do not block later events.
     """
+    d = np.asarray(discount, dtype=float)
+    n = len(d)
+    qual = d <= cutoff
+    starts = qual & ~np.r_[False, qual[:-1]]
+    event = np.zeros(n, dtype=bool)
+    last = None
+    for i in np.flatnonzero(starts):
+        if i < edge or i > n - 1 - edge:
+            continue
+        if last is not None and i - last < min_spacing:
+            continue
+        event[i] = True
+        last = i
+    return event
+
+
+def flag_events(panel: pd.DataFrame, threshold: float = EVENT_THRESHOLD, pct: float = EVENT_PCT,
+                min_spacing: int = MIN_SPACING, edge: int = EDGE) -> pd.DataFrame:
+    """Add `event` (fixed threshold) and `event_q5` (each fund's own `pct` quantile, computed
+    over that fund's rows in `panel`) plus `q5_threshold`. Same episode, spacing and edge
+    rules for both. Sessions are a fund's own panel rows in date order."""
     out = []
     for _, g in panel.sort_values(["ticker", "date"]).groupby("ticker", sort=False):
         g = g.copy()
-        thr = g["discount"].quantile(pct)
-        cand = (g["discount"] <= thr).to_numpy()
-        starts = cand & ~np.r_[False, cand[:-1]]
-        event = np.zeros(len(g), dtype=bool)
-        last = -10**9
-        for i in np.flatnonzero(starts):
-            if i - last >= min_gap:
-                event[i] = True
-                last = i
-        g["event_threshold"] = thr
-        g["event"] = event
-        g["event_status"] = EVENT_STATUS
+        q5 = g["discount"].quantile(pct)
+        g["event"] = mark_events(g["discount"], threshold, min_spacing, edge)
+        g["event_q5"] = mark_events(g["discount"], q5, min_spacing, edge)
+        g["q5_threshold"] = q5
         out.append(g)
     return pd.concat(out).reset_index(drop=True)
 
@@ -286,20 +325,33 @@ def flag_events(panel: pd.DataFrame, pct: float = EVENT_PCT, min_gap: int = MIN_
 
 def validation_report(panel: pd.DataFrame, notes: list[str] | None = None) -> str:
     lines = ["VALIDATION REPORT", "=" * 60,
-             f"Events are {EVENT_STATUS.upper()}: first day of each episode at or below the fund's",
-             f"full-sample {EVENT_PCT:.0%} discount quantile, >= {MIN_GAP} sessions apart. Rule and",
-             "threshold pending specification agreement.", "=" * 60]
+             f"Sample window: {START} to {END} (END applied to NAV and prices).",
+             "Event rules (spec.md section 8; spec.md is an unsigned draft):",
+             f"  event     (primary)    discount <= {EVENT_THRESHOLD:.2%}, same cutoff for every fund",
+             f"  event_q5  (robustness) discount <= the fund's own full-sample {EVENT_PCT:.0%} quantile",
+             "            (uses the whole sample, so it has look-ahead)",
+             "  Both: only the first qualifying session of a continuous episode; previous event at",
+             f"  session t-{MIN_SPACING} or earlier; at least {EDGE} sessions of data before and after.",
+             "  An episode whose first session fails a rule produces no event. Sessions are the",
+             "  fund's own panel rows (Columbus/Veterans Day already dropped).",
+             "=" * 60]
     for t, g in panel.groupby("ticker"):
         worst = g.loc[g["discount"].idxmin()]
         lines += [
-            f"{t}: {g['date'].min().date()} to {g['date'].max().date()}, {len(g)} days, "
-            f"{int(g['event'].sum())} events",
+            f"{t} ({g['category'].iloc[0]}): {g['date'].min().date()} to {g['date'].max().date()}, "
+            f"{len(g)} days, {int(g['event'].sum())} events, {int(g['event_q5'].sum())} event_q5",
             f"   duplicate dates: {int(g['date'].duplicated().sum())} | "
             f"missing values: {int(g[['close', 'nav']].isna().sum().sum())} | "
-            f"days with |gap| > 10%: {int((g['discount'].abs() > 0.10).sum())}",
+            f"days with |gap| > 10%: {int((g['discount'].abs() > 0.10).sum())} | "
+            f"largest |daily log move| NAV {np.log(g['nav']).diff().abs().max():.2%}, "
+            f"close {np.log(g['close']).diff().abs().max():.2%}",
             f"   worst discount: {worst['discount']:.2%} on {worst['date'].date()} | "
-            f"event cutoff: {g['event_threshold'].iloc[0]:.2%}",
+            f"q5 cutoff: {g['q5_threshold'].iloc[0]:.2%}",
         ]
+    lines += ["=" * 60,
+              f"Total: {int(panel['event'].sum())} primary events, {int(panel['event_q5'].sum())} event_q5.",
+              "Split check: no share splits are visible if no daily NAV or close log move is near",
+              "ln(2) or larger (see 'largest |daily log move|' above)."]
     lqd = panel[(panel["ticker"] == "LQD") & (panel["date"] == "2020-03-19")]
     lines.append("=" * 60)
     if len(lqd):
@@ -322,8 +374,9 @@ def plot_discounts(panel: pd.DataFrame, fig_dir: Path) -> None:
         ax.plot(g["date"], g["discount"] * 100, lw=0.8, label="Premium / discount")
         ev = g[g["event"]]
         ax.scatter(ev["date"], ev["discount"] * 100, s=12, color="crimson", zorder=3,
-                   label=f"Large-discount event ({EVENT_STATUS})")
+                   label=f"Primary event (discount <= {EVENT_THRESHOLD:.2%})")
         ax.axhline(0, color="grey", lw=0.6)
+        ax.axhline(EVENT_THRESHOLD * 100, color="crimson", lw=0.6, ls="--")
         ax.set_title(f"{t}: closing price vs NAV")
         ax.set_ylabel("% (negative = discount)")
         ax.legend(loc="lower left", fontsize=8)
@@ -346,6 +399,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--offline", action="store_true", help="use cached prices only")
     ap.add_argument("--start", default=START)
+    ap.add_argument("--end", default=END)
     ap.add_argument("--root", default=".", help="project folder containing data/ and figures/")
     args = ap.parse_args(argv)
 
@@ -365,14 +419,18 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[skip] {t}: no NAV file in {nav_dir} (name it like {t}.xls)")
             continue
         nav = load_ishares_nav(nav_path)
-        nav = nav[nav["date"] >= pd.Timestamp(args.start)]
-        nav = nav[nav["date"] <= pd.Timestamp("2026-11-18")]
+        nav = nav[in_window(nav["date"], args.start, args.end)]
         close, divs = fetch_prices(t, args.start, price_dir, args.offline)
 
         n_close = len(close)
         close = apply_price_exclusions(close, t, price_excl)
         if len(close) < n_close:
             notes.append(f"{t}: {n_close - len(close)} cached close(s) excluded per price_exclusions.csv")
+        after_end = close[close.index > pd.Timestamp(args.end)]
+        if len(after_end):
+            notes.append(f"{t}: {len(after_end)} cached close(s) after END={args.end} dropped "
+                         f"({after_end.index.min().date()} to {after_end.index.max().date()})")
+        close = close[in_window(close.index, args.start, args.end)]
         pulled = price_dir / f"{t}_pulled_on.txt"
         if pulled.exists() and len(close) and close.index.max() >= pd.Timestamp(pulled.read_text().strip()):
             msg = (f"WARNING {t}: cached close on {close.index.max().date()} is dated on/after the pull "
@@ -387,7 +445,9 @@ def main(argv: list[str] | None = None) -> int:
 
         years = (min(nav["date"].min(), close.index.min()).year,
                  max(nav["date"].max(), close.index.max()).year)
-        frames.append(merge_fund(t, close, nav, divs, bond_market_holidays(*years)))
+        merged = merge_fund(t, close, nav, divs, bond_market_holidays(*years))
+        merged.insert(1, "category", category_for(t))
+        frames.append(merged)
         print(f"[ok]   {t}: {len(frames[-1])} merged days")
 
     if not frames:
@@ -395,6 +455,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     panel = flag_events(pd.concat(frames, ignore_index=True))
+    panel = panel[["ticker", "category", "date", "close", "nav", "div", "discount", "log_gap",
+                   "event", "event_q5", "q5_threshold"]]
     panel.to_csv(clean_dir / "panel.csv", index=False)
     panel[panel["event"]].to_csv(clean_dir / "events.csv", index=False)
     report = validation_report(panel, notes)
