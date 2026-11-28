@@ -1,0 +1,11 @@
+result,population,h,events,weeks,excluded_widened,excluded_insufficiently_narrowed,used_narrowed,used_weeks,excluded_by_check,regression_terms_not_identified,notes
+price-share means and event regression: baseline,primary events,5,256,146.0,15.0,7.0,234.0,145.0,0.0,size[<25bp],
+price-share means and event regression: R1 q5 threshold,event_q5 events,5,766,341.0,58.0,29.0,679.0,319.0,0.0,none,
+price-share means and event regression: R2 h=3,primary events,3,256,146.0,27.0,11.0,218.0,133.0,0.0,size[<25bp],
+price-share means and event regression: R3 excluding Mar-Apr 2020,primary events excluding 2020-03-01..2020-04-30,5,234,139.0,10.0,6.0,218.0,138.0,22.0,size[<25bp]; conditions[credit stress],
+price-share means and event regression: R4 credit stress split at 2020-03-23,primary events,5,256,146.0,15.0,7.0,234.0,145.0,0.0,size[<25bp],
+validation regressions and event study (11A),"fund-days 2017-09-01..2020-02-29; event study: each fund's bottom/top 5% of the premium within that window, needing 5 sessions on each side",0,6210,,,,,,,,
+all-days regressions h=1 (11C),every fund-day with h later sessions,1,29650,,,,,,,,
+all-days regressions h=3 (11C),every fund-day with h later sessions,3,29630,,,,,,,,
+all-days regressions h=5 (11C),every fund-day with h later sessions,5,29610,,,,,,,,
+approximation check,"primary events, h=5: events with a distribution in t+1..t+5",5,58,,,,,,,,max |(RP-RN)-dg| = 0.903 bp
