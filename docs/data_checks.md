@@ -25,5 +25,17 @@ LQD/HYG weekly check: No sustained drop. Both spreads rose during the late Febru
 ## 2. SUB snapshot
 ## 3. SUB dividends
 ## 4. EMB extra dividend (see results.md)
+
+
 ## 5. Price spikes
+MUB 2016-07-07: Close of 115.19 confirmed by WSJ, which matches Yahoo. The close equals the day's high, about 1% above the open (114.02) and low (113.97), and reverts the next day (113.98), consistent with an anomalous closing trade. Kept as the official close; it's a premium day, so it can't create a discount event.
+
+MUB 2018-10-23: Close of 108.15 confirmed by WSJ, which matches Yahoo. The close equals the day's high, about 0.85% above the open (107.24) and low (107.20), and reverts the next day (107.32), the same pattern as 2016-07-07. Kept as the official close; it's a premium day, so it can't create a discount event.
+
+SHY 2017-10-04: Close of 84.55 confirmed by WSJ, which matches Yahoo. The close equals the day's high, about 0.2% above the open (84.38) and low (84.35), and reverts the next day (84.37), the same pattern as the two MUB cases. Kept as the official close; it's a premium day, so it can't create a discount event.
+
+Summary: All three spikes are real official closes, not data errors. No price exclusions were added.
+
+
+
 ## 6. Veterans Day 2017
