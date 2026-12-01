@@ -460,70 +460,107 @@ def event_regression(ev: pd.DataFrame, h: int, check: str, cond_term: str = "con
     return tab, fit
 
 
+def alldays_periods(cat: str) -> list[tuple[str, str | None, str | None]]:
+    """(label, first date, last date). Treasury is split at 2021-01-11 (spec change log
+    2026-11-30); a fund-day belongs to the period of its own date t."""
+    if cat == "Treasury":
+        return [(f"before {TREASURY_BREAK}", None, TREASURY_BREAK), (f"from {TREASURY_BREAK}", TREASURY_BREAK, None)]
+    return [("full sample", None, None)]
+
+
 def alldays_regressions(rp: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """spec 11C. Per category and horizon: RP(t,h) = a + bP g_t and RN(t,h) = a + bN g_t,
+    """spec 11C. Per category, period and horizon: RP(t,h) = a + bP g_t and RN(t,h) = a + bN g_t,
     estimated jointly so the implied share bP/(bP - bN) has a delta-method SE; then the same
-    with condition dummies and g_t x condition interactions (H3, H4)."""
+    with condition dummies and g_t x condition interactions (H3, H4). A condition with no days
+    in a period is not identified and is reported as such."""
     base_rows, inter_rows = [], []
     for cat in CATEGORY_ORDER:
-        for h in HORIZONS:
-            d = rp[(rp["category"] == cat)].dropna(subset=[f"RP_{h}", f"RN_{h}"])
-            if len(d) < 10:
-                continue
-            g = d["log_gap"].to_numpy()
-            Y = d[[f"RP_{h}", f"RN_{h}"]].to_numpy()
-            pop = f"every {cat} fund-day 2015-01-02..2026-11-18 with {h} later sessions"
-            # ---- base
-            X = np.column_stack([np.ones(len(d)), g])
-            B, E, XtX_inv = ols(Y, X)
-            V = cov_driscoll_kraay(X, E, d["date"], h - 1, XtX_inv)
-            theta = np.r_[B[:, 0], B[:, 1]]           # [aP, bP, aN, bN]
-            se = np.sqrt(np.diag(V))
-            share, share_se = ratio_share(theta, V, np.array([0, 1, 0, 0.]), np.array([0, 0, 0, 1.]))
-            base_rows.append({"category": cat, "h": h, "n_obs": len(d), "n_dates": d["date"].nunique(),
-                              "funds": ",".join(sorted(d["ticker"].unique())), "lags": h - 1,
-                              "bP": theta[1], "bP_se": se[1], "bN": theta[3], "bN_se": se[3],
-                              "implied_price_share": share, "share_se": share_se,
-                              "share_ci_low": share - 1.96 * share_se, "share_ci_high": share + 1.96 * share_se,
-                              "population": pop})
-            # ---- interactions
-            cond = market_conditions(d["date"])
-            Dc, Dr = (cond == "credit stress").astype(float), (cond == "rate stress").astype(float)
-            X = np.column_stack([np.ones(len(d)), g, Dc, Dr, g * Dc, g * Dr])
-            k = X.shape[1]
-            B, E, XtX_inv = ols(Y, X)
-            V = cov_driscoll_kraay(X, E, d["date"], h - 1, XtX_inv)
-            theta = np.r_[B[:, 0], B[:, 1]]
-            se = np.sqrt(np.diag(V))
-            names = ["const", "g", "credit", "rate", "g_x_credit", "g_x_rate"]
-            for j, nm in enumerate(names):
-                for eq, off in (("RP", 0), ("RN", k)):
-                    inter_rows.append({"category": cat, "h": h, "kind": "coefficient", "equation": eq,
-                                       "term": nm, "estimate": theta[off + j], "se": se[off + j],
-                                       "p_value": 2 * stats.norm.sf(abs(theta[off + j] / se[off + j])),
-                                       "n_obs": len(d), "n_credit_days": int(Dc.sum()),
-                                       "n_rate_days": int(Dr.sum()), "lags": h - 1, "population": pop})
-            sel = {"calm": [1], "credit stress": [1, 4], "rate stress": [1, 5]}
-            grads, shares = {}, {}
-            for c, idx in sel.items():
-                wP, wN = np.zeros(2 * k), np.zeros(2 * k)
-                wP[idx] = 1; wN[[i + k for i in idx]] = 1
-                s, s_se = ratio_share(theta, V, wP, wN)
-                bP, bN = wP @ theta, wN @ theta
-                grads[c] = (-bN / (bP - bN) ** 2) * wP + (bP / (bP - bN) ** 2) * wN
-                shares[c] = s
-                inter_rows.append({"category": cat, "h": h, "kind": "implied share", "equation": "",
-                                   "term": c, "estimate": s, "se": s_se,
-                                   "p_value": np.nan, "n_obs": len(d), "n_credit_days": int(Dc.sum()),
-                                   "n_rate_days": int(Dr.sum()), "lags": h - 1, "population": pop})
-            for a, b in [("credit stress", "calm"), ("rate stress", "calm"), ("credit stress", "rate stress")]:
-                gdiff = grads[a] - grads[b]
-                diff, dse = shares[a] - shares[b], float(np.sqrt(gdiff @ V @ gdiff))
-                inter_rows.append({"category": cat, "h": h, "kind": "share difference", "equation": "",
-                                   "term": f"{a} minus {b}", "estimate": diff, "se": dse,
-                                   "p_value": 2 * stats.norm.sf(abs(diff / dse)), "n_obs": len(d),
-                                   "n_credit_days": int(Dc.sum()), "n_rate_days": int(Dr.sum()),
-                                   "lags": h - 1, "population": pop})
+        for period, lo, hi in alldays_periods(cat):
+            for h in HORIZONS:
+                d = rp[(rp["category"] == cat)].dropna(subset=[f"RP_{h}", f"RN_{h}"])
+                if lo is not None:
+                    d = d[d["date"] >= lo]
+                if hi is not None:
+                    d = d[d["date"] < hi]
+                if len(d) < 10:
+                    continue
+                g = d["log_gap"].to_numpy()
+                Y = d[[f"RP_{h}", f"RN_{h}"]].to_numpy()
+                pop = (f"every {cat} fund-day {d['date'].min().date()}..{d['date'].max().date()} "
+                       f"({period}) with {h} later sessions")
+                common = {"category": cat, "period": period, "h": h}
+                # ---- base
+                X = np.column_stack([np.ones(len(d)), g])
+                B, E, XtX_inv = ols(Y, X)
+                V = cov_driscoll_kraay(X, E, d["date"], h - 1, XtX_inv)
+                theta = np.r_[B[:, 0], B[:, 1]]           # [aP, bP, aN, bN]
+                se = np.sqrt(np.diag(V))
+                share, share_se = ratio_share(theta, V, np.array([0, 1, 0, 0.]), np.array([0, 0, 0, 1.]))
+                base_rows.append({**common, "n_obs": len(d), "n_dates": d["date"].nunique(),
+                                  "funds": ",".join(sorted(d["ticker"].unique())), "lags": h - 1,
+                                  "bP": theta[1], "bP_se": se[1], "bN": theta[3], "bN_se": se[3],
+                                  "implied_price_share": share, "share_se": share_se,
+                                  "share_ci_low": share - 1.96 * share_se, "share_ci_high": share + 1.96 * share_se,
+                                  "population": pop})
+                # ---- interactions (only conditions with days in this period)
+                cond = market_conditions(d["date"])
+                Dc, Dr = (cond == "credit stress").astype(float), (cond == "rate stress").astype(float)
+                present = {"credit": Dc.sum() > 0, "rate": Dr.sum() > 0}
+                cols = [("const", np.ones(len(d))), ("g", g)]
+                cols += [(c, D) for c, D in (("credit", Dc), ("rate", Dr)) if present[c]]
+                cols += [(f"g_x_{c}", g * D) for c, D in (("credit", Dc), ("rate", Dr)) if present[c]]
+                names = [c for c, _ in cols]
+                X = np.column_stack([v for _, v in cols])
+                k = X.shape[1]
+                B, E, XtX_inv = ols(Y, X)
+                V = cov_driscoll_kraay(X, E, d["date"], h - 1, XtX_inv)
+                theta = np.r_[B[:, 0], B[:, 1]]
+                se = np.sqrt(np.diag(V))
+                info = {"n_obs": len(d), "n_credit_days": int(Dc.sum()), "n_rate_days": int(Dr.sum()),
+                        "lags": h - 1, "population": pop}
+                for nm in ["const", "g", "credit", "rate", "g_x_credit", "g_x_rate"]:
+                    for eq, off in (("RP", 0), ("RN", k)):
+                        if nm in names:
+                            j = names.index(nm)
+                            inter_rows.append({**common, "kind": "coefficient", "equation": eq, "term": nm,
+                                               "estimate": theta[off + j], "se": se[off + j],
+                                               "p_value": 2 * stats.norm.sf(abs(theta[off + j] / se[off + j])),
+                                               "status": "estimated", **info})
+                        else:
+                            inter_rows.append({**common, "kind": "coefficient", "equation": eq, "term": nm,
+                                               "estimate": np.nan, "se": np.nan, "p_value": np.nan,
+                                               "status": f"not identified: no {nm.split('_')[-1]}-stress days in this period",
+                                               **info})
+                sel = {"calm": ["g"], "credit stress": ["g", "g_x_credit"], "rate stress": ["g", "g_x_rate"]}
+                grads, shares = {}, {}
+                for c, terms in sel.items():
+                    if not all(t in names for t in terms):
+                        shares[c] = None
+                        inter_rows.append({**common, "kind": "implied share", "equation": "", "term": c,
+                                           "estimate": np.nan, "se": np.nan, "p_value": np.nan,
+                                           "status": f"not identified: no {c} days in this period", **info})
+                        continue
+                    idx = [names.index(t) for t in terms]
+                    wP, wN = np.zeros(2 * k), np.zeros(2 * k)
+                    wP[idx] = 1; wN[[i + k for i in idx]] = 1
+                    sh, sh_se = ratio_share(theta, V, wP, wN)
+                    bP, bN = wP @ theta, wN @ theta
+                    grads[c] = (-bN / (bP - bN) ** 2) * wP + (bP / (bP - bN) ** 2) * wN
+                    shares[c] = sh
+                    inter_rows.append({**common, "kind": "implied share", "equation": "", "term": c,
+                                       "estimate": sh, "se": sh_se, "p_value": np.nan, "status": "estimated", **info})
+                for a_, b_ in [("credit stress", "calm"), ("rate stress", "calm"), ("credit stress", "rate stress")]:
+                    term = f"{a_} minus {b_}"
+                    if shares.get(a_) is None or shares.get(b_) is None:
+                        inter_rows.append({**common, "kind": "share difference", "equation": "", "term": term,
+                                           "estimate": np.nan, "se": np.nan, "p_value": np.nan,
+                                           "status": "not identified: a condition has no days in this period", **info})
+                        continue
+                    gdiff = grads[a_] - grads[b_]
+                    diff, dse = shares[a_] - shares[b_], float(np.sqrt(gdiff @ V @ gdiff))
+                    inter_rows.append({**common, "kind": "share difference", "equation": "", "term": term,
+                                       "estimate": diff, "se": dse, "p_value": 2 * stats.norm.sf(abs(diff / dse)),
+                                       "status": "estimated", **info})
     return pd.DataFrame(base_rows), pd.DataFrame(inter_rows)
 
 

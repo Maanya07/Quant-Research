@@ -263,5 +263,64 @@ class TestTreasuryTreatment(unittest.TestCase):
         self.assertEqual(s.loc["q5 robustness", "n_flagged"], 0)
 
 
+def _random_fund(ticker, category, start="2019-06-03", end="2022-06-30", seed=0):
+    rng = np.random.default_rng(seed)
+    dates = pd.bdate_range(start, end)
+    n = len(dates)
+    nav = 100 * np.exp(np.cumsum(rng.normal(0, 0.003, n)))
+    close = nav * np.exp(rng.normal(-0.001, 0.002, n))
+    df = pd.DataFrame({"ticker": ticker, "category": category, "date": dates, "close": close,
+                       "nav": nav, "div": 0.0})
+    df["discount"] = df["close"] / df["nav"] - 1
+    df["log_gap"] = np.log(df["close"] / df["nav"])
+    df["event"] = False
+    df["event_q5"] = False
+    return df
+
+
+class TestTreasurySplit(unittest.TestCase):
+    """spec.md change log 2026-11-30: Treasury all-days regressions split at 2021-01-11."""
+
+    @classmethod
+    def setUpClass(cls):
+        panel = pd.concat([_random_fund("TLT", "Treasury", seed=1), _random_fund("IEF", "Treasury", seed=2),
+                           _random_fund("LQD", "Investment grade", seed=3)], ignore_index=True)
+        cls.rp = A.add_returns(panel)
+        cls.base, cls.inter = A.alldays_regressions(cls.rp)
+
+    def test_treasury_rows_are_split_and_others_are_full_sample(self):
+        b = self.base
+        tre = b[b.category == "Treasury"]
+        self.assertEqual(set(tre["period"]), {"before 2021-01-11", "from 2021-01-11"})
+        self.assertEqual(set(b.loc[b.category == "Investment grade", "period"]), {"full sample"})
+        for h in A.HORIZONS:
+            self.assertEqual(len(tre[tre.h == h]), 2)
+            self.assertEqual(tre[tre.h == h]["n_obs"].sum(),
+                             int(self.rp[(self.rp.category == "Treasury")][f"RP_{h}"].notna().sum()))
+
+    def test_period_coefficients_equal_a_direct_fit_on_that_period(self):
+        h = 5
+        d = self.rp[(self.rp.category == "Treasury") & (self.rp.date >= "2021-01-11")].dropna(subset=["RP_5"])
+        X = np.column_stack([np.ones(len(d)), d["log_gap"]])
+        bP = np.linalg.lstsq(X, d["RP_5"].to_numpy(), rcond=None)[0][1]
+        row = self.base[(self.base.category == "Treasury") & (self.base.h == h)
+                        & (self.base.period == "from 2021-01-11")].iloc[0]
+        self.assertAlmostEqual(row["bP"], bP)
+        self.assertLess(d["date"].min(), pd.Timestamp("2021-01-12"))
+        self.assertGreaterEqual(d["date"].min(), pd.Timestamp("2021-01-11"))
+
+    def test_condition_without_days_in_a_period_is_not_identified(self):
+        i = self.inter[(self.inter.category == "Treasury") & (self.inter.h == 5)]
+        pre, post = i[i.period == "before 2021-01-11"], i[i.period == "from 2021-01-11"]
+        self.assertTrue(pre.loc[pre.term == "g_x_rate", "estimate"].isna().all())
+        self.assertTrue(pre.loc[pre.term == "g_x_rate", "status"].str.contains("not identified").all())
+        self.assertTrue(pre.loc[pre.term == "g_x_credit", "estimate"].notna().all())
+        self.assertTrue(post.loc[(post.kind == "implied share") & (post.term == "credit stress"), "estimate"].isna().all())
+        self.assertTrue(post.loc[(post.kind == "implied share") & (post.term == "rate stress"), "estimate"].notna().all())
+        lqd = self.inter[(self.inter.category == "Investment grade") & (self.inter.h == 5)]
+        self.assertTrue((lqd["period"] == "full sample").all())
+        self.assertTrue(lqd.loc[lqd.kind == "coefficient", "estimate"].notna().all())
+
+
 if __name__ == "__main__":
     unittest.main()
