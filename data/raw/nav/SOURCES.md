@@ -1,6 +1,6 @@
 # iShares NAV downloads: provenance
 
-All nine files are the unmodified "Data Download" spreadsheets from each fund's official iShares
+The nine original files are the unmodified "Data Download" spreadsheets from each fund's official iShares
 product page, renamed only (`<TICKER>.xls`). Byte-for-byte copies; do not edit. Format is the
 XML "SpreadsheetML" workbook that iShares serves with an `.xls` extension, with sheets
 `Disclaimers, Holdings, Historical, Performance, Distributions`. The pipeline reads only
@@ -51,3 +51,23 @@ Quirks found in the raw files (left as-is; the price join drops them):
 Not yet audited: historical fund-name, index, and mandate changes. For example, IGSB's current
 name is "1-5 Year Investment Grade Corporate Bond ETF"; check its earlier ticker, name, and index
 in fund filings. The download only shows current names.
+
+
+## SUB (added separately)
+
+SUB.xls was downloaded later than the other nine, by Om, from the same "Data Download"
+link on its product page (same endpoint as above, portfolioId 239772), renamed only to
+`SUB.xls`. Same SpreadsheetML format and sheets as the other files. The original served
+filename was not recorded.
+
+- First committed: afb299c, 2026-11-26 13:57:47 -05:00 (exact retrieval time not recorded)
+- Latest NAV in file: 2026-11-25 (holdings snapshot also dated 2026-11-25). The pipeline
+  caps every fund at END = 2026-11-18, so rows after that date are unused.
+
+| File | Product page | portfolioId | Bytes | SHA-256 |
+|---|---|---|---|---|
+| SUB.xls | https://www.ishares.com/us/products/239772/ishares-short-term-national-muni-bond-etf | 239772 | 8176768 | 2c1f81786f2f46e60f760c76a24fbddf1e536b4b766b5e1b3a1836752e0f674c |
+
+| Ticker | First NAV | Last NAV | Rows (all) | Rows 2015-01-02 .. 2026-11-18 |
+|---|---|---|---|---|
+| SUB | 2008-11-05 | 2026-11-25 | 4544 | 2990 |
