@@ -322,5 +322,67 @@ class TestTreasurySplit(unittest.TestCase):
         self.assertTrue(lqd.loc[lqd.kind == "coefficient", "estimate"].notna().all())
 
 
+class TestNeweyWestPanel(unittest.TestCase):
+    """Newey-West with h-1 lags, autocovariances within each fund only (spec 11C, change log
+    2026-11-30), reported next to Driscoll-Kraay."""
+
+    def test_single_fund_equals_driscoll_kraay(self):
+        rng = np.random.default_rng(5)
+        n = 50
+        X = np.column_stack([np.ones(n), rng.normal(size=n)])
+        E = rng.normal(size=(n, 2))
+        dates = pd.bdate_range("2021-01-01", periods=n)
+        XtX_inv = np.linalg.inv(X.T @ X)
+        np.testing.assert_allclose(A.cov_newey_west_panel(X, E, ["F"] * n, dates, 3, XtX_inv),
+                                   A.cov_driscoll_kraay(X, E, dates, 3, XtX_inv), atol=1e-15)
+
+    def test_lags_stay_within_each_fund_and_rows_are_ordered_by_date(self):
+        # intercept-only: V = (1/N^2) * sum over funds of [sum e^2 + 2 sum_l w_l sum_t e_t e_{t-l}]
+        eA = np.array([1.0, -2.0, 0.5, 1.5])
+        eB = np.array([-1.0, 0.25, 2.0])
+        dA, dB = pd.bdate_range("2021-01-01", periods=4), pd.bdate_range("2021-01-01", periods=3)
+        e = np.r_[eA[::-1], eB]                       # fund A rows given in reverse date order
+        funds = ["A"] * 4 + ["B"] * 3
+        dates = np.r_[dA[::-1], dB]
+        X = np.ones((7, 1))
+        V = A.cov_newey_west_panel(X, e, funds, dates, 2, np.array([[1 / 7]]))
+
+        def meat(x):
+            m = x @ x
+            for l, w in ((1, 2 / 3), (2, 1 / 3)):
+                m += 2 * w * (x[l:] @ x[:-l])
+            return m
+        self.assertAlmostEqual(V[0, 0], (meat(eA) + meat(eB)) / 49)
+
+    def test_duplicated_fund_differs_from_driscoll_kraay(self):
+        rng = np.random.default_rng(6)
+        n = 40
+        x = rng.normal(size=n)
+        e = rng.normal(size=n)
+        X = np.column_stack([np.ones(2 * n), np.r_[x, x]])
+        E = np.r_[e, e]
+        dates = np.r_[pd.bdate_range("2021-01-01", periods=n), pd.bdate_range("2021-01-01", periods=n)]
+        XtX_inv = np.linalg.inv(X.T @ X)
+        nw = A.cov_newey_west_panel(X, E, ["A"] * n + ["B"] * n, dates, 2, XtX_inv)
+        dk = A.cov_driscoll_kraay(X, E, dates, 2, XtX_inv)
+        # NW ignores the perfect cross-fund correlation that DK keeps: variance is halved
+        np.testing.assert_allclose(nw, dk / 2, rtol=1e-12)
+
+    def test_alldays_tables_report_both_standard_errors(self):
+        panel = pd.concat([_random_fund("TLT", "Treasury", seed=1), _random_fund("IEF", "Treasury", seed=2),
+                           _random_fund("LQD", "Investment grade", seed=3)], ignore_index=True)
+        base, inter = A.alldays_regressions(A.add_returns(panel))
+        for col in ("bP_se_nw", "bN_se_nw", "share_se_nw", "share_ci_low_nw", "share_ci_high_nw"):
+            self.assertIn(col, base.columns)
+        self.assertTrue(base["bP_se_nw"].notna().all())
+        lqd = base[base.category == "Investment grade"]         # one fund: NW equals DK
+        np.testing.assert_allclose(lqd["bP_se_nw"], lqd["bP_se"], rtol=1e-10)
+        tre = base[base.category == "Treasury"]
+        self.assertFalse(np.allclose(tre["bP_se_nw"], tre["bP_se"]))
+        est = inter[inter.status == "estimated"]
+        self.assertTrue(est["se_nw"].notna().all())
+        self.assertTrue(est.loc[est.kind != "implied share", "p_value_nw"].notna().all())
+
+
 if __name__ == "__main__":
     unittest.main()

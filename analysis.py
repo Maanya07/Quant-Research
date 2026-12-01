@@ -21,7 +21,9 @@ Uncertainty
   - Event-level means and the event regression: OLS with standard errors clustered by the
     event's calendar week (Monday-Sunday), CR1 small-sample factor, t critical values with
     G - 1 degrees of freedom.
-  - Daily regressions (validation and all-days): Driscoll-Kraay standard errors. Scores are
+  - Daily regressions (validation and all-days): Driscoll-Kraay standard errors. The all-days
+    tables also report Newey-West standard errors (`*_nw`, h - 1 lags, autocovariances within
+    each fund only, no cross-fund correlation), as spec 11C specifies (change log 2026-11-30). Scores are
     summed across funds on each calendar date, then Newey-West (Bartlett) weights with L lags
     are applied over the date series. This allows correlation across funds on the same date
     and serial correlation up to L sessions, and never treats one fund's history as the
@@ -234,6 +236,27 @@ def cov_driscoll_kraay(X: np.ndarray, E: np.ndarray, dates, lags: int, XtX_inv: 
         w = 1.0 - l / (lags + 1.0)
         G = S_t[l:].T @ S_t[:-l]
         S += w * (G + G.T)
+    B = np.kron(np.eye(E.shape[1]), XtX_inv)
+    return B @ S @ B
+
+
+def cov_newey_west_panel(X: np.ndarray, E: np.ndarray, funds, dates, lags: int, XtX_inv: np.ndarray) -> np.ndarray:
+    """Newey-West (Bartlett, `lags` lags) covariance for one or more equations sharing X, with
+    autocovariances computed within each fund only (rows ordered by date inside each fund) and
+    no correlation across funds. For a single fund it equals Driscoll-Kraay."""
+    E = E.reshape(len(X), -1)
+    U = np.hstack([X * E[:, [j]] for j in range(E.shape[1])])
+    funds = pd.Series(funds).to_numpy()
+    dates = pd.to_datetime(pd.Series(dates)).to_numpy()
+    S = np.zeros((U.shape[1], U.shape[1]))
+    for f in pd.unique(funds):
+        idx = np.flatnonzero(funds == f)
+        Uf = U[idx[np.argsort(dates[idx], kind="stable")]]
+        S += Uf.T @ Uf
+        for l in range(1, min(lags, len(Uf) - 1) + 1):
+            w = 1.0 - l / (lags + 1.0)
+            G = Uf[l:].T @ Uf[:-l]
+            S += w * (G + G.T)
     B = np.kron(np.eye(E.shape[1]), XtX_inv)
     return B @ S @ B
 
@@ -493,14 +516,22 @@ def alldays_regressions(rp: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                 X = np.column_stack([np.ones(len(d)), g])
                 B, E, XtX_inv = ols(Y, X)
                 V = cov_driscoll_kraay(X, E, d["date"], h - 1, XtX_inv)
+                Vnw = cov_newey_west_panel(X, E, d["ticker"], d["date"], h - 1, XtX_inv)
                 theta = np.r_[B[:, 0], B[:, 1]]           # [aP, bP, aN, bN]
-                se = np.sqrt(np.diag(V))
-                share, share_se = ratio_share(theta, V, np.array([0, 1, 0, 0.]), np.array([0, 0, 0, 1.]))
+                se, se_nw = np.sqrt(np.diag(V)), np.sqrt(np.diag(Vnw))
+                wP, wN = np.array([0, 1, 0, 0.]), np.array([0, 0, 0, 1.])
+                share, share_se = ratio_share(theta, V, wP, wN)
+                _, share_se_nw = ratio_share(theta, Vnw, wP, wN)
                 base_rows.append({**common, "n_obs": len(d), "n_dates": d["date"].nunique(),
                                   "funds": ",".join(sorted(d["ticker"].unique())), "lags": h - 1,
                                   "bP": theta[1], "bP_se": se[1], "bN": theta[3], "bN_se": se[3],
                                   "implied_price_share": share, "share_se": share_se,
                                   "share_ci_low": share - 1.96 * share_se, "share_ci_high": share + 1.96 * share_se,
+                                  "bP_se_nw": se_nw[1], "bN_se_nw": se_nw[3], "share_se_nw": share_se_nw,
+                                  "share_ci_low_nw": share - 1.96 * share_se_nw,
+                                  "share_ci_high_nw": share + 1.96 * share_se_nw,
+                                  "se_methods": "*_se: Driscoll-Kraay (h-1 lags, scores summed by date); "
+                                                "*_nw: Newey-West (h-1 lags, within fund)",
                                   "population": pop})
                 # ---- interactions (only conditions with days in this period)
                 cond = market_conditions(d["date"])
@@ -514,8 +545,9 @@ def alldays_regressions(rp: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                 k = X.shape[1]
                 B, E, XtX_inv = ols(Y, X)
                 V = cov_driscoll_kraay(X, E, d["date"], h - 1, XtX_inv)
+                Vnw = cov_newey_west_panel(X, E, d["ticker"], d["date"], h - 1, XtX_inv)
                 theta = np.r_[B[:, 0], B[:, 1]]
-                se = np.sqrt(np.diag(V))
+                se, se_nw = np.sqrt(np.diag(V)), np.sqrt(np.diag(Vnw))
                 info = {"n_obs": len(d), "n_credit_days": int(Dc.sum()), "n_rate_days": int(Dr.sum()),
                         "lags": h - 1, "population": pop}
                 for nm in ["const", "g", "credit", "rate", "g_x_credit", "g_x_rate"]:
@@ -525,10 +557,13 @@ def alldays_regressions(rp: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                             inter_rows.append({**common, "kind": "coefficient", "equation": eq, "term": nm,
                                                "estimate": theta[off + j], "se": se[off + j],
                                                "p_value": 2 * stats.norm.sf(abs(theta[off + j] / se[off + j])),
+                                               "se_nw": se_nw[off + j],
+                                               "p_value_nw": 2 * stats.norm.sf(abs(theta[off + j] / se_nw[off + j])),
                                                "status": "estimated", **info})
                         else:
                             inter_rows.append({**common, "kind": "coefficient", "equation": eq, "term": nm,
                                                "estimate": np.nan, "se": np.nan, "p_value": np.nan,
+                                               "se_nw": np.nan, "p_value_nw": np.nan,
                                                "status": f"not identified: no {nm.split('_')[-1]}-stress days in this period",
                                                **info})
                 sel = {"calm": ["g"], "credit stress": ["g", "g_x_credit"], "rate stress": ["g", "g_x_rate"]}
@@ -538,28 +573,34 @@ def alldays_regressions(rp: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                         shares[c] = None
                         inter_rows.append({**common, "kind": "implied share", "equation": "", "term": c,
                                            "estimate": np.nan, "se": np.nan, "p_value": np.nan,
+                                           "se_nw": np.nan, "p_value_nw": np.nan,
                                            "status": f"not identified: no {c} days in this period", **info})
                         continue
                     idx = [names.index(t) for t in terms]
                     wP, wN = np.zeros(2 * k), np.zeros(2 * k)
                     wP[idx] = 1; wN[[i + k for i in idx]] = 1
                     sh, sh_se = ratio_share(theta, V, wP, wN)
+                    _, sh_se_nw = ratio_share(theta, Vnw, wP, wN)
                     bP, bN = wP @ theta, wN @ theta
                     grads[c] = (-bN / (bP - bN) ** 2) * wP + (bP / (bP - bN) ** 2) * wN
                     shares[c] = sh
                     inter_rows.append({**common, "kind": "implied share", "equation": "", "term": c,
-                                       "estimate": sh, "se": sh_se, "p_value": np.nan, "status": "estimated", **info})
+                                       "estimate": sh, "se": sh_se, "p_value": np.nan,
+                                       "se_nw": sh_se_nw, "p_value_nw": np.nan, "status": "estimated", **info})
                 for a_, b_ in [("credit stress", "calm"), ("rate stress", "calm"), ("credit stress", "rate stress")]:
                     term = f"{a_} minus {b_}"
                     if shares.get(a_) is None or shares.get(b_) is None:
                         inter_rows.append({**common, "kind": "share difference", "equation": "", "term": term,
                                            "estimate": np.nan, "se": np.nan, "p_value": np.nan,
+                                           "se_nw": np.nan, "p_value_nw": np.nan,
                                            "status": "not identified: a condition has no days in this period", **info})
                         continue
                     gdiff = grads[a_] - grads[b_]
                     diff, dse = shares[a_] - shares[b_], float(np.sqrt(gdiff @ V @ gdiff))
+                    dse_nw = float(np.sqrt(gdiff @ Vnw @ gdiff))
                     inter_rows.append({**common, "kind": "share difference", "equation": "", "term": term,
                                        "estimate": diff, "se": dse, "p_value": 2 * stats.norm.sf(abs(diff / dse)),
+                                       "se_nw": dse_nw, "p_value_nw": 2 * stats.norm.sf(abs(diff / dse_nw)),
                                        "status": "estimated", **info})
     return pd.DataFrame(base_rows), pd.DataFrame(inter_rows)
 
