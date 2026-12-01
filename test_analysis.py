@@ -212,5 +212,177 @@ class TestUncertainty(unittest.TestCase):
         self.assertIn("not estimable", fit.notes[0])
 
 
+class TestTreasuryTreatment(unittest.TestCase):
+    """spec.md change log 2026-11-30: pre-2021-01-11 Treasury events outside the credit-stress
+    window are timing-affected and leave every price-share summary."""
+
+    def test_flag_rule_boundaries(self):
+        dates = ["2020-02-28", "2020-03-01", "2020-04-30", "2020-05-01", "2021-01-08", "2021-01-11", "2018-06-01"]
+        cats = ["Treasury"] * 6 + ["Investment grade"]
+        self.assertEqual(list(A.treasury_timing_affected(cats, dates)),
+                         [True, False, False, True, True, False, False])
+
+    def _events(self):
+        parts = [fund([98] * 6 + [100] * 5, [100] * 11, ticker="TLT", category="Treasury", start="2019-03-01"),
+                 fund([98] * 6 + [99] * 5, [100] * 11, ticker="TLT", category="Treasury", start="2020-03-02"),
+                 fund([98] * 6 + [99.5] * 5, [100] * 11, ticker="LQD", category="Investment grade", start="2019-03-01")]
+        for i, p in enumerate(parts):                    # three separate funds, one event each
+            p["ticker"] = ["TLT", "TLT2", "LQD"][i]
+        rp = A.add_returns(pd.concat(parts, ignore_index=True))
+        return A.event_table(rp, "event")
+
+    def test_event_tables_carry_the_flag(self):
+        ev = self._events().set_index("ticker")
+        self.assertTrue(ev.loc["TLT", "treasury_timing_affected"])       # 2019, calm
+        self.assertFalse(ev.loc["TLT2", "treasury_timing_affected"])     # inside credit stress
+        self.assertFalse(ev.loc["LQD", "treasury_timing_affected"])
+
+    def test_price_share_population_excludes_flagged(self):
+        ev = self._events()
+        self.assertEqual(sorted(A.price_share_population(ev)["ticker"]), ["LQD", "TLT2"])
+
+    def test_robust_table_excludes_flagged_and_reports_them_separately(self):
+        ev = self._events()
+        tab = A.price_share_robust_table(ev, n_boot=200).set_index(["predictor", "level"])
+        self.assertEqual(tab.loc[("all", "all narrowed events"), "n_events"], 2)
+        flagged = tab.loc[("treasury_timing_affected", "flagged, excluded from price-share summaries")]
+        self.assertEqual(flagged["n_events"], 1)
+        self.assertAlmostEqual(flagged["median_share"], 1.0)              # price-only convergence
+        self.assertAlmostEqual(flagged["agg_share"], 1.0)
+        self.assertAlmostEqual(flagged["mean_RP_bp"], math.log(100 / 98) * 1e4)
+
+    def test_flagged_summary_table(self):
+        ev = self._events()
+        s = A.treasury_flagged_summary(ev, ev.iloc[0:0], n_boot=200).set_index("threshold")
+        row = s.loc["primary -0.25%"]
+        self.assertEqual(row["n_flagged"], 1)
+        self.assertEqual(row["n_flagged_narrowed"], 1)
+        self.assertAlmostEqual(row["median_share"], 1.0)
+        self.assertAlmostEqual(row["agg_share"], 1.0)
+        self.assertAlmostEqual(row["mean_negRN_bp"], 0.0)
+        self.assertEqual(s.loc["q5 robustness", "n_flagged"], 0)
+
+
+def _random_fund(ticker, category, start="2019-06-03", end="2022-06-30", seed=0):
+    rng = np.random.default_rng(seed)
+    dates = pd.bdate_range(start, end)
+    n = len(dates)
+    nav = 100 * np.exp(np.cumsum(rng.normal(0, 0.003, n)))
+    close = nav * np.exp(rng.normal(-0.001, 0.002, n))
+    df = pd.DataFrame({"ticker": ticker, "category": category, "date": dates, "close": close,
+                       "nav": nav, "div": 0.0})
+    df["discount"] = df["close"] / df["nav"] - 1
+    df["log_gap"] = np.log(df["close"] / df["nav"])
+    df["event"] = False
+    df["event_q5"] = False
+    return df
+
+
+class TestTreasurySplit(unittest.TestCase):
+    """spec.md change log 2026-11-30: Treasury all-days regressions split at 2021-01-11."""
+
+    @classmethod
+    def setUpClass(cls):
+        panel = pd.concat([_random_fund("TLT", "Treasury", seed=1), _random_fund("IEF", "Treasury", seed=2),
+                           _random_fund("LQD", "Investment grade", seed=3)], ignore_index=True)
+        cls.rp = A.add_returns(panel)
+        cls.base, cls.inter = A.alldays_regressions(cls.rp)
+
+    def test_treasury_rows_are_split_and_others_are_full_sample(self):
+        b = self.base
+        tre = b[b.category == "Treasury"]
+        self.assertEqual(set(tre["period"]), {"before 2021-01-11", "from 2021-01-11"})
+        self.assertEqual(set(b.loc[b.category == "Investment grade", "period"]), {"full sample"})
+        for h in A.HORIZONS:
+            self.assertEqual(len(tre[tre.h == h]), 2)
+            self.assertEqual(tre[tre.h == h]["n_obs"].sum(),
+                             int(self.rp[(self.rp.category == "Treasury")][f"RP_{h}"].notna().sum()))
+
+    def test_period_coefficients_equal_a_direct_fit_on_that_period(self):
+        h = 5
+        d = self.rp[(self.rp.category == "Treasury") & (self.rp.date >= "2021-01-11")].dropna(subset=["RP_5"])
+        X = np.column_stack([np.ones(len(d)), d["log_gap"]])
+        bP = np.linalg.lstsq(X, d["RP_5"].to_numpy(), rcond=None)[0][1]
+        row = self.base[(self.base.category == "Treasury") & (self.base.h == h)
+                        & (self.base.period == "from 2021-01-11")].iloc[0]
+        self.assertAlmostEqual(row["bP"], bP)
+        self.assertLess(d["date"].min(), pd.Timestamp("2021-01-12"))
+        self.assertGreaterEqual(d["date"].min(), pd.Timestamp("2021-01-11"))
+
+    def test_condition_without_days_in_a_period_is_not_identified(self):
+        i = self.inter[(self.inter.category == "Treasury") & (self.inter.h == 5)]
+        pre, post = i[i.period == "before 2021-01-11"], i[i.period == "from 2021-01-11"]
+        self.assertTrue(pre.loc[pre.term == "g_x_rate", "estimate"].isna().all())
+        self.assertTrue(pre.loc[pre.term == "g_x_rate", "status"].str.contains("not identified").all())
+        self.assertTrue(pre.loc[pre.term == "g_x_credit", "estimate"].notna().all())
+        self.assertTrue(post.loc[(post.kind == "implied share") & (post.term == "credit stress"), "estimate"].isna().all())
+        self.assertTrue(post.loc[(post.kind == "implied share") & (post.term == "rate stress"), "estimate"].notna().all())
+        lqd = self.inter[(self.inter.category == "Investment grade") & (self.inter.h == 5)]
+        self.assertTrue((lqd["period"] == "full sample").all())
+        self.assertTrue(lqd.loc[lqd.kind == "coefficient", "estimate"].notna().all())
+
+
+class TestNeweyWestPanel(unittest.TestCase):
+    """Newey-West with h-1 lags, autocovariances within each fund only (spec 11C, change log
+    2026-11-30), reported next to Driscoll-Kraay."""
+
+    def test_single_fund_equals_driscoll_kraay(self):
+        rng = np.random.default_rng(5)
+        n = 50
+        X = np.column_stack([np.ones(n), rng.normal(size=n)])
+        E = rng.normal(size=(n, 2))
+        dates = pd.bdate_range("2021-01-01", periods=n)
+        XtX_inv = np.linalg.inv(X.T @ X)
+        np.testing.assert_allclose(A.cov_newey_west_panel(X, E, ["F"] * n, dates, 3, XtX_inv),
+                                   A.cov_driscoll_kraay(X, E, dates, 3, XtX_inv), atol=1e-15)
+
+    def test_lags_stay_within_each_fund_and_rows_are_ordered_by_date(self):
+        # intercept-only: V = (1/N^2) * sum over funds of [sum e^2 + 2 sum_l w_l sum_t e_t e_{t-l}]
+        eA = np.array([1.0, -2.0, 0.5, 1.5])
+        eB = np.array([-1.0, 0.25, 2.0])
+        dA, dB = pd.bdate_range("2021-01-01", periods=4), pd.bdate_range("2021-01-01", periods=3)
+        e = np.r_[eA[::-1], eB]                       # fund A rows given in reverse date order
+        funds = ["A"] * 4 + ["B"] * 3
+        dates = np.r_[dA[::-1], dB]
+        X = np.ones((7, 1))
+        V = A.cov_newey_west_panel(X, e, funds, dates, 2, np.array([[1 / 7]]))
+
+        def meat(x):
+            m = x @ x
+            for l, w in ((1, 2 / 3), (2, 1 / 3)):
+                m += 2 * w * (x[l:] @ x[:-l])
+            return m
+        self.assertAlmostEqual(V[0, 0], (meat(eA) + meat(eB)) / 49)
+
+    def test_duplicated_fund_differs_from_driscoll_kraay(self):
+        rng = np.random.default_rng(6)
+        n = 40
+        x = rng.normal(size=n)
+        e = rng.normal(size=n)
+        X = np.column_stack([np.ones(2 * n), np.r_[x, x]])
+        E = np.r_[e, e]
+        dates = np.r_[pd.bdate_range("2021-01-01", periods=n), pd.bdate_range("2021-01-01", periods=n)]
+        XtX_inv = np.linalg.inv(X.T @ X)
+        nw = A.cov_newey_west_panel(X, E, ["A"] * n + ["B"] * n, dates, 2, XtX_inv)
+        dk = A.cov_driscoll_kraay(X, E, dates, 2, XtX_inv)
+        # NW ignores the perfect cross-fund correlation that DK keeps: variance is halved
+        np.testing.assert_allclose(nw, dk / 2, rtol=1e-12)
+
+    def test_alldays_tables_report_both_standard_errors(self):
+        panel = pd.concat([_random_fund("TLT", "Treasury", seed=1), _random_fund("IEF", "Treasury", seed=2),
+                           _random_fund("LQD", "Investment grade", seed=3)], ignore_index=True)
+        base, inter = A.alldays_regressions(A.add_returns(panel))
+        for col in ("bP_se_nw", "bN_se_nw", "share_se_nw", "share_ci_low_nw", "share_ci_high_nw"):
+            self.assertIn(col, base.columns)
+        self.assertTrue(base["bP_se_nw"].notna().all())
+        lqd = base[base.category == "Investment grade"]         # one fund: NW equals DK
+        np.testing.assert_allclose(lqd["bP_se_nw"], lqd["bP_se"], rtol=1e-10)
+        tre = base[base.category == "Treasury"]
+        self.assertFalse(np.allclose(tre["bP_se_nw"], tre["bP_se"]))
+        est = inter[inter.status == "estimated"]
+        self.assertTrue(est["se_nw"].notna().all())
+        self.assertTrue(est.loc[est.kind != "implied share", "p_value_nw"].notna().all())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,7 +3,8 @@ merge_data.py  -  Day 1 merge script for the bond ETF discount project.
 
 What it does
   1. Reads each fund's iShares NAV download (the "Historical" sheet).
-  2. Pulls RAW closing prices and dividends from yfinance (auto_adjust=False) and caches them.
+  2. Reads RAW closing prices and dividends (yfinance, auto_adjust=False) from the cache in
+     data/raw/prices/; downloads and overwrites that cache only with --refresh.
   3. Joins price and NAV by date, drops bond-market holidays, moves any dividend that
      falls on a dropped day to the next trading day.
   4. Computes the daily discount (close / NAV - 1) and log gap (ln(close / NAV)).
@@ -25,8 +26,8 @@ Folder layout (relative to where you run it)
   figures/           outputs: discount_<TICKER>.png
 
 Usage
-  python merge_data.py              # pulls prices from yfinance (needs internet) and caches them
-  python merge_data.py --offline    # re-runs using cached prices only
+  python merge_data.py              # default: cached prices in data/raw/prices/ only, no network
+  python merge_data.py --refresh    # downloads prices from yfinance and OVERWRITES the cache
 """
 
 from __future__ import annotations
@@ -163,7 +164,7 @@ def fetch_prices(ticker: str, start: str, cache_dir: Path, offline: bool):
     div_f = cache_dir / f"{ticker}_dividends.csv"
 
     if not offline:
-        import yfinance as yf  # imported here so --offline works without it installed
+        import yfinance as yf  # imported here so offline runs work without it installed
         raw = yf.download(ticker, start=start, auto_adjust=False, actions=False, progress=False)
         if raw is None or raw.empty:
             raise RuntimeError(f"yfinance returned no price data for {ticker}")
@@ -174,7 +175,7 @@ def fetch_prices(ticker: str, start: str, cache_dir: Path, offline: bool):
         (cache_dir / f"{ticker}_pulled_on.txt").write_text(dt.date.today().isoformat())
 
     if not close_f.exists():
-        raise FileNotFoundError(f"No cached prices for {ticker}. Run once without --offline.")
+        raise FileNotFoundError(f"No cached prices for {ticker}. Run once with --refresh to download them.")
     close = pd.read_csv(close_f, parse_dates=["date"]).set_index("date")["close"]
     divs = (pd.read_csv(div_f, parse_dates=["date"]).set_index("date")["div"]
             if div_f.exists() else normalize_dividends(None))
@@ -397,7 +398,10 @@ def find_nav_file(nav_dir: Path, ticker: str) -> Path | None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--offline", action="store_true", help="use cached prices only")
+    ap.add_argument("--refresh", action="store_true",
+                    help="download prices from yfinance and overwrite data/raw/prices/ (never done by default)")
+    ap.add_argument("--offline", action="store_true",
+                    help="accepted for compatibility; offline is already the default")
     ap.add_argument("--start", default=START)
     ap.add_argument("--end", default=END)
     ap.add_argument("--root", default=".", help="project folder containing data/ and figures/")
@@ -420,7 +424,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         nav = load_ishares_nav(nav_path)
         nav = nav[in_window(nav["date"], args.start, args.end)]
-        close, divs = fetch_prices(t, args.start, price_dir, args.offline)
+        close, divs = fetch_prices(t, args.start, price_dir, offline=not args.refresh)
 
         n_close = len(close)
         close = apply_price_exclusions(close, t, price_excl)

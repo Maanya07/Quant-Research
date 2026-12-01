@@ -103,6 +103,8 @@ A session `t` is a **large-discount event** if all of these hold:
 - **Did not close:** if the gap closed by less than 25% of its starting size, meaning `Δg(t,h) < 0.25 × |g_t|`, the event goes in a separate "did not close" group. Those events are excluded from price-share averages and regressions, and their count is reported by group.
 - **Widened:** if `Δg(t,h) < 0`, the gap got worse. These are counted and reported as their own subgroup of "did not close."
 
+Summary measures and Treasury treatment updated; see change log, 2026-11-30.
+
 ## 10. Predictors (exactly four)
 
 | Predictor | Definition |
@@ -132,6 +134,8 @@ No other predictors are added after results are seen.
 **D. Honesty checks, always reported**
 - Number of distinct episodes (calendar weeks) behind each group
 - Event counts by fund and by market condition
+
+Summary measures and Treasury treatment updated; see change log, 2026-11-30.
 
 ## 12. Robustness (fixed list, nothing added later)
 
@@ -166,13 +170,13 @@ No other predictors are added after results are seen.
 | Veterans Day 2017 | Om | **Done.** SIFMA lists "None"; every 2015–2025 date verified. See docs/data_checks.md §6. |
 | Section 8 event rule, `category` column, SUB in TICKERS | Maanya | **Done** (PR #2). |
 | `.gitignore`, untrack junk files | Om | **Done.** |
-| Move day1_notes.md to docs/ | Om | Open |
-| Pin package versions in requirements.txt | Maanya | Open |
-| Apply Treasury treatment (change log, 2026-11-30) and rerun | Maanya | Open |
-| Robust price-share check: contributions in bp, aggregate share, median | Maanya | Open |
-| Report Newey-West alongside Driscoll-Kraay | Maanya | Open |
-| Make merge_data.py offline by default, with a --refresh flag | Maanya | Open |
-| Update results.md "carried forward" items to point to docs/data_checks.md | Maanya | Open |
+| Move day1_notes.md to docs/ | Om | **Done.** File is in docs/. |
+| Pin package versions in requirements.txt | Maanya | **Done.** Exact versions pinned; Python 3.13.5 recorded in README.md; checked by test_environment.py. |
+| Apply Treasury treatment (change log, 2026-11-30) and rerun | Maanya | **Done.** 44 primary events flagged `treasury_timing_affected`, excluded from price-share summaries and reported separately; Treasury all-days regressions split at 2021-01-11. |
+| Robust price-share check: contributions in bp, aggregate share, median | Maanya | **Done.** Regenerated with the Treasury treatment and labelled as the primary summaries; see docs/price_share_robustness.md. |
+| Report Newey-West alongside Driscoll-Kraay | Maanya | **Done.** Within-fund Newey-West SEs (h−1 lags) added next to Driscoll-Kraay in both all-days tables. |
+| Make merge_data.py offline by default, with a --refresh flag | Maanya | **Done.** Downloads only with --refresh; a test confirms a default run never touches yfinance. |
+| Update results.md "carried forward" items to point to docs/data_checks.md | Maanya | **Done.** Resolved items now point to docs/data_checks.md; the fund-history audit, not covered there, stays open. |
 
 
 
@@ -217,11 +221,11 @@ Quant-Research/
 
 | 2026-11-28 | SUB distributions for 2016-03-01 and 2016-04-01 added to dividend_supplements.csv. | Missing from Yahoo; present in iShares' official records. | Unclear (same day as PR #2) |
 
-| 2026-11-30 | **Planned, applied in the rerun:** Treasury events before 2021-01-11 will be flagged as measurement-affected and excluded from price-share comparisons, except events inside the credit-stress window. Treasury all-days regressions will be split at 2021-01-11. | Data checks found a sharp, Treasury-only, duration-scaled drop in premium dispersion on 2021-01-11. iShares documents show TLT's and IEF's benchmarks priced bonds at 3pm before March 2021, then moved to 4pm. A data test shows next-day NAV made up about the whole Treasury gap before the break and none of TLT's after. See docs/data_checks.md §1. | No. Decided from data-quality evidence, not from its effect on results. |
+| 2026-11-30 | Treasury events before 2021-01-11 are flagged as measurement-affected and excluded from price-share comparisons, except events inside the credit-stress window. Treasury all-days regressions are split at 2021-01-11. | Data checks found a sharp, Treasury-only, duration-scaled drop in premium dispersion on 2021-01-11. iShares documents show TLT's and IEF's benchmarks priced bonds at 3pm before March 2021, then moved to 4pm. A data test shows next-day NAV made up about the whole Treasury gap before the break and none of TLT's after. See docs/data_checks.md §1. | No. Decided from data-quality evidence, not from its effect on results. |
 
-| 2026-11-30 | **Planned, applied in the rerun:** Price share will be summarized primarily by the median and the aggregate share per group (sum of RP ÷ sum of Δg), plus price and NAV contributions in basis points. The price_share regression will be secondary. | The ratio is unbounded: a mean of −0.20 against a median of 0.80 shows a few events dominate. The spec didn't guard against this. | No |
+| 2026-11-30 | Price share is summarized primarily by the median and the aggregate share per group (sum of RP ÷ sum of Δg), plus price and NAV contributions in basis points. The price_share regression is secondary. | The ratio is unbounded: a mean of −0.20 against a median of 0.80 shows a few events dominate. The spec didn't guard against this. | No |
 
-| 2026-11-30 | **Planned, applied in the rerun:** All-days regressions will report both Newey-West (as specified) and Driscoll-Kraay standard errors. | Driscoll-Kraay was implemented because funds in a category share dates. Both will be reported for transparency. | No |
+| 2026-11-30 | All-days regressions report both Newey-West (as specified) and Driscoll-Kraay standard errors. | Driscoll-Kraay was implemented because funds in a category share dates. Both are reported for transparency. | No |
 
 | 2026-11-30 | Clarified section 8, rule 2: an episode whose first qualifying session falls within 5 sessions of a prior event is a continuation and never generates its own event. This removes 77 of 336 qualifying episodes. | Treats a gap that reopens quickly as one disturbance. Documents existing behavior. | No (clarification of existing code) |
 
