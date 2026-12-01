@@ -230,3 +230,8 @@ outputs exactly: `git status` showed no changes in `data/clean/` or `figures/`.
 - 2026 bond-market holidays are not yet in SIFMA's archive.
 - Closing prices occasionally print at outlier levels (section 5); these are kept as the
   official closes.
+- Fund history and mandate changes were not audited in full. Known changes: IGSB
+  previously traded as CSJ (renamed around 2018; its price and NAV histories are
+  continuous from 2015), and SUB switched benchmarks on 2021-09-15, from the S&P Short
+  Term National AMT-Free Municipal Bond Index to an ICE index. Benchmark or mandate
+  changes within the sample could affect individual funds.

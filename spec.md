@@ -170,7 +170,7 @@ Summary measures and Treasury treatment updated; see change log, 2026-11-30.
 | Veterans Day 2017 | Om | **Done.** SIFMA lists "None"; every 2015–2025 date verified. See docs/data_checks.md §6. |
 | Section 8 event rule, `category` column, SUB in TICKERS | Maanya | **Done** (PR #2). |
 | `.gitignore`, untrack junk files | Om | **Done.** |
-| Move day1_notes.md to docs/ | Om | Open |
+| Move day1_notes.md to docs/ | Om | **Done.** File is in docs/. |
 | Pin package versions in requirements.txt | Maanya | **Done.** Exact versions pinned; Python 3.13.5 recorded in README.md; checked by test_environment.py. |
 | Apply Treasury treatment (change log, 2026-11-30) and rerun | Maanya | **Done.** 44 primary events flagged `treasury_timing_affected`, excluded from price-share summaries and reported separately; Treasury all-days regressions split at 2021-01-11. |
 | Robust price-share check: contributions in bp, aggregate share, median | Maanya | **Done.** Regenerated with the Treasury treatment and labelled as the primary summaries; see docs/price_share_robustness.md. |
@@ -225,7 +225,7 @@ Quant-Research/
 
 | 2026-11-30 | Price share is summarized primarily by the median and the aggregate share per group (sum of RP ÷ sum of Δg), plus price and NAV contributions in basis points. The price_share regression is secondary. | The ratio is unbounded: a mean of −0.20 against a median of 0.80 shows a few events dominate. The spec didn't guard against this. | No |
 
-| 2026-11-30 | All-days regressions will report both Newey-West (as specified) and Driscoll-Kraay standard errors. | Driscoll-Kraay was implemented because funds in a category share dates. Both are reported for transparency. | No |
+| 2026-11-30 | All-days regressions report both Newey-West (as specified) and Driscoll-Kraay standard errors. | Driscoll-Kraay was implemented because funds in a category share dates. Both are reported for transparency. | No |
 
 | 2026-11-30 | Clarified section 8, rule 2: an episode whose first qualifying session falls within 5 sessions of a prior event is a continuation and never generates its own event. This removes 77 of 336 qualifying episodes. | Treats a gap that reopens quickly as one disturbance. Documents existing behavior. | No (clarification of existing code) |
 

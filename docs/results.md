@@ -201,7 +201,7 @@ correlation. The two are identical for single-fund EM. Treasury is split at 2021
 | | Verdict | Evidence |
 |---|---|---|
 | **H1** NAV tracks price closely for Treasuries, much less for HY, muni, EM | **Supported** | Same-day slope 0.95 for Treasuries against 0.46 HY, 0.49 muni and 0.61 EM; IG is in between at 0.89. |
-| **H2** Sudden discounts close more through price | **Not supported** | Primary summaries point the same way: median 0.82 vs 0.55, aggregate 0.55 vs 0.26. The intervals overlap widely, and Figure 1's paths look alike. In the secondary regression, sudden is +0.43 (p = 0.61). Only R3 reaches p < 0.05 (+1.50, p = 0.030); the other checks give −0.30 to +0.80, none with p < 0.26. |
+| **H2** Sudden discounts close more through price | **Inconclusive** | Sudden discounts rank above slow ones under all three summaries (median 0.82 vs 0.55, aggregate 0.55 vs 0.26, mean −0.23 vs −1.17), but the intervals overlap widely and the differences are not statistically clear. Only one of five regression checks is significant (R3, excluding March–April 2020: +1.50, p = 0.030, on the secondary mean measure), which does not by itself support H2. |
 | **H3** In credit stress, more of the gap closes through NAV | **Not supported; underpowered** | Credit-stress median 1.17 and aggregate 0.63, intervals spanning about −9 to +3, from 7 weeks. All-days: no credit difference for IG, HY or EM, and munis go the opposite way (1.40 vs 0.00). |
 | **H4** Credit stress (2020) and rate stress (2022) differ | **Supported for munis only** | All-days muni credit vs rate difference 2.36 at h = 5 (p < 0.001, DK and NW). At the event level, rate stress stands out from calm under every summary, but credit stress is too imprecise to compare with it. |
 | **H5** Treasuries rarely reach the threshold, and their gaps close quickly | **Partly supported** | All 50 Treasury primary events predate 2021-01-11, and 44 are flagged as timing-affected. With 4pm pricing (from 2021-01-11), Treasuries produce zero primary events. Of the 6 kept credit-stress events, 5 narrowed by at least a quarter within one session, but only 4 still had by session 5. |
@@ -263,7 +263,7 @@ price and NAV both fell. The 44 flagged events are reported in their own row of
    - **EMB's extra distribution:** §4;
    - **Veterans Day 2017 and every 2015–2025 holiday:** §6.
 
-   The fund-history and mandate audit is not covered there and remains open.
+   Fund-history and mandate audit: Not audited in full; listed as a limitation in docs/data_checks.md.
 
 ## 10. Outputs
 
