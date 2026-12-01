@@ -55,5 +55,20 @@ class TestPinnedRequirements(unittest.TestCase):
         self.assertIn(f"Python {platform.python_version()}", readme)
 
 
+class TestReadmeRunInstructions(unittest.TestCase):
+    """The README documents every entry point and every command-line flag (spec section 15)."""
+
+    def test_every_script_and_flag_is_documented(self):
+        readme = (ROOT / "README.md").read_text()
+        for cmd in ("python merge_data.py", "python analysis.py", "python analysis.py --price-share-robust",
+                    "python exploratory.py", "python -m unittest discover"):
+            self.assertIn(cmd, readme)
+        for script in ("merge_data.py", "analysis.py"):
+            flags = set(re.findall(r'add_argument\("(--[a-z-]+)"', (ROOT / script).read_text()))
+            self.assertTrue(flags)
+            for flag in flags:
+                self.assertIn(flag, readme, f"{script} {flag} is not documented in README.md")
+
+
 if __name__ == "__main__":
     unittest.main()
