@@ -158,14 +158,23 @@ No other predictors are added after results are seen.
 
 | Item | Owner | Status |
 |---|---|---|
-| Check one-day price spikes (MUB 2016-07-07 and 2018-10-23, SHY 2017-10-04) against a second source. Exclude with a documented reason only if they are bad prints. | Maanya | Open |
-| Find the cause of the TLT and IEF premium break on 2021-01-11. Do not guess. If no cause is found, list it as a limitation. | Maanya | Open |
-| Check EMB's extra dividend since 2015 (special distribution or duplicate?) | Maanya | Open |
-| Download the SUB NAV file | Maanya | Open |
-| Confirm Veterans Day 2017 on SIFMA's archive | Maanya | Open |
-| Switch the event rule to section 8, add `category`, add SUB to `TICKERS` | Om | Open |
-| Add `.gitignore`, untrack `__pycache__` and `.DS_Store`, pin package versions | Om | Open |
-| Move `day1_notes.md` to `docs/` | Om | Open |
+| Price spikes (MUB 2016-07-07, 2018-10-23; SHY 2017-10-04) | Om | **Done.** All three confirmed as real official closes by WSJ; no exclusions. See docs/data_checks.md §5. |
+| TLT/IEF premium break on 2021-01-11 | Om | **Done.** Documented 3pm-to-4pm pricing change, confirmed by a data test and a Dec 2023 falsification check. See docs/data_checks.md §1. Treatment in the change log. |
+| EMB extra dividend | Maanya | **Done.** A real third December 2024 distribution, not a duplicate. See docs/results.md and docs/data_checks.md §4. |
+| SUB NAV download and SOURCES.md entry | Om | **Done.** |
+| SUB missing dividends (March/April 2016) | Maanya, Om | **Done.** Added to dividend_supplements.csv; independently confirmed. See docs/data_checks.md §3. |
+| Veterans Day 2017 | Om | **Done.** SIFMA lists "None"; every 2015–2025 date verified. See docs/data_checks.md §6. |
+| Section 8 event rule, `category` column, SUB in TICKERS | Maanya | **Done** (PR #2). |
+| `.gitignore`, untrack junk files | Om | **Done.** |
+| Move day1_notes.md to docs/ | Om | Open |
+| Pin package versions in requirements.txt | Maanya | Open |
+| Apply Treasury treatment (change log, 2026-11-30) and rerun | Maanya | Open |
+| Robust price-share check: contributions in bp, aggregate share, median | Maanya | Open |
+| Report Newey-West alongside Driscoll-Kraay | Maanya | Open |
+| Make merge_data.py offline by default, with a --refresh flag | Maanya | Open |
+| Update results.md "carried forward" items to point to docs/data_checks.md | Maanya | Open |
+
+
 
 ## 16. Repo layout
 
@@ -183,9 +192,13 @@ Quant-Research/
 
 ## 17. Deliverables
 
-- **Day 2:** validation results (section 11A), event table, Figure 1 (price and NAV paths after discounts, sudden vs slow), Figure 2 (price share by group), a regression table, and a one-sentence headline result
-- **Day 3:** poster, two rehearsals of a 2-minute pitch
+## 17. Deliverables
 
+- **Analysis:** validation results (section 11A), event table, Figure 1 (price and NAV
+  paths after discounts, sudden vs slow), contributions chart (price vs NAV by group),
+  regression table, and a one-sentence headline result
+- **Presentation:** slide deck with speaker notes, backup slides for questions
+  (robustness checks, standard errors, change log), and two full rehearsals
 ---
 
 ## Sign-off
@@ -195,6 +208,15 @@ Quant-Research/
 
 ## Change log
 
+## Change log
+
 | Date | Change | Reason | Made before seeing affected results? |
 |---|---|---|---|
-| | | | |
+| 2026-11-30 | Spec signed after Day 2 results existed (PR #2, merged 2026-11-28). All 34 deviations and judgment calls are listed in docs/status_2026-11-30.md, section 2; the material ones are logged below. | Results were produced before sign-off. | No |
+| 2026-11-26 | Added SUB (short-term muni). Downloaded about a week after the other funds; capped at the same 2026-11-18 end date. | A second muni fund, so muni results don't rest on MUB alone. | Yes |
+| 2026-11-28 | SUB distributions for 2016-03-01 and 2016-04-01 added to dividend_supplements.csv. | Missing from Yahoo; present in iShares' official records. | Unclear (same day as PR #2) |
+| 2026-11-30 | Treasury events before 2021-01-11 are flagged as measurement-affected and excluded from price-share comparisons, except events inside the credit-stress window. Treasury all-days regressions are split at 2021-01-11. | Data checks found a sharp, Treasury-only, duration-scaled drop in premium dispersion on 2021-01-11. iShares documents show TLT's and IEF's benchmarks priced bonds at 3pm before March 2021, then moved to 4pm. A data test shows next-day NAV made up about the whole Treasury gap before the break and none of TLT's after. See docs/data_checks.md §1. | No. Decided from data-quality evidence, not from its effect on results. |
+| 2026-11-30 | Price share is summarized primarily by the median and the aggregate share per group (sum of RP ÷ sum of Δg), plus price and NAV contributions in basis points. The price_share regression is now secondary. | The ratio is unbounded: a mean of −0.20 against a median of 0.80 shows a few events dominate. The spec didn't guard against this. | No |
+| 2026-11-30 | All-days regressions report both Newey-West (as specified) and Driscoll-Kraay standard errors. | Driscoll-Kraay was implemented because funds in a category share dates. Both are reported for transparency. | No |
+| 2026-11-30 | Clarified section 8, rule 2: an episode whose first qualifying session falls within 5 sessions of a prior event is a continuation and never generates its own event. This removes 77 of 336 qualifying episodes. | Treats a gap that reopens quickly as one disturbance. Documents existing behavior. | No (clarification of existing code) |
+| 2026-11-30 | Deliverable changed from poster to presentation (section 17). | Club format change. Not a method change. | n/a |
