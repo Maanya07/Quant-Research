@@ -1,9 +1,12 @@
 # Bond ETF discount project
 
 ## Setup
+Outputs were produced with **Python 3.13.5** and the exact package versions pinned in
+`requirements.txt` (openpyxl is not imported directly; pandas uses it to read Excel files;
+certifi is used by `edgar_search.py`, the SEC search script behind `docs/data_checks.md`).
 ```
-pip install -r requirements.txt
-mkdir -p data/raw/nav
+python3.13 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
 ## Before running
