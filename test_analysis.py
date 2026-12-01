@@ -212,5 +212,56 @@ class TestUncertainty(unittest.TestCase):
         self.assertIn("not estimable", fit.notes[0])
 
 
+class TestTreasuryTreatment(unittest.TestCase):
+    """spec.md change log 2026-11-30: pre-2021-01-11 Treasury events outside the credit-stress
+    window are timing-affected and leave every price-share summary."""
+
+    def test_flag_rule_boundaries(self):
+        dates = ["2020-02-28", "2020-03-01", "2020-04-30", "2020-05-01", "2021-01-08", "2021-01-11", "2018-06-01"]
+        cats = ["Treasury"] * 6 + ["Investment grade"]
+        self.assertEqual(list(A.treasury_timing_affected(cats, dates)),
+                         [True, False, False, True, True, False, False])
+
+    def _events(self):
+        parts = [fund([98] * 6 + [100] * 5, [100] * 11, ticker="TLT", category="Treasury", start="2019-03-01"),
+                 fund([98] * 6 + [99] * 5, [100] * 11, ticker="TLT", category="Treasury", start="2020-03-02"),
+                 fund([98] * 6 + [99.5] * 5, [100] * 11, ticker="LQD", category="Investment grade", start="2019-03-01")]
+        for i, p in enumerate(parts):                    # three separate funds, one event each
+            p["ticker"] = ["TLT", "TLT2", "LQD"][i]
+        rp = A.add_returns(pd.concat(parts, ignore_index=True))
+        return A.event_table(rp, "event")
+
+    def test_event_tables_carry_the_flag(self):
+        ev = self._events().set_index("ticker")
+        self.assertTrue(ev.loc["TLT", "treasury_timing_affected"])       # 2019, calm
+        self.assertFalse(ev.loc["TLT2", "treasury_timing_affected"])     # inside credit stress
+        self.assertFalse(ev.loc["LQD", "treasury_timing_affected"])
+
+    def test_price_share_population_excludes_flagged(self):
+        ev = self._events()
+        self.assertEqual(sorted(A.price_share_population(ev)["ticker"]), ["LQD", "TLT2"])
+
+    def test_robust_table_excludes_flagged_and_reports_them_separately(self):
+        ev = self._events()
+        tab = A.price_share_robust_table(ev, n_boot=200).set_index(["predictor", "level"])
+        self.assertEqual(tab.loc[("all", "all narrowed events"), "n_events"], 2)
+        flagged = tab.loc[("treasury_timing_affected", "flagged, excluded from price-share summaries")]
+        self.assertEqual(flagged["n_events"], 1)
+        self.assertAlmostEqual(flagged["median_share"], 1.0)              # price-only convergence
+        self.assertAlmostEqual(flagged["agg_share"], 1.0)
+        self.assertAlmostEqual(flagged["mean_RP_bp"], math.log(100 / 98) * 1e4)
+
+    def test_flagged_summary_table(self):
+        ev = self._events()
+        s = A.treasury_flagged_summary(ev, ev.iloc[0:0], n_boot=200).set_index("threshold")
+        row = s.loc["primary -0.25%"]
+        self.assertEqual(row["n_flagged"], 1)
+        self.assertEqual(row["n_flagged_narrowed"], 1)
+        self.assertAlmostEqual(row["median_share"], 1.0)
+        self.assertAlmostEqual(row["agg_share"], 1.0)
+        self.assertAlmostEqual(row["mean_negRN_bp"], 0.0)
+        self.assertEqual(s.loc["q5 robustness", "n_flagged"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,88 +1,88 @@
-threshold,h,predictor,level,n_events,n_weeks,narrowed,insufficiently_narrowed,widened,narrowed_weeks,median_fraction_closed
-primary -0.25%,1,all,all events,256,146,208,14,34,138,0.9332439683811898
-primary -0.25%,1,category,Treasury,50,47,44,2,4,43,1.0537346998161956
-primary -0.25%,1,category,Investment grade,31,30,24,2,5,23,0.8261459289443865
-primary -0.25%,1,category,High yield,93,69,79,3,11,61,1.0125002670120746
-primary -0.25%,1,category,Muni,24,23,15,4,5,15,0.4763934841533201
-primary -0.25%,1,category,Emerging markets,58,58,46,3,9,46,0.9533460119291972
-primary -0.25%,1,size,25-50bp,205,136,166,13,26,124,0.9409507956112969
-primary -0.25%,1,size,50-100bp,45,34,37,1,7,31,0.9529304341523768
-primary -0.25%,1,size,>100bp,6,3,5,0,1,3,0.5921233036608584
-primary -0.25%,1,formation,slow buildup,66,52,55,1,10,46,0.9014549339793902
-primary -0.25%,1,formation,sudden,190,117,153,13,24,106,0.9479769501155697
-primary -0.25%,1,conditions,calm,178,110,154,9,15,104,0.9717813881537856
-primary -0.25%,1,conditions,credit stress,22,7,16,0,6,7,0.9106864830093133
-primary -0.25%,1,conditions,rate stress,56,29,38,5,13,27,0.6083547874137138
-primary -0.25%,3,all,all events,256,146,218,11,27,133,1.3260847113251142
-primary -0.25%,3,category,Treasury,50,47,41,4,5,39,0.9972447608067312
-primary -0.25%,3,category,Investment grade,31,30,25,2,4,24,1.0732322771125113
-primary -0.25%,3,category,High yield,93,69,80,1,12,62,1.6212281003385063
-primary -0.25%,3,category,Muni,24,23,21,1,2,21,0.9596877637620457
-primary -0.25%,3,category,Emerging markets,58,58,51,3,4,51,1.5921464944607453
-primary -0.25%,3,size,25-50bp,205,136,177,10,18,123,1.3285124966902986
-primary -0.25%,3,size,50-100bp,45,34,38,1,6,30,1.3599526076942805
-primary -0.25%,3,size,>100bp,6,3,3,0,3,2,0.46169284921287673
-primary -0.25%,3,formation,slow buildup,66,52,54,4,8,42,1.1194132044017162
-primary -0.25%,3,formation,sudden,190,117,164,7,19,108,1.355688797548178
-primary -0.25%,3,conditions,calm,178,110,157,8,13,100,1.3013480418960792
-primary -0.25%,3,conditions,credit stress,22,7,13,1,8,6,0.8820381549179195
-primary -0.25%,3,conditions,rate stress,56,29,48,2,6,27,1.661509318976909
-primary -0.25%,5,all,all events,256,146,234,7,15,145,1.3125518017651614
-primary -0.25%,5,category,Treasury,50,47,46,1,3,44,1.0372806851757521
-primary -0.25%,5,category,Investment grade,31,30,29,0,2,28,1.006500347146952
-primary -0.25%,5,category,High yield,93,69,85,2,6,65,1.6818308769334036
-primary -0.25%,5,category,Muni,24,23,19,3,2,19,1.0074611525038837
-primary -0.25%,5,category,Emerging markets,58,58,55,1,2,55,1.700923776619207
-primary -0.25%,5,size,25-50bp,205,136,188,5,12,132,1.3162556062284547
-primary -0.25%,5,size,50-100bp,45,34,42,1,2,33,1.3193692057180717
-primary -0.25%,5,size,>100bp,6,3,4,1,1,3,0.7289366871591942
-primary -0.25%,5,formation,slow buildup,66,52,58,3,5,48,1.2336268447531595
-primary -0.25%,5,formation,sudden,190,117,176,4,10,115,1.3193757716309702
-primary -0.25%,5,conditions,calm,178,110,170,4,4,110,1.3178124059732632
-primary -0.25%,5,conditions,credit stress,22,7,16,1,5,7,0.5769748712431969
-primary -0.25%,5,conditions,rate stress,56,29,48,2,6,28,1.3525239243021736
-q5 robustness,1,all,all events,766,341,627,46,93,316,1.0380555235094266
-q5 robustness,1,category,Treasury,266,159,237,14,15,150,1.2171786941393385
-q5 robustness,1,category,Investment grade,144,117,112,6,26,96,0.9789220107226295
-q5 robustness,1,category,High yield,148,102,119,6,23,87,1.101594629330494
-q5 robustness,1,category,Muni,122,110,87,17,18,81,0.6100903429239997
-q5 robustness,1,category,Emerging markets,86,86,72,3,11,72,1.3011110780846196
-q5 robustness,1,size,<25bp,574,318,473,36,65,288,1.0727605913499385
-q5 robustness,1,size,25-50bp,151,109,119,9,23,96,0.9537615897060177
-q5 robustness,1,size,50-100bp,37,28,31,1,5,25,1.0211217201268743
-q5 robustness,1,size,>100bp,4,3,4,0,0,3,0.7595765755378019
-q5 robustness,1,formation,slow buildup,192,145,145,13,34,118,0.9068912179827993
-q5 robustness,1,formation,sudden,574,299,482,33,59,272,1.0598722816533277
-q5 robustness,1,conditions,calm,640,295,541,40,59,276,1.0334844420975253
-q5 robustness,1,conditions,credit stress,32,9,24,1,7,8,1.327376617106857
-q5 robustness,1,conditions,rate stress,94,37,62,5,27,32,0.8561638895382364
-q5 robustness,3,all,all events,766,341,661,32,73,329,1.386448829663113
-q5 robustness,3,category,Treasury,266,159,234,15,17,150,1.3627964741696488
-q5 robustness,3,category,Investment grade,144,117,123,4,17,103,1.2749725372182232
-q5 robustness,3,category,High yield,148,102,128,2,18,91,1.6592980104631057
-q5 robustness,3,category,Muni,122,110,100,8,14,93,0.8273176317892396
-q5 robustness,3,category,Emerging markets,86,86,76,3,7,76,1.7967129807349163
-q5 robustness,3,size,<25bp,574,318,497,25,52,301,1.359544099217088
-q5 robustness,3,size,25-50bp,151,109,129,6,16,97,1.4669810563882288
-q5 robustness,3,size,50-100bp,37,28,33,1,3,26,1.1479265245447754
-q5 robustness,3,size,>100bp,4,3,2,0,2,2,0.46169284921287673
-q5 robustness,3,formation,slow buildup,192,145,163,4,25,127,1.505922772624659
-q5 robustness,3,formation,sudden,574,299,498,28,48,283,1.357249173016824
-q5 robustness,3,conditions,calm,640,295,561,28,51,287,1.336886272765285
-q5 robustness,3,conditions,credit stress,32,9,23,1,8,8,1.2307597861360104
-q5 robustness,3,conditions,rate stress,94,37,77,3,14,34,1.9985336221115304
-q5 robustness,5,all,all events,766,341,679,29,58,319,1.3851668862534392
-q5 robustness,5,category,Treasury,266,159,247,6,13,150,1.3833358385185315
-q5 robustness,5,category,Investment grade,144,117,127,6,11,105,1.3023436964286512
-q5 robustness,5,category,High yield,148,102,126,4,18,93,1.549851086430897
-q5 robustness,5,category,Muni,122,110,100,12,10,92,0.8803573360604466
-q5 robustness,5,category,Emerging markets,86,86,79,1,6,79,1.8213687341373612
-q5 robustness,5,size,<25bp,574,318,506,23,45,294,1.3717136041294093
-q5 robustness,5,size,25-50bp,151,109,136,4,11,102,1.4925570538363735
-q5 robustness,5,size,50-100bp,37,28,34,1,2,26,1.3193692057180717
-q5 robustness,5,size,>100bp,4,3,3,1,0,3,0.7289366871591942
-q5 robustness,5,formation,slow buildup,192,145,164,8,20,130,1.2782660890095356
-q5 robustness,5,formation,sudden,574,299,515,21,38,279,1.41302658765914
-q5 robustness,5,conditions,calm,640,295,582,24,34,277,1.4050160659322533
-q5 robustness,5,conditions,credit stress,32,9,23,1,8,9,0.9651101287472634
-q5 robustness,5,conditions,rate stress,94,37,74,4,16,33,1.1710674275851276
+threshold,h,predictor,level,n_events,n_weeks,narrowed,insufficiently_narrowed,widened,narrowed_weeks,median_fraction_closed,n_treasury_timing_affected
+primary -0.25%,1,all,all events,256,146,208,14,34,138,0.9332439683811898,44
+primary -0.25%,1,category,Treasury,50,47,44,2,4,43,1.0537346998161956,44
+primary -0.25%,1,category,Investment grade,31,30,24,2,5,23,0.8261459289443865,0
+primary -0.25%,1,category,High yield,93,69,79,3,11,61,1.0125002670120746,0
+primary -0.25%,1,category,Muni,24,23,15,4,5,15,0.4763934841533201,0
+primary -0.25%,1,category,Emerging markets,58,58,46,3,9,46,0.9533460119291972,0
+primary -0.25%,1,size,25-50bp,205,136,166,13,26,124,0.9409507956112969,35
+primary -0.25%,1,size,50-100bp,45,34,37,1,7,31,0.9529304341523768,9
+primary -0.25%,1,size,>100bp,6,3,5,0,1,3,0.5921233036608584,0
+primary -0.25%,1,formation,slow buildup,66,52,55,1,10,46,0.9014549339793902,6
+primary -0.25%,1,formation,sudden,190,117,153,13,24,106,0.9479769501155697,38
+primary -0.25%,1,conditions,calm,178,110,154,9,15,104,0.9717813881537856,44
+primary -0.25%,1,conditions,credit stress,22,7,16,0,6,7,0.9106864830093133,0
+primary -0.25%,1,conditions,rate stress,56,29,38,5,13,27,0.6083547874137138,0
+primary -0.25%,3,all,all events,256,146,218,11,27,133,1.3260847113251142,44
+primary -0.25%,3,category,Treasury,50,47,41,4,5,39,0.9972447608067312,44
+primary -0.25%,3,category,Investment grade,31,30,25,2,4,24,1.0732322771125113,0
+primary -0.25%,3,category,High yield,93,69,80,1,12,62,1.6212281003385063,0
+primary -0.25%,3,category,Muni,24,23,21,1,2,21,0.9596877637620457,0
+primary -0.25%,3,category,Emerging markets,58,58,51,3,4,51,1.5921464944607453,0
+primary -0.25%,3,size,25-50bp,205,136,177,10,18,123,1.3285124966902986,35
+primary -0.25%,3,size,50-100bp,45,34,38,1,6,30,1.3599526076942805,9
+primary -0.25%,3,size,>100bp,6,3,3,0,3,2,0.46169284921287673,0
+primary -0.25%,3,formation,slow buildup,66,52,54,4,8,42,1.1194132044017162,6
+primary -0.25%,3,formation,sudden,190,117,164,7,19,108,1.355688797548178,38
+primary -0.25%,3,conditions,calm,178,110,157,8,13,100,1.3013480418960792,44
+primary -0.25%,3,conditions,credit stress,22,7,13,1,8,6,0.8820381549179195,0
+primary -0.25%,3,conditions,rate stress,56,29,48,2,6,27,1.661509318976909,0
+primary -0.25%,5,all,all events,256,146,234,7,15,145,1.3125518017651614,44
+primary -0.25%,5,category,Treasury,50,47,46,1,3,44,1.0372806851757521,44
+primary -0.25%,5,category,Investment grade,31,30,29,0,2,28,1.006500347146952,0
+primary -0.25%,5,category,High yield,93,69,85,2,6,65,1.6818308769334036,0
+primary -0.25%,5,category,Muni,24,23,19,3,2,19,1.0074611525038837,0
+primary -0.25%,5,category,Emerging markets,58,58,55,1,2,55,1.700923776619207,0
+primary -0.25%,5,size,25-50bp,205,136,188,5,12,132,1.3162556062284547,35
+primary -0.25%,5,size,50-100bp,45,34,42,1,2,33,1.3193692057180717,9
+primary -0.25%,5,size,>100bp,6,3,4,1,1,3,0.7289366871591942,0
+primary -0.25%,5,formation,slow buildup,66,52,58,3,5,48,1.2336268447531595,6
+primary -0.25%,5,formation,sudden,190,117,176,4,10,115,1.3193757716309702,38
+primary -0.25%,5,conditions,calm,178,110,170,4,4,110,1.3178124059732632,44
+primary -0.25%,5,conditions,credit stress,22,7,16,1,5,7,0.5769748712431969,0
+primary -0.25%,5,conditions,rate stress,56,29,48,2,6,28,1.3525239243021736,0
+q5 robustness,1,all,all events,766,341,627,46,93,316,1.0380555235094266,238
+q5 robustness,1,category,Treasury,266,159,237,14,15,150,1.2171786941393385,238
+q5 robustness,1,category,Investment grade,144,117,112,6,26,96,0.9789220107226295,0
+q5 robustness,1,category,High yield,148,102,119,6,23,87,1.101594629330494,0
+q5 robustness,1,category,Muni,122,110,87,17,18,81,0.6100903429239997,0
+q5 robustness,1,category,Emerging markets,86,86,72,3,11,72,1.3011110780846196,0
+q5 robustness,1,size,<25bp,574,318,473,36,65,288,1.0727605913499385,204
+q5 robustness,1,size,25-50bp,151,109,119,9,23,96,0.9537615897060177,25
+q5 robustness,1,size,50-100bp,37,28,31,1,5,25,1.0211217201268743,9
+q5 robustness,1,size,>100bp,4,3,4,0,0,3,0.7595765755378019,0
+q5 robustness,1,formation,slow buildup,192,145,145,13,34,118,0.9068912179827993,43
+q5 robustness,1,formation,sudden,574,299,482,33,59,272,1.0598722816533277,195
+q5 robustness,1,conditions,calm,640,295,541,40,59,276,1.0334844420975253,238
+q5 robustness,1,conditions,credit stress,32,9,24,1,7,8,1.327376617106857,0
+q5 robustness,1,conditions,rate stress,94,37,62,5,27,32,0.8561638895382364,0
+q5 robustness,3,all,all events,766,341,661,32,73,329,1.386448829663113,238
+q5 robustness,3,category,Treasury,266,159,234,15,17,150,1.3627964741696488,238
+q5 robustness,3,category,Investment grade,144,117,123,4,17,103,1.2749725372182232,0
+q5 robustness,3,category,High yield,148,102,128,2,18,91,1.6592980104631057,0
+q5 robustness,3,category,Muni,122,110,100,8,14,93,0.8273176317892396,0
+q5 robustness,3,category,Emerging markets,86,86,76,3,7,76,1.7967129807349163,0
+q5 robustness,3,size,<25bp,574,318,497,25,52,301,1.359544099217088,204
+q5 robustness,3,size,25-50bp,151,109,129,6,16,97,1.4669810563882288,25
+q5 robustness,3,size,50-100bp,37,28,33,1,3,26,1.1479265245447754,9
+q5 robustness,3,size,>100bp,4,3,2,0,2,2,0.46169284921287673,0
+q5 robustness,3,formation,slow buildup,192,145,163,4,25,127,1.505922772624659,43
+q5 robustness,3,formation,sudden,574,299,498,28,48,283,1.357249173016824,195
+q5 robustness,3,conditions,calm,640,295,561,28,51,287,1.336886272765285,238
+q5 robustness,3,conditions,credit stress,32,9,23,1,8,8,1.2307597861360104,0
+q5 robustness,3,conditions,rate stress,94,37,77,3,14,34,1.9985336221115304,0
+q5 robustness,5,all,all events,766,341,679,29,58,319,1.3851668862534392,238
+q5 robustness,5,category,Treasury,266,159,247,6,13,150,1.3833358385185315,238
+q5 robustness,5,category,Investment grade,144,117,127,6,11,105,1.3023436964286512,0
+q5 robustness,5,category,High yield,148,102,126,4,18,93,1.549851086430897,0
+q5 robustness,5,category,Muni,122,110,100,12,10,92,0.8803573360604466,0
+q5 robustness,5,category,Emerging markets,86,86,79,1,6,79,1.8213687341373612,0
+q5 robustness,5,size,<25bp,574,318,506,23,45,294,1.3717136041294093,204
+q5 robustness,5,size,25-50bp,151,109,136,4,11,102,1.4925570538363735,25
+q5 robustness,5,size,50-100bp,37,28,34,1,2,26,1.3193692057180717,9
+q5 robustness,5,size,>100bp,4,3,3,1,0,3,0.7289366871591942,0
+q5 robustness,5,formation,slow buildup,192,145,164,8,20,130,1.2782660890095356,43
+q5 robustness,5,formation,sudden,574,299,515,21,38,279,1.41302658765914,195
+q5 robustness,5,conditions,calm,640,295,582,24,34,277,1.4050160659322533,238
+q5 robustness,5,conditions,credit stress,32,9,23,1,8,9,0.9651101287472634,0
+q5 robustness,5,conditions,rate stress,94,37,74,4,16,33,1.1710674275851276,0

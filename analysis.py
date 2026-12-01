@@ -55,6 +55,8 @@ VALID_START, VALID_END = "2017-09-01", "2020-02-29"
 CREDIT = ("2020-03-01", "2020-04-30")
 RATE = ("2022-01-01", "2022-12-31")
 CREDIT_SPLIT = "2020-03-23"                     # Fed corporate bond backstop announcement
+TREASURY_BREAK = "2021-01-11"                   # Treasury NAV timing change (spec change log 2026-11-30)
+TIMING_FLAG_LEVEL = "flagged, excluded from price-share summaries"
 
 CATEGORY_ORDER = ["Treasury", "Investment grade", "High yield", "Muni", "Emerging markets"]
 SIZE_ORDER = ["<25bp", "25-50bp", "50-100bp", ">100bp"]
@@ -128,6 +130,20 @@ def calendar_week(dates) -> pd.Series:
     return (d - pd.to_timedelta(d.dt.day_of_week, unit="D")).dt.strftime("%Y-%m-%d")
 
 
+def treasury_timing_affected(category, dates) -> np.ndarray:
+    """spec.md change log 2026-11-30: Treasury events dated before 2021-01-11 are measurement-
+    affected (NAV struck at 3pm, before the 4pm close), except events inside the credit-stress
+    window of spec.md section 10, which are kept."""
+    d = pd.DatetimeIndex(pd.to_datetime(dates))
+    credit = (d >= CREDIT[0]) & (d <= CREDIT[1])
+    return np.asarray((pd.Series(category).to_numpy() == "Treasury") & (d < TREASURY_BREAK) & ~credit)
+
+
+def price_share_population(ev: pd.DataFrame) -> pd.DataFrame:
+    """Events eligible for price-share summaries: everything except timing-affected Treasury events."""
+    return ev[~ev["treasury_timing_affected"]]
+
+
 def event_table(rp: pd.DataFrame, flag: str) -> pd.DataFrame:
     """One row per event (rp[flag] True) with predictors and outcomes at every horizon."""
     ev = rp[rp[flag]].copy()
@@ -136,8 +152,9 @@ def event_table(rp: pd.DataFrame, flag: str) -> pd.DataFrame:
     ev["formation"] = formation(ev["dg_back1"], ev["dg_back5"])
     ev["conditions"] = market_conditions(ev["date"])
     ev["conditions_split"] = market_conditions(ev["date"], split=True)
+    ev["treasury_timing_affected"] = treasury_timing_affected(ev["category"], ev["date"])
     cols = ["ticker", "category", "date", "week", "discount", "log_gap", "size", "formation",
-            "conditions", "conditions_split", "dg_back1", "dg_back5"]
+            "conditions", "conditions_split", "treasury_timing_affected", "dg_back1", "dg_back5"]
     for h in HORIZONS:
         RP, RN, dg = ev[f"RP_{h}"], ev[f"RN_{h}"], ev[f"dg_{h}"]
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -402,7 +419,8 @@ def closure_counts(ev: pd.DataFrame, threshold: str, terms=("category", "size", 
                              "insufficiently_narrowed": int((grp == "insufficiently narrowed").sum()),
                              "widened": int((grp == "widened").sum()),
                              "narrowed_weeks": x.loc[grp == "narrowed", "week"].nunique(),
-                             "median_fraction_closed": float(np.median(x[f"dg_{h}"] / x["log_gap"].abs()))})
+                             "median_fraction_closed": float(np.median(x[f"dg_{h}"] / x["log_gap"].abs())),
+                             "n_treasury_timing_affected": int(x["treasury_timing_affected"].sum())})
     return pd.DataFrame(rows)
 
 
@@ -522,6 +540,10 @@ def event_counts(ev_primary: pd.DataFrame, ev_q5: pd.DataFrame) -> pd.DataFrame:
                 for c in COND_ORDER:
                     xc = x[x["conditions"] == c]
                     row[f"events_{c}"], row[f"weeks_{c}"] = len(xc), xc["week"].nunique()
+                fl = x[x["treasury_timing_affected"]]
+                row["treasury_timing_affected"] = len(fl)
+                for c in COND_ORDER:
+                    row[f"after_treatment_events_{c}"] = int(((x["conditions"] == c) & ~x["treasury_timing_affected"]).sum())
                 rows.append(row)
     return pd.DataFrame(rows)
 
@@ -569,7 +591,8 @@ def plot_event_paths(paths: pd.DataFrame, path: Path) -> None:
         ax.set_xlim(-5.3, 6.3)
     axes[0].set_ylabel("mean cumulative total log return from day 0 (bp)", color=INK2, fontsize=8)
     axes[0].legend(loc="lower left", fontsize=8, frameon=False, labelcolor=INK)
-    fig.suptitle("Price and NAV after primary large-discount events (discount <= -0.25%); bands: 95% CI, clustered by week",
+    fig.suptitle("Price and NAV after primary large-discount events (discount <= -0.25%), excluding Treasury "
+                 "timing-affected events; bands: 95% CI, clustered by week",
                  color=INK, fontsize=10, x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(path, dpi=150, facecolor=SURFACE)
@@ -620,7 +643,7 @@ def plot_price_share(gm: pd.DataFrame, path: Path, xlim=(-6.0, 6.0)) -> None:
     handles = [Line2D([], [], color=C_PRICE, marker="o", lw=2, mec=SURFACE, label="mean with 95% CI (clustered by week)"),
                Line2D([], [], ls="", marker="D", mfc=SURFACE, mec=INK, label="median")]
     fig.legend(handles=handles, loc="upper right", ncol=2, fontsize=8, frameon=False, labelcolor=INK)
-    fig.suptitle("Price share of gap closing at h = 5, narrowed primary events",
+    fig.suptitle("Price share of gap closing at h = 5, narrowed primary events (Treasury timing-affected events excluded)",
                  color=INK, fontsize=10, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.subplots_adjust(wspace=0.55)
@@ -703,29 +726,32 @@ def _sign(x) -> int:
 
 def price_share_robust_table(ev: pd.DataFrame, n_boot: int = ROBUST_BOOT, seed: int = ROBUST_SEED) -> pd.DataFrame:
     h = ROBUST_H
-    nar = ev[ev[f"group_{h}"] == "narrowed"]
+    nar_all = ev[ev[f"group_{h}"] == "narrowed"]
+    nar = price_share_population(nar_all)
+    groups = [(term, lev, nar if term == "all" else nar[nar[term] == lev])
+              for term in ["all"] + ROBUST_TERMS
+              for lev in (["all narrowed events"] if term == "all" else LEVELS[term])]
+    groups.append(("treasury_timing_affected", TIMING_FLAG_LEVEL, nar_all[nar_all["treasury_timing_affected"]]))
     rows = []
-    for term in ["all"] + ROBUST_TERMS:
-        for lev in (["all narrowed events"] if term == "all" else LEVELS[term]):
-            x = nar if term == "all" else nar[nar[term] == lev]
-            r = week_bootstrap(x[f"RP_{h}"], x[f"RN_{h}"], x[f"dg_{h}"], x[f"price_share_{h}"], x["week"],
-                               n_boot, seed)
-            cm = clustered_mean(x[f"price_share_{h}"], x["week"]) if len(x) else {}
-            row = {"status": ROBUST_STATUS, "h": h, "predictor": term, "level": lev,
-                   "n_events": r["n_events"], "n_weeks": r["n_weeks"], "flag": r["status"],
-                   "mean_dg_bp": x[f"dg_{h}"].mean() * 1e4 if len(x) else np.nan,
-                   "mean_approx_resid_bp": ((x[f"RP_{h}"] - x[f"RN_{h}"] - x[f"dg_{h}"]).mean() * 1e4
-                                            if len(x) else np.nan)}
-            for k in ROBUST_STATS:
-                row[k] = r[k]
-                row[f"{k}_ci_low"] = r.get(f"{k}_ci_low", np.nan)
-                row[f"{k}_ci_high"] = r.get(f"{k}_ci_high", np.nan)
-            row["mean_share_ci_low_cluster_t"] = cm.get("ci_low", np.nan)
-            row["mean_share_ci_high_cluster_t"] = cm.get("ci_high", np.nan)
-            row["invalid_bootstrap_draws"] = sum(r["n_invalid"].values())
-            signs = {_sign(r[k]) for k in ("mean_share", "median_share", "agg_share")} if len(x) else set()
-            row["share_sign_disagreement"] = len(signs) > 1
-            rows.append(row)
+    for term, lev, x in groups:
+        r = week_bootstrap(x[f"RP_{h}"], x[f"RN_{h}"], x[f"dg_{h}"], x[f"price_share_{h}"], x["week"],
+                           n_boot, seed)
+        cm = clustered_mean(x[f"price_share_{h}"], x["week"]) if len(x) else {}
+        row = {"status": ROBUST_STATUS, "h": h, "predictor": term, "level": lev,
+               "n_events": r["n_events"], "n_weeks": r["n_weeks"], "flag": r["status"],
+               "mean_dg_bp": x[f"dg_{h}"].mean() * 1e4 if len(x) else np.nan,
+               "mean_approx_resid_bp": ((x[f"RP_{h}"] - x[f"RN_{h}"] - x[f"dg_{h}"]).mean() * 1e4
+                                        if len(x) else np.nan)}
+        for k in ROBUST_STATS:
+            row[k] = r[k]
+            row[f"{k}_ci_low"] = r.get(f"{k}_ci_low", np.nan)
+            row[f"{k}_ci_high"] = r.get(f"{k}_ci_high", np.nan)
+        row["mean_share_ci_low_cluster_t"] = cm.get("ci_low", np.nan)
+        row["mean_share_ci_high_cluster_t"] = cm.get("ci_high", np.nan)
+        row["invalid_bootstrap_draws"] = sum(r["n_invalid"].values())
+        signs = {_sign(r[k]) for k in ("mean_share", "median_share", "agg_share")} if len(x) else set()
+        row["share_sign_disagreement"] = len(signs) > 1
+        rows.append(row)
     out = pd.DataFrame(rows)
     for k in ("mean_share", "median_share", "agg_share"):           # 1 = highest share in predictor
         out[f"rank_{k}"] = np.nan
@@ -736,6 +762,33 @@ def price_share_robust_table(ev: pd.DataFrame, n_boot: int = ROBUST_BOOT, seed: 
     out["rank_differs_across_measures"] = ranks.nunique(axis=1).gt(1) & out["predictor"].ne("all")
     out["bootstrap"] = f"{n_boot} calendar-week resamples within group, seed {seed}, 2.5/97.5 percentiles"
     return out
+
+
+def treasury_flagged_summary(ev: pd.DataFrame, ev_q5: pd.DataFrame, n_boot: int = ROBUST_BOOT,
+                             seed: int = ROBUST_SEED) -> pd.DataFrame:
+    """The timing-affected Treasury events, reported separately (spec change log 2026-11-30):
+    counts, median share, aggregate share and bp contributions over their narrowed events at h=5."""
+    h, rows = ROBUST_H, []
+    for thr, e in (("primary -0.25%", ev), ("q5 robustness", ev_q5)):
+        fl = e[e["treasury_timing_affected"]] if len(e) else e
+        nar = fl[fl[f"group_{h}"] == "narrowed"] if len(fl) else fl
+        r = week_bootstrap(nar[f"RP_{h}"] if len(nar) else [], nar[f"RN_{h}"] if len(nar) else [],
+                           nar[f"dg_{h}"] if len(nar) else [], nar[f"price_share_{h}"] if len(nar) else [],
+                           nar["week"] if len(nar) else [], n_boot, seed)
+        row = {"threshold": thr, "h": h, "n_flagged": len(fl),
+               "n_flagged_by_fund": "; ".join(f"{k} {v}" for k, v in fl["ticker"].value_counts().sort_index().items())
+               if len(fl) else "",
+               "first_date": fl["date"].min() if len(fl) else None, "last_date": fl["date"].max() if len(fl) else None,
+               "n_flagged_narrowed": len(nar), "n_weeks_narrowed": r["n_weeks"],
+               "n_treasury_kept_credit_stress": int(((e["category"] == "Treasury") & (e["date"] < TREASURY_BREAK)
+                                                     & ~e["treasury_timing_affected"]).sum()) if len(e) else 0,
+               "mean_dg_bp": nar[f"dg_{h}"].mean() * 1e4 if len(nar) else np.nan, "flag": r["status"]}
+        for k in ROBUST_STATS:
+            row[k] = r[k]
+            row[f"{k}_ci_low"] = r.get(f"{k}_ci_low", np.nan)
+            row[f"{k}_ci_high"] = r.get(f"{k}_ci_high", np.nan)
+        rows.append(row)
+    return pd.DataFrame(rows)
 
 
 def plot_contributions(tab: pd.DataFrame, path: Path) -> None:
@@ -939,14 +992,18 @@ def main(argv: list[str] | None = None) -> int:
     counts.to_csv(OUT / "event_counts.csv", index=False)
     closure = pd.concat([closure_counts(ev, "primary -0.25%"), closure_counts(ev_q5, "q5 robustness")])
     closure.to_csv(OUT / "closure_groups.csv", index=False)
-    paths = event_paths(rp, ev)
+    # Treasury treatment (spec change log 2026-11-30): timing-affected events leave Figure 1's
+    # paths and every price-share summary; they are reported separately.
+    ev_ps, ev_q5_ps = price_share_population(ev), price_share_population(ev_q5)
+    treasury_flagged_summary(ev, ev_q5).to_csv(OUT / "treasury_flagged_summary.csv", index=False)
+    paths = event_paths(rp, ev_ps)
     paths.to_csv(OUT / "event_paths.csv", index=False)
 
-    checks = [("baseline", ev, PRIMARY_H, "conditions"),
-              ("R1 q5 threshold", ev_q5, PRIMARY_H, "conditions"),
-              ("R2 h=3", ev, 3, "conditions"),
-              ("R3 excluding Mar-Apr 2020", ev[~ev["date"].between(*CREDIT)], PRIMARY_H, "conditions"),
-              ("R4 credit stress split at 2020-03-23", ev, PRIMARY_H, "conditions_split")]
+    checks = [("baseline", ev_ps, PRIMARY_H, "conditions"),
+              ("R1 q5 threshold", ev_q5_ps, PRIMARY_H, "conditions"),
+              ("R2 h=3", ev_ps, 3, "conditions"),
+              ("R3 excluding Mar-Apr 2020", ev_ps[~ev_ps["date"].between(*CREDIT)], PRIMARY_H, "conditions"),
+              ("R4 credit stress split at 2020-03-23", ev_ps, PRIMARY_H, "conditions_split")]
     gms, regs, pops = [], [], []
     for name, data, h, cterm in checks:
         gms.append(group_means(data, h, name, cterm))
@@ -954,14 +1011,16 @@ def main(argv: list[str] | None = None) -> int:
         regs.append(tab)
         grp = data[f"group_{h}"]
         pops.append({"result": f"price-share means and event regression: {name}",
-                     "population": ("event_q5 events" if data is ev_q5 else "primary events")
-                     + (" excluding 2020-03-01..2020-04-30" if name.startswith("R3") else ""),
+                     "population": ("event_q5 events" if data is ev_q5_ps else "primary events")
+                     + " excluding Treasury timing-affected events"
+                     + (" and 2020-03-01..2020-04-30" if name.startswith("R3") else ""),
                      "h": h, "events": len(data), "weeks": data["week"].nunique(),
                      "excluded_widened": int((grp == "widened").sum()),
                      "excluded_insufficiently_narrowed": int((grp == "insufficiently narrowed").sum()),
                      "used_narrowed": int((grp == "narrowed").sum()),
                      "used_weeks": data.loc[grp == "narrowed", "week"].nunique(),
-                     "excluded_by_check": int(len(ev) - len(data)) if name.startswith("R3") else 0,
+                     "excluded_treasury_timing_affected": int((ev_q5 if data is ev_q5_ps else ev)["treasury_timing_affected"].sum()),
+                     "excluded_by_check": int(len(ev_ps) - len(data)) if name.startswith("R3") else 0,
                      "regression_terms_not_identified": "; ".join(fit.dropped) or "none",
                      "notes": "; ".join(fit.notes)})
     gm_all, reg_all = pd.concat(gms, ignore_index=True), pd.concat(regs, ignore_index=True)
