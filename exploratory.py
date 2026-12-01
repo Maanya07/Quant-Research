@@ -23,7 +23,9 @@ not counted as a loss:
 
 A negative discount_change means the discount got smaller. D cancels from the discount
 change, so a distribution alone never moves it. Every primary event is included, also those
-whose discount widened. Uncertainty uses the project's existing approach: means with 95%
+whose discount widened, except the Treasury timing-affected events (spec.md change log
+2026-11-30), which are excluded from the summaries and regressions and reported in their own
+row. Uncertainty uses the project's existing approach: means with 95%
 intervals clustered by calendar week (t with G-1 df), and OLS on the four predictors with
 week-clustered standard errors (analysis.py).
 
@@ -73,7 +75,7 @@ def dollar_outcomes(rp: pd.DataFrame, h: int = H) -> pd.DataFrame:
 def event_dollar_table(rp: pd.DataFrame, h: int = H) -> pd.DataFrame:
     """Primary events with the spec's predictors (from analysis.event_table) and dollar outcomes."""
     ev = A.event_table(rp, "event")[["ticker", "category", "date", "week", "discount", "size",
-                                     "formation", "conditions", f"group_{h}"]]
+                                     "formation", "conditions", "treasury_timing_affected", f"group_{h}"]]
     d = dollar_outcomes(rp, h).drop(columns=["discount"])
     ev = ev.merge(d, on=["ticker", "date"], how="left", validate="one_to_one")
     if ev[list(OUTCOMES)].isna().any().any():
@@ -82,31 +84,36 @@ def event_dollar_table(rp: pd.DataFrame, h: int = H) -> pd.DataFrame:
 
 
 def group_table(ev: pd.DataFrame) -> pd.DataFrame:
+    """Group summaries over events outside the Treasury timing flag (spec change log
+    2026-11-30); the flagged events get their own row."""
+    kept = A.price_share_population(ev)
+    groups = [(term, lev, kept if term == "all" else kept[kept[term] == lev])
+              for term in ["all"] + TERMS
+              for lev in (["all events"] if term == "all" else A.LEVELS[term])]
+    groups.append(("treasury_timing_affected", A.TIMING_FLAG_LEVEL, ev[ev["treasury_timing_affected"]]))
     rows = []
-    for term in ["all"] + TERMS:
-        levels = ["all events"] if term == "all" else A.LEVELS[term]
-        for lev in levels:
-            x = ev if term == "all" else ev[ev[term] == lev]
-            if x.empty:
-                continue
-            row = {"status": LABEL, "predictor": term, "level": lev, "n_events": len(x),
-                   "n_weeks": x["week"].nunique(),
-                   "mean_start_discount": x["start_discount"].mean(),
-                   "n_smaller": int((x["direction"] == "smaller").sum()),
-                   "n_larger": int((x["direction"] == "larger").sum()),
-                   "n_unchanged": int((x["direction"] == "unchanged").sum()),
-                   "n_fully_closed": int(x["fully_closed"].sum())}
-            for col in OUTCOMES:
-                m = A.clustered_mean(x[col], x["week"])
-                row.update({f"{col}_mean": m["mean"], f"{col}_ci_low": m["ci_low"],
-                            f"{col}_ci_high": m["ci_high"], f"{col}_median": m["median"]})
-                if m["status"] != "estimated":
-                    row["note"] = m["status"]
-            rows.append(row)
+    for term, lev, x in groups:
+        if x.empty:
+            continue
+        row = {"status": LABEL, "predictor": term, "level": lev, "n_events": len(x),
+               "n_weeks": x["week"].nunique(),
+               "mean_start_discount": x["start_discount"].mean(),
+               "n_smaller": int((x["direction"] == "smaller").sum()),
+               "n_larger": int((x["direction"] == "larger").sum()),
+               "n_unchanged": int((x["direction"] == "unchanged").sum()),
+               "n_fully_closed": int(x["fully_closed"].sum())}
+        for col in OUTCOMES:
+            m = A.clustered_mean(x[col], x["week"])
+            row.update({f"{col}_mean": m["mean"], f"{col}_ci_low": m["ci_low"],
+                        f"{col}_ci_high": m["ci_high"], f"{col}_median": m["median"]})
+            if m["status"] != "estimated":
+                row["note"] = m["status"]
+        rows.append(row)
     return pd.DataFrame(rows)
 
 
 def regressions(ev: pd.DataFrame) -> pd.DataFrame:
+    ev = A.price_share_population(ev).reset_index(drop=True)      # Treasury timing flag excluded
     X, names, dropped = A.dummies(ev, TERMS)
     tabs = []
     for col in OUTCOMES:
@@ -167,8 +174,10 @@ def plot(gt: pd.DataFrame, path, lim: float = 2.5) -> None:
                               ("nav_change", "NAV change (cash paid out added back)"),
                               ("discount_change", "Change in discount (negative = smaller)"))]
     fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8, frameon=False, labelcolor=A.INK)
-    fig.suptitle("EXPLORATORY: five sessions after a discount of 0.25% or more, all 256 events. "
-                 "Mean with 95% CI clustered by calendar week", color=A.INK, fontsize=10, x=0.01, ha="left")
+    n_all = int(gt.loc[gt["predictor"] == "all", "n_events"].iloc[0])
+    fig.suptitle(f"EXPLORATORY: five sessions after a discount of 0.25% or more, {n_all} events "
+                 "(Treasury timing-affected events excluded). Mean with 95% CI clustered by calendar week",
+                 color=A.INK, fontsize=10, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0.07, 1, 0.95))
     fig.subplots_adjust(wspace=0.6)
     fig.savefig(path, dpi=150, facecolor=A.SURFACE)
@@ -190,7 +199,8 @@ def main() -> int:
     reg.to_csv(A.OUT / "exploratory_dollar_regressions.csv", index=False)
     plot(gt, A.FIG / "fig3_exploratory_price_nav_change.png")
     a = gt[gt["predictor"] == "all"].iloc[0]
-    print(f"{LABEL}: {len(ev)} events | price {a.price_change_mean:+.2f}, NAV {a.nav_change_mean:+.2f}, "
+    print(f"{LABEL}: {a.n_events} events ({int(ev['treasury_timing_affected'].sum())} Treasury timing-affected "
+          f"excluded) | price {a.price_change_mean:+.2f}, NAV {a.nav_change_mean:+.2f}, "
           f"discount {a.discount_change_mean:+.2f} per $100 | smaller {a.n_smaller}, larger {a.n_larger}, "
           f"fully closed {a.n_fully_closed}")
     return 0

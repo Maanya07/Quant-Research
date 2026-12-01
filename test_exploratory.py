@@ -120,5 +120,35 @@ class TestGroupsAndRegression(unittest.TestCase):
         self.assertEqual(allrow["n_weeks"], 3)
 
 
+class TestTreasuryTreatment(unittest.TestCase):
+    """Timing-affected Treasury events (spec change log 2026-11-30) leave the summaries and
+    regressions and are reported in a separate row."""
+
+    def setUp(self):
+        t = panel([100] * 5, [100] * 5, ticker="TLT", start="2019-03-01")      # flagged
+        t["category"] = "Treasury"
+        k = panel([99] * 5, [100] * 5, ticker="TLT2", start="2020-03-02")      # credit stress: kept
+        k["category"] = "Treasury"
+        l1 = panel([97] * 5, [100] * 5, ticker="LQD", start="2019-06-03")
+        l2 = panel([99.5] * 5, [100] * 5, ticker="IGSB", start="2019-09-02")
+        self.ev = X.event_dollar_table(A.add_returns(pd.concat([t, k, l1, l2], ignore_index=True)))
+
+    def test_event_table_has_flag(self):
+        flags = self.ev.set_index("ticker")["treasury_timing_affected"]
+        self.assertEqual(flags.to_dict(), {"TLT": True, "TLT2": False, "LQD": False, "IGSB": False})
+
+    def test_group_table_excludes_flagged_and_reports_them_separately(self):
+        g = X.group_table(self.ev).set_index(["predictor", "level"])
+        self.assertEqual(g.loc[("all", "all events"), "n_events"], 3)
+        self.assertEqual(g.loc[("category", "Treasury"), "n_events"], 1)
+        flagged = g.loc[("treasury_timing_affected", A.TIMING_FLAG_LEVEL)]
+        self.assertEqual(flagged["n_events"], 1)
+        self.assertAlmostEqual(flagged["price_change_mean"], 2.0)
+
+    def test_regressions_exclude_flagged(self):
+        r = X.regressions(self.ev)
+        self.assertTrue((r["n"] == 3).all())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -916,7 +916,8 @@ def plot_contributions(tab: pd.DataFrame, path: Path) -> None:
                       label="mean log-gap change dg (= RP - RN only when no distribution occurs)")]
     fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8, frameon=False, labelcolor=INK)
     fig.suptitle("EXPLORATORY ROBUSTNESS (added after the original results were seen): "
-                 "contributions to gap narrowing at h = 5, narrowed primary events",
+                 "contributions to gap narrowing at h = 5, narrowed primary events "
+                 "(Treasury timing-affected events excluded)",
                  color=INK, fontsize=10, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0.08, 1, 0.95))
     fig.subplots_adjust(wspace=0.75)
