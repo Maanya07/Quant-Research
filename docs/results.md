@@ -1,10 +1,12 @@
 # Day 2 results: how large bond ETF discounts close
 
-Branch `maanya/day2-analysis`, uncommitted. Method: `spec.md` sections 7–12. `spec.md` is still an
+Committed on `maanya/day2-analysis` (2ac4dca); the corrections of 2026-11-30 are on
+`maanya/day2-followup`. Method: `spec.md` sections 7–12. `spec.md` is still an
 **unsigned draft**, so these results should not be presented as a frozen, pre-registered analysis
 until both authors sign it off. Everything below is a **historical association** in the
 2015-01-02 to 2026-11-18 sample. There was no out-of-time evaluation, so nothing here measures
-forecasting accuracy on unseen dates.
+forecasting accuracy on unseen dates. **We have not demonstrated reliable prediction**: the
+results describe what happened after past events, and the predictors explain little of it.
 
 Reproduce:
 ```
@@ -17,14 +19,42 @@ behind each result are in `data/clean/analysis/populations.csv`.
 
 ## Headline
 
-After a discount of at least 0.25%, the gap usually closes within five sessions (234 of 256
-events). On average the **NAV falling did most of that closing, not the ETF price recovering**.
-Across all events, the price rose about 10–12bp over the next 5 sessions while the NAV fell about
-42bp (Figure 1).
+There were 256 primary events (discount of at least 0.25%). Within five sessions:
+- **234 narrowed materially**: the log gap shrank by at least a quarter of its starting size
+  (the spec's "narrowed" group). That is not the same as closing. The exploratory dollar
+  follow-up counts 168 of 256 discounts that were gone, or had turned into a premium, by
+  session 5, and 242 of 256 that got smaller at all.
+- **22 did not narrow materially**: 15 widened and 7 narrowed by less than a quarter.
 
-None of the four predictors reliably explains *which* events close through price. The one
+How the narrowing happened depends on which events are counted:
+
+| Population | ETF price, next 5 sessions | NAV, next 5 sessions | Source |
+|---|---|---|---|
+| All 256 events | +11bp | −42bp | `event_outcomes.csv`, Figure 1 |
+| 234 that narrowed materially | +31bp [95% CI −1, +65] | −31bp [−60, −2] | exploratory robustness check |
+| 22 that did not | −205bp | −168bp | `event_outcomes.csv` |
+
+Values are mean total log returns with distributions added back; intervals are calendar-week
+bootstrap intervals.
+
+- **Across all 256 events**, the NAV falling did more than the price recovering.
+- **Among the 234 that narrowed materially**, price and NAV contributed about equally.
+- The difference comes from the 22 other events. These were mostly large market declines, which
+  pull the all-event price average down.
+
+So "NAV did most of the narrowing" should not be presented without saying which events it
+covers. The intervals are wide.
+
+None of the four predictors reliably explains *which* events narrow through price. The one
 association that holds in most checks is that **2022 rate-stress events had a lower price share
 than calm-period events**.
+
+The exploratory checks (Section 9) add two observations. Both are descriptive, with wide
+intervals:
+- In calm periods, the price rise did more of the narrowing.
+- In 2022 rate stress, price and NAV both fell, and NAV fell further.
+
+Numbers labelled exploratory come from checks added after these results were seen.
 
 ## 1. Events
 
@@ -58,15 +88,16 @@ their sample, data vendors and fund list differ.
 
 Event study (`validation_event_study.csv`; every day in a fund's top or bottom 5% within the
 window):
-- **Premiums** closed mainly through NAV catching up, as Shim and Todorov report. Five sessions
+- **Premiums** narrowed mainly through NAV catching up, as Shim and Todorov report. Five sessions
   later the NAV had risen more than the price in every category; for high yield, NAV rose +22bp
   while price fell −2bp.
-- **Discounts** in this calm window closed mainly through **price**. For high yield, price rose
+- **Discounts** in this calm window narrowed mainly through **price**. For high yield, price rose
   +33bp while NAV fell −11bp; for EM, +21bp against −22bp.
 
 ## 3. Main event analysis (primary events, h = 5)
 
-**Closure groups** (`closure_groups.csv`):
+**Closure groups** (`closure_groups.csv`). "Narrowed" means the log gap shrank by at least 25% of
+its starting size (spec section 9), not that it closed fully.
 - At h = 5: 234 narrowed, 7 insufficiently narrowed, 15 widened.
 - At h = 1: 208 / 14 / 34.
 - At h = 3: 218 / 11 / 27.
@@ -75,7 +106,7 @@ Widened and insufficiently narrowed events are excluded from price-share means a
 regression, as the spec requires.
 
 **Price share by group** (`group_means.csv`, Figure 2). These are means with 95% CIs clustered by
-week; medians are in brackets.
+week, with medians in the last column.
 
 | Group | n (weeks) | Mean price share [95% CI] | Median |
 |---|---|---|---|
@@ -123,7 +154,7 @@ These regress `RP(t,h)` and `RN(t,h)` on `g_t`; the implied price share is bP / 
 | Muni | 0.14 (0.40) | 0.88 (0.56) |
 | Emerging markets | −0.09 (0.29) | −0.09 (0.66) |
 
-Across ordinary days, the gap is closed mainly by NAV movement (shares well below 0.5), but only
+Across ordinary days, gap changes come mainly from NAV movement (shares well below 0.5), but only
 high yield is estimated precisely.
 
 With the condition interactions (`alldays_interactions.csv`), **munis are the only category whose
@@ -140,7 +171,7 @@ difference with p < 0.4.
 | **H2** Sudden discounts close more through price | **Not supported** | Sudden minus slow is +0.01 (p = 0.99). The sign flips across robustness checks (−0.34 to +1.00), and no check has p < 0.13. Median shares are 0.82 sudden vs 0.61 slow, but that difference is not tested in the spec. Figure 1 paths look alike for both. |
 | **H3** In credit stress, more of the gap closes through NAV | **Not supported; underpowered** | The event-level credit coefficient is −4.17 (p = 0.22) from 16 narrowed events in 7 weeks. In the all-days regressions, HY, IG and EM show no credit difference, and munis go the *opposite* way (price share 1.40 vs 0.00). |
 | **H4** Credit stress (2020) and rate stress (2022) differ | **Supported for munis only** | All-days muni credit vs rate difference: 2.36 at h = 5 (p < 0.001) and 1.28 at h = 3 (p = 0.02). The event-level credit and rate coefficients are not distinguishable from each other. |
-| **H5** Treasuries rarely reach the threshold, and their gaps close quickly | **Partly** | SHY has 0 events and IEF 4, but TLT has 46. Treasury gaps narrowed by h = 1 in 88% of events against 80% for the other categories. **All 50 Treasury events predate 2021-01-11**, the unexplained TLT/IEF premium break (see limitations). |
+| **H5** Treasuries rarely reach the threshold, and their gaps close quickly | **Partly** | SHY has 0 events and IEF 4, but TLT has 46. Treasury gaps narrowed by at least a quarter by h = 1 in 88% of events, against 80% for the other categories. **All 50 Treasury events predate 2021-01-11**, the unexplained TLT/IEF premium break (see limitations). |
 
 ## 6. Robustness (spec section 12; `robustness_group_means.csv`, `robustness_regressions.csv`)
 
@@ -218,3 +249,20 @@ Coefficients are relative to the reference levels.
 | `data/clean/analysis/populations.csv` | Population, exclusions and unidentified terms behind each result |
 | `figures/fig1_event_paths.png` | Mean price and NAV paths, sudden vs slow |
 | `figures/fig2_price_share.png` | Price share by group, with means, 95% CIs and medians |
+
+## 9. Exploratory checks added after the results were seen (2026-11-30)
+
+**Exploratory.** Both checks below were added after the results above had been seen. They are
+not part of the pre-specified analysis in `spec.md`. They change no rule, definition or earlier
+output, and should be presented as exploratory.
+
+- **Price-share robustness:** [docs/price_share_robustness.md](price_share_robustness.md)
+  (`python analysis.py --price-share-robust`).
+  - For the 234 materially narrowed events at h = 5, it compares the mean, median and aggregate
+    price share, with calendar-week bootstrap intervals.
+  - `figures/fig_contributions.png` shows the mean price and NAV contributions.
+  - The three summaries often disagree in sign, and group rankings change between them. These
+    flags are descriptive, not established differences.
+- **Price, NAV and discount changes per $100 of starting NAV:** `exploratory.py`. Outputs are
+  `data/clean/analysis/exploratory_*.csv` and `figures/fig3_exploratory_price_nav_change.png`.
+  It covers all 256 events, including those that widened, and has no separate write-up.

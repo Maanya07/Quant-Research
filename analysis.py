@@ -628,9 +628,294 @@ def plot_price_share(gm: pd.DataFrame, path: Path, xlim=(-6.0, 6.0)) -> None:
     plt.close(fig)
 
 
+# =========================================================================== exploratory robustness
+# EXPLORATORY ROBUSTNESS, added 2026-11-30 after the original results were seen. Runs only with
+# `python analysis.py --price-share-robust`; the default run is unchanged. It uses the existing
+# primary events, h = 5, the existing group_5 == "narrowed" filter and the existing RP_5, RN_5,
+# dg_5 and price_share_5 (same dividend handling), and summarises them three ways.
+
+ROBUST_STATUS = "EXPLORATORY ROBUSTNESS (added after the original results were seen)"
+ROBUST_H = 5
+ROBUST_BOOT = 10_000
+ROBUST_SEED = 42
+ROBUST_LIMITED_WEEKS = 10
+ROBUST_TERMS = ["category", "size", "formation", "conditions"]
+ROBUST_STATS = ["mean_RP_bp", "mean_negRN_bp", "mean_share", "median_share", "agg_share"]
+
+
+def _point_stats(RP_bp, nRN_bp, dg, share) -> dict:
+    with np.errstate(divide="ignore", invalid="ignore"):
+        agg = RP_bp.sum() / (dg.sum() * 1e4)
+    return {"mean_RP_bp": RP_bp.mean(), "mean_negRN_bp": nRN_bp.mean(), "mean_share": share.mean(),
+            "median_share": np.median(share), "agg_share": agg}
+
+
+def week_bootstrap(RP, RN, dg, share, weeks, n_boot: int = ROBUST_BOOT, seed: int = ROBUST_SEED) -> dict:
+    """Point estimates and calendar-week bootstrap draws for one group of events.
+
+    Each resample draws the group's G weeks with replacement (G draws) and keeps every event in
+    each drawn week, once per time the week is drawn. All statistics are computed on those pooled
+    event rows (never by averaging weekly averages). A fresh generator seeded with `seed` is used
+    for every group, so a group's result does not depend on which other groups were run.
+    RP, RN and dg are log returns; RP and -RN are reported in bp, shares are unitless.
+    """
+    RP, RN, dg, share = (np.asarray(v, float) for v in (RP, RN, dg, share))
+    n = len(RP)
+    codes, uniq = pd.factorize(pd.Series(weeks).astype(str))
+    G = len(uniq)
+    res = {"n_events": n, "n_weeks": G, "draws": None, "n_invalid": {}}
+    if n == 0:
+        res.update({k: np.nan for k in ROBUST_STATS})
+        res["status"] = "no eligible events"
+        return res
+    res.update(_point_stats(RP * 1e4, -RN * 1e4, dg, share))
+    if G < 2:
+        res["status"] = "fewer than 2 weeks: estimate only, no interval"
+        return res
+    rng = np.random.default_rng(seed)
+    pick = rng.integers(0, G, size=(n_boot, G))
+    counts = np.bincount((pick + G * np.arange(n_boot)[:, None]).ravel(),
+                         minlength=n_boot * G).reshape(n_boot, G).astype(float)
+    w = counts[:, codes]                                   # weight of each event in each resample
+    N = w.sum(axis=1)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        draws = {"mean_RP_bp": w @ (RP * 1e4) / N, "mean_negRN_bp": w @ (-RN * 1e4) / N,
+                 "mean_share": w @ share / N, "agg_share": (w @ RP) / (w @ dg)}
+    order = np.argsort(share, kind="stable")               # weighted median == median of pooled rows
+    cum = np.cumsum(w[:, order], axis=1)
+    lo_k, hi_k = (N - 1) // 2, N // 2
+    j_lo = (cum <= lo_k[:, None]).sum(axis=1)
+    j_hi = (cum <= hi_k[:, None]).sum(axis=1)
+    draws["median_share"] = (share[order][j_lo] + share[order][j_hi]) / 2
+    res["draws"] = draws
+    for k, d in draws.items():
+        ok = np.isfinite(d)
+        res["n_invalid"][k] = int((~ok).sum())
+        res[f"{k}_ci_low"], res[f"{k}_ci_high"] = (np.percentile(d[ok], [2.5, 97.5]) if ok.any()
+                                                   else (np.nan, np.nan))
+    res["status"] = ("limited information: fewer than 10 weeks" if G < ROBUST_LIMITED_WEEKS else "ok")
+    return res
+
+
+def _sign(x) -> int:
+    return 0 if not np.isfinite(x) or x == 0 else int(np.sign(x))
+
+
+def price_share_robust_table(ev: pd.DataFrame, n_boot: int = ROBUST_BOOT, seed: int = ROBUST_SEED) -> pd.DataFrame:
+    h = ROBUST_H
+    nar = ev[ev[f"group_{h}"] == "narrowed"]
+    rows = []
+    for term in ["all"] + ROBUST_TERMS:
+        for lev in (["all narrowed events"] if term == "all" else LEVELS[term]):
+            x = nar if term == "all" else nar[nar[term] == lev]
+            r = week_bootstrap(x[f"RP_{h}"], x[f"RN_{h}"], x[f"dg_{h}"], x[f"price_share_{h}"], x["week"],
+                               n_boot, seed)
+            cm = clustered_mean(x[f"price_share_{h}"], x["week"]) if len(x) else {}
+            row = {"status": ROBUST_STATUS, "h": h, "predictor": term, "level": lev,
+                   "n_events": r["n_events"], "n_weeks": r["n_weeks"], "flag": r["status"],
+                   "mean_dg_bp": x[f"dg_{h}"].mean() * 1e4 if len(x) else np.nan,
+                   "mean_approx_resid_bp": ((x[f"RP_{h}"] - x[f"RN_{h}"] - x[f"dg_{h}"]).mean() * 1e4
+                                            if len(x) else np.nan)}
+            for k in ROBUST_STATS:
+                row[k] = r[k]
+                row[f"{k}_ci_low"] = r.get(f"{k}_ci_low", np.nan)
+                row[f"{k}_ci_high"] = r.get(f"{k}_ci_high", np.nan)
+            row["mean_share_ci_low_cluster_t"] = cm.get("ci_low", np.nan)
+            row["mean_share_ci_high_cluster_t"] = cm.get("ci_high", np.nan)
+            row["invalid_bootstrap_draws"] = sum(r["n_invalid"].values())
+            signs = {_sign(r[k]) for k in ("mean_share", "median_share", "agg_share")} if len(x) else set()
+            row["share_sign_disagreement"] = len(signs) > 1
+            rows.append(row)
+    out = pd.DataFrame(rows)
+    for k in ("mean_share", "median_share", "agg_share"):           # 1 = highest share in predictor
+        out[f"rank_{k}"] = np.nan
+        for term in ROBUST_TERMS:
+            m = (out["predictor"] == term) & (out["n_events"] > 0)
+            out.loc[m, f"rank_{k}"] = out.loc[m, k].rank(ascending=False, method="min")
+    ranks = out[[f"rank_{k}" for k in ("mean_share", "median_share", "agg_share")]]
+    out["rank_differs_across_measures"] = ranks.nunique(axis=1).gt(1) & out["predictor"].ne("all")
+    out["bootstrap"] = f"{n_boot} calendar-week resamples within group, seed {seed}, 2.5/97.5 percentiles"
+    return out
+
+
+def plot_contributions(tab: pd.DataFrame, path: Path) -> None:
+    """Signed, diverging stacked bars of mean RP and mean (-RN) per group (log-return bp)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    panels = [("all", "All narrowed events"), ("category", "Category"), ("size", "Discount size"),
+              ("formation", "Formation"), ("conditions", "Market conditions")]
+    fig, axes = plt.subplots(1, 5, figsize=(16, 4.4), facecolor=SURFACE,
+                             gridspec_kw={"width_ratios": [1, 1.2, 1.2, 1, 1.2]})
+    vals = tab[["mean_RP_bp", "mean_negRN_bp"]].to_numpy(float)
+    pos = np.nansum(np.clip(vals, 0, None), axis=1)
+    neg = np.nansum(np.clip(vals, None, 0), axis=1)
+    lim = np.nanmax([np.nanmax(pos), -np.nanmin(neg)]) * 1.1
+    for ax, (term, title) in zip(axes, panels):
+        _style(ax)
+        sub = tab[tab["predictor"] == term].reset_index(drop=True)
+        y = np.arange(len(sub))[::-1]
+        labels = []
+        for yi, (_, r) in zip(y, sub.iterrows()):
+            labels.append(f"{r['level']}\nn={r['n_events']}, {r['n_weeks']} wk")
+            if r["n_events"] == 0:
+                ax.text(0, yi, "no events", ha="center", va="center", fontsize=7, color=INK2)
+                continue
+            left_pos, left_neg = 0.0, 0.0
+            for col, color in (("mean_RP_bp", C_PRICE), ("mean_negRN_bp", C_NAV)):
+                v = r[col]
+                start = left_pos if v >= 0 else left_neg
+                ax.barh(yi, v, left=start, height=0.55, color=color, edgecolor=SURFACE, linewidth=1.5)
+                if v >= 0:
+                    left_pos += v
+                else:
+                    left_neg += v
+            ax.plot(r["mean_dg_bp"], yi, marker="|", color=INK, ms=16, mew=2, zorder=4)
+        ax.set_yticks(y, labels, color=INK, fontsize=8)
+        ax.set_ylim(-0.6, len(sub) - 0.4)
+        ax.axvline(0, color=INK2, lw=0.8)
+        ax.set_xlim(-lim, lim)
+        ax.set_title(title, color=INK, fontsize=10, loc="left")
+        ax.set_xlabel("mean, log-return basis points", color=INK2, fontsize=8)
+    handles = [Patch(color=C_PRICE, label="mean RP: ETF price total return"),
+               Patch(color=C_NAV, label="mean (-RN): NAV total return, sign flipped"),
+               Line2D([], [], ls="", marker="|", color=INK, ms=12, mew=2,
+                      label="mean log-gap change dg (= RP - RN only when no distribution occurs)")]
+    fig.legend(handles=handles, loc="lower center", ncol=3, fontsize=8, frameon=False, labelcolor=INK)
+    fig.suptitle("EXPLORATORY ROBUSTNESS (added after the original results were seen): "
+                 "contributions to gap narrowing at h = 5, narrowed primary events",
+                 color=INK, fontsize=10, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0.08, 1, 0.95))
+    fig.subplots_adjust(wspace=0.75)
+    fig.savefig(path, dpi=150, facecolor=SURFACE)
+    plt.close(fig)
+
+
+def _fmt(est, lo, hi, digits=2) -> str:
+    if not np.isfinite(est):
+        return "n/a"
+    ci = f" [{lo:.{digits}f}, {hi:.{digits}f}]" if np.isfinite(lo) else " [no interval]"
+    return f"{est:.{digits}f}{ci}"
+
+
+def price_share_robust_doc(tab: pd.DataFrame) -> str:
+    L = ["# Price-share robustness check",
+         "",
+         f"**{ROBUST_STATUS}.** This check was added on 2026-11-30, after the results in",
+         "`docs/results.md` had been seen. It is not part of the pre-specified analysis in `spec.md`,",
+         "changes no research rule, definition or existing output, and should be presented as",
+         "exploratory. Generated by `python analysis.py --price-share-robust`.",
+         "",
+         "## What it does",
+         "",
+         "- Population: primary events (discount <= -0.25%), h = 5, existing filter",
+         "  `group_5 == \"narrowed\"` (log gap narrowed by at least 25% of its starting size). The",
+         "  same definitions as the main analysis: `RP_5`, `RN_5`, `dg_5`, `price_share_5 = RP_5 / dg_5`,",
+         "  with distributions added to both price and NAV returns.",
+         "- Three summaries of the price share for each group:",
+         "  - **mean share**: the average of individual-event shares (the existing measure);",
+         "  - **median share**: the middle individual-event share;",
+         "  - **aggregate share** = sum(RP) / sum(dg) over the group's events.",
+         "- The aggregate share gives more weight to events with larger gap changes, because each",
+         "  event enters in proportion to its dg. It is a different summary, not automatically a",
+         "  better estimate: it answers \"what fraction of all the gap narrowing in this group came",
+         "  from price\", not \"what is a typical event's share\".",
+         f"- Intervals: {ROBUST_BOOT:,} bootstrap resamples, seed {ROBUST_SEED}. Within each group, calendar weeks",
+         "  are resampled with replacement (as many draws as the group has weeks); every event in a",
+         "  drawn week is kept, once per draw; statistics are computed on the pooled event rows.",
+         "  95% intervals are the 2.5th and 97.5th percentiles. The interval for the mean share",
+         "  is the bootstrap one; the original week-clustered t interval is kept in the CSV.",
+         f"- Groups with fewer than {ROBUST_LIMITED_WEEKS} weeks are flagged as limited information; groups with fewer",
+         "  than 2 weeks get an estimate but no interval. Shares are not clipped and no events are",
+         "  removed.",
+         "- Units in the chart are log-return basis points. Mean RP and mean (-RN) add up to the",
+         "  mean of (RP - RN), which equals the mean log-gap change dg only when no distribution",
+         "  falls in the window; the difference is reported as `mean_approx_resid_bp` in the CSV.",
+         "",
+         "## Comparison table (h = 5, narrowed primary events)",
+         "",
+         "```",
+         "Group | Events | Weeks | Mean share | Median share | Aggregate share | Flags"]
+    for _, r in tab.iterrows():
+        name = "All narrowed events" if r["predictor"] == "all" else f"{r['predictor']}: {r['level']}"
+        flags = []
+        if r["n_events"] == 0:
+            flags.append("no eligible events")
+        elif r["n_weeks"] < 2:
+            flags.append("<2 weeks, no interval")
+        elif r["n_weeks"] < ROBUST_LIMITED_WEEKS:
+            flags.append("limited information (<10 weeks)")
+        if r["share_sign_disagreement"]:
+            flags.append("sign disagreement")
+        if r["rank_differs_across_measures"]:
+            flags.append("rank differs")
+        L.append(" | ".join([name, str(r["n_events"]), str(r["n_weeks"]),
+                             _fmt(r["mean_share"], r["mean_share_ci_low"], r["mean_share_ci_high"]),
+                             _fmt(r["median_share"], r["median_share_ci_low"], r["median_share_ci_high"]),
+                             _fmt(r["agg_share"], r["agg_share_ci_low"], r["agg_share_ci_high"]),
+                             ", ".join(flags) or "-"]))
+    L += ["```", "", "## Contributions (log-return bp, bootstrap 95% intervals)", "", "```",
+          "Group | Mean RP | Mean (-RN) | Mean dg"]
+    for _, r in tab.iterrows():
+        name = "All narrowed events" if r["predictor"] == "all" else f"{r['predictor']}: {r['level']}"
+        L.append(" | ".join([name, _fmt(r["mean_RP_bp"], r["mean_RP_bp_ci_low"], r["mean_RP_bp_ci_high"], 1),
+                             _fmt(r["mean_negRN_bp"], r["mean_negRN_bp_ci_low"], r["mean_negRN_bp_ci_high"], 1),
+                             f"{r['mean_dg_bp']:.1f}" if np.isfinite(r["mean_dg_bp"]) else "n/a"]))
+    L += ["```", "", "## Descriptive flags", ""]
+    dis = tab[tab["share_sign_disagreement"]]
+    L.append("**Sign disagreement** (mean, median and aggregate shares do not all have the same sign): "
+             + (", ".join(f"{r.predictor}: {r.level}" if r.predictor != "all" else "all narrowed events"
+                          for r in dis.itertuples()) or "none") + ".")
+    L.append("")
+    L.append("**Rankings within each predictor** (1 = highest share; groups with events only):")
+    L.append("")
+    for term in ROBUST_TERMS:
+        sub = tab[(tab["predictor"] == term) & (tab["n_events"] > 0)]
+        orders = {k: " > ".join(sub.sort_values(k, ascending=False)["level"])
+                  for k in ("mean_share", "median_share", "agg_share")}
+        same = len(set(orders.values())) == 1
+        L.append(f"- {term}: " + ("same order under all three summaries: " + orders["mean_share"] if same else
+                                  "order changes. Mean: " + orders["mean_share"] + "; median: "
+                                  + orders["median_share"] + "; aggregate: " + orders["agg_share"]) + ".")
+    L += ["", "These flags are descriptive. A change in order between summaries is not a statistically",
+          "established ranking difference; most group intervals overlap. No summary is preferred",
+          "because it fits a hypothesis.", "",
+          "Outputs: `data/clean/analysis/price_share_robust.csv`, `figures/fig_contributions.png`."]
+    return "\n".join(L) + "\n"
+
+
+def run_price_share_robust(n_boot: int = ROBUST_BOOT, seed: int = ROBUST_SEED) -> int:
+    """Writes only price_share_robust.csv, fig_contributions.png and docs/price_share_robustness.md."""
+    if not PANEL.exists():
+        print(f"{PANEL} not found. Run merge_data.py --offline first.")
+        return 1
+    rp = add_returns(pd.read_csv(PANEL, parse_dates=["date"]))
+    ev = event_table(rp, "event")
+    tab = price_share_robust_table(ev, n_boot, seed)
+    OUT.mkdir(parents=True, exist_ok=True)
+    tab.to_csv(OUT / "price_share_robust.csv", index=False)
+    plot_contributions(tab, FIG / "fig_contributions.png")
+    (ROOT / "docs").mkdir(exist_ok=True)
+    (ROOT / "docs/price_share_robustness.md").write_text(price_share_robust_doc(tab))
+    a = tab[tab["predictor"] == "all"].iloc[0]
+    print(f"{ROBUST_STATUS}: {a.n_events} narrowed events, {a.n_weeks} weeks | mean share {a.mean_share:.2f}, "
+          f"median {a.median_share:.2f}, aggregate {a.agg_share:.2f}")
+    return 0
+
+
 # =========================================================================== main
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Day 2 analysis (spec.md sections 7-12).")
+    ap.add_argument("--price-share-robust", action="store_true",
+                    help="EXPLORATORY robustness check only: writes price_share_robust.csv, "
+                         "fig_contributions.png and docs/price_share_robustness.md, nothing else")
+    args = ap.parse_args(argv)
+    if args.price_share_robust:
+        return run_price_share_robust()
     if not PANEL.exists():
         print(f"{PANEL} not found. Run merge_data.py --offline first.")
         return 1
