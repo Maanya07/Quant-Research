@@ -4,7 +4,7 @@ try:
 except ImportError:
     CTX = None
 
-UA = "patel.o3@northeastern.edu"
+UA = "user_name@northeastern.edu"
 CIK = "0001100663"
 QUERIES = [
     '"20+ Year Treasury Bond ETF"',
