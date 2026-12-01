@@ -203,8 +203,8 @@ Quant-Research/
 
 ## Sign-off
 
-- [ ] Om Patel, date: __________
-- [ ] Maanya Jagannathan, date: __________
+- [ x ] Om Patel, date: 2026-11-30
+- [ x ] Maanya Jagannathan, date: 2026-11-30
 
 
 
@@ -212,10 +212,17 @@ Quant-Research/
 | Date | Change | Reason | Made before seeing affected results? |
 |---|---|---|---|
 | 2026-11-30 | Spec to be signed after Day 2 results existed (PR #2, merged 2026-11-28). All 34 deviations and judgment calls are listed in docs/status_2026-11-30.md, section 2; the material ones are logged below. | Results were produced before sign-off. | No |
+
 | 2026-11-26 | Added SUB (short-term muni). Downloaded about a week after the other funds; capped at the same 2026-11-18 end date. | A second muni fund, so muni results don't rest on MUB alone. | Yes |
+
 | 2026-11-28 | SUB distributions for 2016-03-01 and 2016-04-01 added to dividend_supplements.csv. | Missing from Yahoo; present in iShares' official records. | Unclear (same day as PR #2) |
+
 | 2026-11-30 | **Planned, applied in the rerun:** Treasury events before 2021-01-11 will be flagged as measurement-affected and excluded from price-share comparisons, except events inside the credit-stress window. Treasury all-days regressions will be split at 2021-01-11. | Data checks found a sharp, Treasury-only, duration-scaled drop in premium dispersion on 2021-01-11. iShares documents show TLT's and IEF's benchmarks priced bonds at 3pm before March 2021, then moved to 4pm. A data test shows next-day NAV made up about the whole Treasury gap before the break and none of TLT's after. See docs/data_checks.md §1. | No. Decided from data-quality evidence, not from its effect on results. |
+
 | 2026-11-30 | **Planned, applied in the rerun:** Price share will be summarized primarily by the median and the aggregate share per group (sum of RP ÷ sum of Δg), plus price and NAV contributions in basis points. The price_share regression will be secondary. | The ratio is unbounded: a mean of −0.20 against a median of 0.80 shows a few events dominate. The spec didn't guard against this. | No |
+
 | 2026-11-30 | **Planned, applied in the rerun:** All-days regressions will report both Newey-West (as specified) and Driscoll-Kraay standard errors. | Driscoll-Kraay was implemented because funds in a category share dates. Both will be reported for transparency. | No |
+
 | 2026-11-30 | Clarified section 8, rule 2: an episode whose first qualifying session falls within 5 sessions of a prior event is a continuation and never generates its own event. This removes 77 of 336 qualifying episodes. | Treats a gap that reopens quickly as one disturbance. Documents existing behavior. | No (clarification of existing code) |
+
 | 2026-11-30 | Deliverable changed from poster to presentation (section 17). | Club format change. Not a method change. | n/a |
