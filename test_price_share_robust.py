@@ -1,4 +1,4 @@
-"""Tests for the exploratory price-share robustness check in analysis.py
+"""Tests for the price-share summaries (median, aggregate share, bp contributions) in analysis.py
 (`python analysis.py --price-share-robust`). Run with:
     python -m unittest -v test_price_share_robust
 """
@@ -161,6 +161,42 @@ class TestTable(unittest.TestCase):
         alone = A.week_bootstrap(nar["RP_5"], nar["RN_5"], nar["dg_5"], nar["price_share_5"], nar["week"], 300, 42)
         row = self.tab.loc[("all", "all narrowed events")]
         self.assertAlmostEqual(row["agg_share_ci_low"], alone["agg_share_ci_low"])
+
+
+class TestRelabel(unittest.TestCase):
+    """spec.md change log 2026-11-30: median, aggregate share and bp contributions are the
+    primary summaries; the mean share and the price_share regression are secondary."""
+
+    def setUp(self):
+        parts = [fund_panel([100] * 5, [100] * 5, "AAA", "High yield", "2021-03-01"),
+                 fund_panel([95] * 5, [96] * 5, "BBB", "High yield", "2021-06-01")]
+        self.ev = A.event_table(A.add_returns(pd.concat(parts, ignore_index=True)), "event")
+        self.tab = A.price_share_robust_table(self.ev, n_boot=100)
+
+    def test_robust_outputs_are_labelled_primary_not_exploratory(self):
+        self.assertNotIn("EXPLORATORY", A.ROBUST_STATUS.upper())
+        self.assertIn("primary", A.ROBUST_STATUS.lower())
+        self.assertTrue((self.tab["status"] == A.ROBUST_STATUS).all())
+
+    def test_doc_opening_disclosure(self):
+        doc = A.price_share_robust_doc(self.tab)
+        head = " ".join(doc.split("## ")[0].split())          # Markdown line wraps are not breaks
+        self.assertNotIn("EXPLORATORY", doc.upper().split("## WHAT IT DOES")[0])
+        for phrase in ("original plan used the mean", "unstable when the gap change is small",
+                       "-0.20", "0.80", "19:56 on 2026-11-30", "before the robust results existed",
+                       "committed 20:04"):
+            self.assertIn(phrase, head)
+
+    def test_doc_table_leads_with_primary_summaries(self):
+        doc = A.price_share_robust_doc(self.tab)
+        self.assertIn("Group | Events | Weeks | Median share | Aggregate share | Mean share (secondary)", doc)
+
+    def test_mean_based_tables_are_labelled_secondary(self):
+        gm = A.group_means(self.ev, 5, "baseline")
+        tab, _ = A.event_regression(self.ev, 5, "baseline")
+        self.assertTrue((gm["summary_role"] == A.SECONDARY_ROLE).all())
+        self.assertTrue((tab["summary_role"] == A.SECONDARY_ROLE).all())
+        self.assertIn("secondary", A.SECONDARY_ROLE)
 
 
 if __name__ == "__main__":
