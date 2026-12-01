@@ -113,7 +113,10 @@ near zero after; positive in both periods for the credit and muni funds.
 
 
 ## 4. EMB extra dividend (see results.md)
-
+EMB has one more distribution since 2015 than the other funds (143 vs 142). The extra one
+is 2024-12-30, a third December 2024 income distribution that appears in iShares'
+official distribution record, so it's a real payment, not a duplicate. No correction
+needed. (Source: docs/results.md, item 6.)
 
 
 
