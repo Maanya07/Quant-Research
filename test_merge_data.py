@@ -1,9 +1,14 @@
 """Tests for merge_data.py. Run with:  python -m unittest -v test_merge_data
 (pytest also works if you have it installed.)"""
 
+import contextlib
+import io
 import math
+import sys
 import tempfile
+import types
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import numpy as np
@@ -284,6 +289,51 @@ class TestCategoryAndWindow(unittest.TestCase):
         dates = pd.to_datetime(["2014-12-31", "2015-01-02", "2026-11-18", "2026-11-19", "2026-11-25"])
         self.assertEqual(list(md.in_window(dates)), [False, True, True, False, False])
         self.assertEqual(md.END, "2026-11-18")
+
+
+class _NoNetworkYfinance(types.ModuleType):
+    """Stand-in for yfinance that fails the test if anything tries to use it."""
+    def __getattr__(self, name):
+        raise AssertionError(f"yfinance.{name} used without --refresh")
+
+
+class TestOfflineByDefault(unittest.TestCase):
+    """merge_data.py downloads only with an explicit --refresh (spec section 15)."""
+
+    def _project(self, root: Path):
+        dates = pd.bdate_range("2021-03-01", periods=30)
+        nav = (root / "data/raw/nav"); nav.mkdir(parents=True)
+        prices = (root / "data/raw/prices"); prices.mkdir(parents=True)
+        pd.DataFrame({"As Of": dates.strftime("%Y-%m-%d"), "NAV per Share": 100.0}).to_csv(nav / "LQD.csv", index=False)
+        pd.DataFrame({"date": dates.strftime("%Y-%m-%d"), "close": 99.9}).to_csv(prices / "LQD_close.csv", index=False)
+        pd.DataFrame({"date": ["2021-03-15"], "div": [0.2]}).to_csv(prices / "LQD_dividends.csv", index=False)
+        (prices / "LQD_pulled_on.txt").write_text("2021-05-01")
+        return {f: f.read_bytes() for f in prices.iterdir()}
+
+    def test_default_run_uses_only_cached_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            before = self._project(Path(d))
+            with mock.patch.dict(sys.modules, {"yfinance": _NoNetworkYfinance("yfinance")}):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc = md.main(["--root", d])
+            self.assertEqual(rc, 0)
+            self.assertEqual({f: f.read_bytes() for f in before}, before)   # cache untouched
+            self.assertTrue((Path(d) / "data/clean/panel.csv").exists())
+
+    def test_refresh_flag_requests_a_download(self):
+        calls = []
+        real = md.fetch_prices
+
+        def record(ticker, start, cache_dir, offline):
+            calls.append(offline)
+            return real(ticker, start, cache_dir, True)               # never actually download
+        with tempfile.TemporaryDirectory() as d:
+            self._project(Path(d))
+            with mock.patch.object(md, "fetch_prices", record), contextlib.redirect_stdout(io.StringIO()):
+                md.main(["--root", d, "--refresh"])
+                md.main(["--root", d])
+                md.main(["--root", d, "--offline"])               # old flag still accepted, no-op
+        self.assertEqual(calls, [False, True, True])
 
 
 if __name__ == "__main__":
