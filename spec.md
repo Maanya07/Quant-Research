@@ -176,7 +176,7 @@ Summary measures and Treasury treatment updated; see change log, 2026-11-30.
 | Robust price-share check: contributions in bp, aggregate share, median | Maanya | **Done.** Regenerated with the Treasury treatment and labelled as the primary summaries; see docs/price_share_robustness.md. |
 | Report Newey-West alongside Driscoll-Kraay | Maanya | **Done.** Within-fund Newey-West SEs (h−1 lags) added next to Driscoll-Kraay in both all-days tables. |
 | Make merge_data.py offline by default, with a --refresh flag | Maanya | **Done.** Downloads only with --refresh; a test confirms a default run never touches yfinance. |
-| Update results.md "carried forward" items to point to docs/data_checks.md | Maanya | **Done.** Resolved items now point to docs/data_checks.md; the fund-history audit, not covered there, stays open. |
+| Update results.md "carried forward" items to point to docs/data_checks.md | Maanya | **Done.** Resolved items now point to docs/data_checks.md; the fund-history audit is listed as a limitation in docs/data_checks.md. |
 
 
 
@@ -193,8 +193,6 @@ Quant-Research/
 ├── figures/
 └── poster/
 ```
-
-## 17. Deliverables
 
 ## 17. Deliverables
 
