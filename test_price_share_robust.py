@@ -183,8 +183,8 @@ class TestRelabel(unittest.TestCase):
         head = " ".join(doc.split("## ")[0].split())          # Markdown line wraps are not breaks
         self.assertNotIn("EXPLORATORY", doc.upper().split("## WHAT IT DOES")[0])
         for phrase in ("original plan used the mean", "unstable when the gap change is small",
-                       "-0.20", "0.80", "19:56 on 2026-11-30", "before the robust results existed",
-                       "committed 20:04"):
+                       "-0.20", "0.80", "19:56 on 2026-11-30", "committed 20:04",
+                       "after the first results were seen", "including the medians by condition"):
             self.assertIn(phrase, head)
 
     def test_doc_table_leads_with_primary_summaries(self):

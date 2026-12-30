@@ -7,7 +7,7 @@
 
 | # | Check | Result | Action |
 |---|---|---|---|
-| 1 | Treasury premium break, 2021-01-11 | Explained: a 3pm-to-4pm pricing change for the Treasury funds, supported by iShares documents, a direct data test and a falsification check | Treatment planned in the spec.md change log, applied in the rerun |
+| 1 | Treasury premium break, 2021-01-11 | The evidence strongly suggests a 3pm-to-4pm pricing change for the Treasury funds: it is supported by iShares documents, a direct data test and a falsification check | Treatment planned in the spec.md change log, applied in the rerun |
 | 2 | SUB snapshot | SUB added after the other nine funds; capped at the same end date | None needed |
 | 3 | SUB dividends | Two distributions missing from Yahoo (March and April 2016), already supplemented and independently confirmed | None needed |
 | 4 | EMB extra dividend | A real third December 2024 distribution, not a duplicate | None needed |
@@ -30,7 +30,7 @@ measured, not a change in market conditions. iShares documents show that TLT's a
 benchmarks priced bonds at 3pm, one hour before the 4pm ETF close, until March 2021, and
 then moved to 4pm. A direct data test shows next-day NAV making up essentially the whole
 Treasury gap before the break and none of TLT's after. Together, the evidence strongly
-supports a 3pm-to-4pm timing change. The exact date of the change in the funds' own NAV
+suggests a 3pm-to-4pm timing change. The exact date of the change in the funds' own NAV
 pricing is not documented.
 
 ### Evidence 1: Before vs. after, all funds
@@ -38,21 +38,21 @@ Daily premium/discount, 2020-07-01 to 2021-01-08 (before) vs. 2021-01-11 to 2021
 
 | Fund | Category | Mean before | SD before | Mean after | SD after | SD after ÷ before |
 |---|---|---|---|---|---|---|
-| SHY | Treasury (short) | 0.012% | 0.013% | 0.013% | 0.011% | 0.85 |
+| SHY | Treasury (short) | 0.012% | 0.013% | 0.013% | 0.011% | 0.80 |
 | IEF | Treasury (intermediate) | 0.017% | 0.055% | 0.019% | 0.017% | **0.31** |
 | TLT | Treasury (long) | 0.040% | 0.183% | 0.026% | 0.038% | **0.21** |
 | LQD | Investment grade | 0.247% | 0.191% | 0.059% | 0.118% | 0.62 |
 | IGSB | Investment grade | 0.093% | 0.054% | 0.060% | 0.037% | 0.69 |
-| HYG | High yield | 0.266% | 0.291% | 0.098% | 0.150% | 0.52 |
+| HYG | High yield | 0.266% | 0.291% | 0.098% | 0.150% | 0.51 |
 | SHYG | High yield | 0.307% | 0.232% | 0.145% | 0.116% | 0.50 |
 | MUB | Muni | 0.223% | 0.111% | 0.175% | 0.090% | 0.81 |
 | SUB | Muni | 0.299% | 0.073% | 0.273% | 0.055% | 0.75 |
 | EMB | Emerging markets | 0.365% | 0.249% | 0.306% | 0.280% | 1.12 |
 
 - **Treasuries:** IEF and TLT spreads fell by about 70% and 80% with averages unchanged.
-  SHY barely changed. The drop scales with duration (SHY < IEF < TLT), which is what a
-  timing mismatch would produce: longer-duration bonds move more between an earlier
-  pricing time and the 4pm close.
+  SHY's fell by about 20%, from an already very low level. The drop scales with duration
+  (SHY < IEF < TLT), which is what a timing mismatch would produce: longer-duration bonds
+  move more between an earlier pricing time and the 4pm close.
 - **Credit and muni funds:** spreads fell less, and their *averages* fell sharply (e.g.
   LQD 0.247% → 0.059%). This fits the fading of the unusually high premiums that followed
   the Fed's corporate bond backstop in 2020, not a measurement change.
@@ -86,14 +86,15 @@ tomorrow's NAV return. Next-day NAV return regressed on today's log gap, 2018–
 
 - **Treasuries before the break:** next-day NAV made up essentially the entire gap (TLT
   0.95, IEF 1.07) while the price barely moved. Treasuries are the most liquid bonds in
-  the world, so a full one-day NAV lag can only reflect NAV being priced before the close.
+  the world, so for a full one-day NAV lag the evidence strongly suggests NAV being priced before the
+  close.
 - **TLT after the break:** the NAV catch-up disappears, and the remaining small gaps close
   through the price instead (price slope −0.95).
 - **IEF after the break:** gaps are so small (SD 0.017%) that its slopes become unstable;
   the correlation drop (0.24 → 0.07) is the reliable signal.
 - **Credit and muni funds:** NAV catch-up persists in both periods, at about half the gap
   for LQD and HYG. Their staleness is genuine, since their bonds trade rarely, and the
-  timing change did not affect them. The roughly one-half also matches Shim and Todorov's
+  likely timing change did not affect them. The roughly one-half also matches Shim and Todorov's
   high-yield coefficient of 0.545.
 
 ### Ruled out: change of listing exchange
@@ -131,12 +132,12 @@ which ended the need for the custom variant.
   - https://www.ishares.com/us/literature/summary-prospectus/sp-ishares-core-us-treasury-bond-etf-10-31.pdf
 
 **Conclusion.** Until March 2021, TLT's and IEF's benchmarks priced bonds at 3pm, one hour
-before the 4pm ETF close, after which iShares switched to 4pm pricing. With the data test
-above, the evidence strongly supports a 3pm-to-4pm timing change. One gap remains: the
+before the 4pm ETF close, after which the benchmarks moved to 4pm pricing. With the data test
+above, the evidence strongly suggests a 3pm-to-4pm timing change. One gap remains: the
 benchmark switch (March 1, 2021) comes seven weeks after the observed break (January 11,
 2021), and TLT's spread shows no further change around March 1, so the exact date of the
 change in the funds' own NAV pricing is not documented. When ICE first launched its 4pm
-variant was not pursued, since the two fund reports already establish the mechanism.
+variant was not pursued, since with the two fund reports the evidence already strongly suggests the mechanism.
 
 ### Falsification check (passed)
 If the funds had still priced at 3pm until the index's own switch, a second break would
@@ -149,18 +150,22 @@ are flat across that date, 2023-06 to 2023-11 vs. 2023-12 to 2024-05:
 | IEF | 0.019% | 0.022% |
 | TLT | 0.038% | 0.039% |
 
-TLT's weekly 10-day spread stays at 0.02–0.05% from October 2023 to February 2024. This
-places the funds' move to 4pm pricing around January 2021, ahead of the benchmark switch.
+TLT's weekly 10-day spread stays at 0.02–0.05% from October 2023 to February 2024. The
+evidence strongly suggests that the funds moved to 4pm pricing around January 2021, ahead of
+the benchmark switch.
 Six-month NAV slopes are too unstable at these tiny gap sizes to interpret.
 
 ### Impact on the project
 - **Main analysis likely unaffected:** the credit, muni and EM funds do not show the break.
 - **Treasury events are affected:** all 50 primary Treasury events (TLT 46, IEF 4, SHY 0)
   predate the break. Before 2021, TLT's typical gap swing (SD 0.18%) was close to the
-  −25bp event threshold, so many of these events are likely timing artifacts. The March
-  2020 events are real (TLT's −4.98% on 2020-03-11 is far beyond timing noise).
-- **Strengthens H5:** after the break, with clean measurement, Treasury funds produce zero
-  primary events.
+  −25bp event threshold, so many of these events are likely timing artifacts. The
+  six events from March and April 2020 are kept by a date rule: they fall inside the
+  credit-stress window, when Treasury ETF dislocations were large and documented (Haddad,
+  Moreira and Muir 2021). Their discounts range from 0.44% to 0.85%, which overlaps the range
+  of the 44 excluded events (0.26% to 0.76%), so they may also contain some timing noise.
+- **Strengthens H5:** after the break, when the evidence strongly suggests NAVs were priced at 4pm,
+  Treasury funds produce zero primary events.
 - **Treatment (planned, applied in the rerun):** see the spec.md change log. Pre-2021
   Treasury events outside the credit-stress window will be excluded from price-share
   comparisons and reported separately, and the Treasury all-days regressions will be split
@@ -220,6 +225,10 @@ the archive and follow the same rule.
 On Om's machine (Python 3.15.0, pandas 3.1.1), all 47 tests pass (`test_merge_data` and
 `test_analysis`), and rerunning `python3 merge_data.py --offline` reproduces the committed
 outputs exactly: `git status` showed no changes in `data/clean/` or `figures/`.
+
+Reported by Om:
+
+> Final-results reproduction (2026-11-30, run by Om): On a second machine (Python 3.15.0, unpinned package versions), all four pipeline commands were rerun at the final version. 93 of 95 tests passed; the 2 failures were the environment tests flagging the different Python and package versions. Seven output files differed from the committed versions only at floating-point level (maximum relative difference 1.9e-12); a text-column difference in alldays_interactions.csv was a comparison artifact (matching empty cells), confirmed by a direct check showing 0 differences.
 
 ---
 
