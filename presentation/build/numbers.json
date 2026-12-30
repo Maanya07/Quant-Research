@@ -1,0 +1,3041 @@
+{
+ "tags": {
+  "final-results": "481d7ed",
+  "baseline-pre-rerun": "781a117"
+ },
+ "values": {
+  "all_n": {
+   "display": "192",
+   "raw": 192,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; n_events"
+  },
+  "all_weeks": {
+   "display": "126",
+   "raw": 126,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; n_weeks"
+  },
+  "all_median": {
+   "display": "0.79",
+   "raw": 0.7926266639979684,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; median_share"
+  },
+  "all_median_ci": {
+   "display": "[0.43, 1.07]",
+   "raw": [
+    0.42665158473519355,
+    1.073179369355056
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; median_share_ci_low, median_share_ci_high"
+  },
+  "all_agg": {
+   "display": "0.47",
+   "raw": 0.46921262076280573,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; agg_share"
+  },
+  "all_agg_ci": {
+   "display": "[−0.07, 0.92]",
+   "raw": [
+    -0.06668902588747329,
+    0.9249407018984256
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; agg_share_ci_low, agg_share_ci_high"
+  },
+  "all_mean": {
+   "display": "−0.48",
+   "raw": -0.4805205595655164,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; mean_share"
+  },
+  "all_mean_ci": {
+   "display": "[−1.28, 0.22]",
+   "raw": [
+    -1.2776849352731963,
+    0.2243312937844457
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; mean_share_ci_low, mean_share_ci_high (bootstrap)"
+  },
+  "all_price_bp": {
+   "display": "+31.3",
+   "raw": 31.28275492402912,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; mean_RP_bp"
+  },
+  "all_price_bp_abs": {
+   "display": "31.3",
+   "raw": 31.28275492402912,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; mean_RP_bp (absolute value)"
+  },
+  "all_price_ci": {
+   "display": "[−4.2, 66.6]",
+   "raw": [
+    -4.151591775733776,
+    66.60425467068973
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; mean_RP_bp_ci_low, mean_RP_bp_ci_high"
+  },
+  "all_nav_bp": {
+   "display": "+35.4",
+   "raw": 35.37468133704749,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; mean_negRN_bp"
+  },
+  "all_nav_bp_abs": {
+   "display": "35.4",
+   "raw": 35.37468133704749,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; mean_negRN_bp (absolute value)"
+  },
+  "all_nav_ci": {
+   "display": "[5.3, 66.7]",
+   "raw": [
+    5.302230550266798,
+    66.68680553677225
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; mean_negRN_bp_ci_low, mean_negRN_bp_ci_high"
+  },
+  "all_dg_bp": {
+   "display": "66.7",
+   "raw": 66.67074486012821,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=all, level=all narrowed events; mean_dg_bp"
+  },
+  "calm_n": {
+   "display": "128",
+   "raw": 128,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; n_events"
+  },
+  "calm_weeks": {
+   "display": "91",
+   "raw": 91,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; n_weeks"
+  },
+  "calm_median": {
+   "display": "0.99",
+   "raw": 0.9936214474966039,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; median_share"
+  },
+  "calm_median_ci": {
+   "display": "[0.71, 1.37]",
+   "raw": [
+    0.707518488310426,
+    1.3708931120039032
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; median_share_ci_low, median_share_ci_high"
+  },
+  "calm_agg": {
+   "display": "0.81",
+   "raw": 0.8100623504147834,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; agg_share"
+  },
+  "calm_agg_ci": {
+   "display": "[0.46, 1.14]",
+   "raw": [
+    0.45556825015487556,
+    1.1366019594773948
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; agg_share_ci_low, agg_share_ci_high"
+  },
+  "calm_mean": {
+   "display": "0.34",
+   "raw": 0.3419121600087238,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; mean_share"
+  },
+  "calm_mean_ci": {
+   "display": "[−0.34, 0.91]",
+   "raw": [
+    -0.3350710816772151,
+    0.9140973851656365
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; mean_share_ci_low, mean_share_ci_high (bootstrap)"
+  },
+  "calm_price_bp": {
+   "display": "+49.0",
+   "raw": 49.001465995654776,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; mean_RP_bp"
+  },
+  "calm_price_bp_abs": {
+   "display": "49.0",
+   "raw": 49.001465995654776,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; mean_RP_bp (absolute value)"
+  },
+  "calm_price_ci": {
+   "display": "[27.0, 70.2]",
+   "raw": [
+    27.015314459413997,
+    70.1510307460061
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; mean_RP_bp_ci_low, mean_RP_bp_ci_high"
+  },
+  "calm_nav_bp": {
+   "display": "+11.5",
+   "raw": 11.477653134732059,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; mean_negRN_bp"
+  },
+  "calm_nav_bp_abs": {
+   "display": "11.5",
+   "raw": 11.477653134732059,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; mean_negRN_bp (absolute value)"
+  },
+  "calm_nav_ci": {
+   "display": "[−8.3, 32.6]",
+   "raw": [
+    -8.343550458661403,
+    32.578278283327855
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; mean_negRN_bp_ci_low, mean_negRN_bp_ci_high"
+  },
+  "calm_dg_bp": {
+   "display": "60.5",
+   "raw": 60.49098068878787,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=calm; mean_dg_bp"
+  },
+  "rate_n": {
+   "display": "48",
+   "raw": 48,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; n_events"
+  },
+  "rate_weeks": {
+   "display": "28",
+   "raw": 28,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; n_weeks"
+  },
+  "rate_median": {
+   "display": "−0.67",
+   "raw": -0.6698896509829899,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; median_share"
+  },
+  "rate_median_ci": {
+   "display": "[−1.45, 0.67]",
+   "raw": [
+    -1.4517530148984545,
+    0.6658856312396614
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; median_share_ci_low, median_share_ci_high"
+  },
+  "rate_agg": {
+   "display": "−0.51",
+   "raw": -0.5106221015190279,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; agg_share"
+  },
+  "rate_agg_ci": {
+   "display": "[−1.49, 0.42]",
+   "raw": [
+    -1.4945447167195616,
+    0.42429386503572397
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; agg_share_ci_low, agg_share_ci_high"
+  },
+  "rate_mean": {
+   "display": "−1.70",
+   "raw": -1.6952590113111452,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; mean_share"
+  },
+  "rate_mean_ci": {
+   "display": "[−3.08, −0.31]",
+   "raw": [
+    -3.076555516468072,
+    -0.3096960889020841
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; mean_share_ci_low, mean_share_ci_high (bootstrap)"
+  },
+  "rate_price_bp": {
+   "display": "−32.1",
+   "raw": -32.134043923094985,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; mean_RP_bp"
+  },
+  "rate_price_bp_abs": {
+   "display": "32.1",
+   "raw": -32.134043923094985,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; mean_RP_bp (absolute value)"
+  },
+  "rate_price_ci": {
+   "display": "[−88.9, 27.6]",
+   "raw": [
+    -88.90532367059775,
+    27.57640337969815
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; mean_RP_bp_ci_low, mean_RP_bp_ci_high"
+  },
+  "rate_nav_bp": {
+   "display": "+95.0",
+   "raw": 95.0259453200968,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; mean_negRN_bp"
+  },
+  "rate_nav_bp_abs": {
+   "display": "95.0",
+   "raw": 95.0259453200968,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; mean_negRN_bp (absolute value)"
+  },
+  "rate_nav_ci": {
+   "display": "[38.7, 150.8]",
+   "raw": [
+    38.664925264916576,
+    150.84100460438586
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; mean_negRN_bp_ci_low, mean_negRN_bp_ci_high"
+  },
+  "rate_dg_bp": {
+   "display": "62.9",
+   "raw": 62.931165391197894,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=rate stress; mean_dg_bp"
+  },
+  "credit_n": {
+   "display": "16",
+   "raw": 16,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; n_events"
+  },
+  "credit_weeks": {
+   "display": "7",
+   "raw": 7,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; n_weeks"
+  },
+  "credit_median": {
+   "display": "1.17",
+   "raw": 1.1653858546844633,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; median_share"
+  },
+  "credit_median_ci": {
+   "display": "[−9.48, 2.95]",
+   "raw": [
+    -9.48242084506915,
+    2.9529265281092085
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; median_share_ci_low, median_share_ci_high"
+  },
+  "credit_agg": {
+   "display": "0.63",
+   "raw": 0.6265999280536942,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; agg_share"
+  },
+  "credit_agg_ci": {
+   "display": "[−8.29, 2.08]",
+   "raw": [
+    -8.285845097517054,
+    2.0776087173955267
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; agg_share_ci_low, agg_share_ci_high"
+  },
+  "credit_mean": {
+   "display": "−3.42",
+   "raw": -3.415766960922551,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; mean_share"
+  },
+  "credit_mean_ci": {
+   "display": "[−12.71, 1.27]",
+   "raw": [
+    -12.714010736344354,
+    1.266956139603101
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; mean_share_ci_low, mean_share_ci_high (bootstrap)"
+  },
+  "credit_price_bp": {
+   "display": "+79.8",
+   "raw": 79.78346289239616,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; mean_RP_bp"
+  },
+  "credit_price_bp_abs": {
+   "display": "79.8",
+   "raw": 79.78346289239616,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; mean_RP_bp (absolute value)"
+  },
+  "credit_price_ci": {
+   "display": "[−399.2, 344.8]",
+   "raw": [
+    -399.1514043575648,
+    344.8306747453144
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; mean_RP_bp_ci_low, mean_RP_bp_ci_high"
+  },
+  "credit_nav_bp": {
+   "display": "+47.6",
+   "raw": 47.597115006423024,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; mean_negRN_bp"
+  },
+  "credit_nav_bp_abs": {
+   "display": "47.6",
+   "raw": 47.597115006423024,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; mean_negRN_bp (absolute value)"
+  },
+  "credit_nav_ci": {
+   "display": "[−178.3, 448.9]",
+   "raw": [
+    -178.3337512988948,
+    448.90832353103184
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; mean_negRN_bp_ci_low, mean_negRN_bp_ci_high"
+  },
+  "credit_dg_bp": {
+   "display": "127.3",
+   "raw": 127.32759663764182,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=conditions, level=credit stress; mean_dg_bp"
+  },
+  "sudden_n": {
+   "display": "140",
+   "raw": 140,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; n_events"
+  },
+  "sudden_weeks": {
+   "display": "97",
+   "raw": 97,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; n_weeks"
+  },
+  "sudden_median": {
+   "display": "0.82",
+   "raw": 0.8185809654308266,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; median_share"
+  },
+  "sudden_median_ci": {
+   "display": "[0.43, 1.11]",
+   "raw": [
+    0.42665158473519355,
+    1.1060081504157995
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; median_share_ci_low, median_share_ci_high"
+  },
+  "sudden_agg": {
+   "display": "0.55",
+   "raw": 0.5452050141496179,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; agg_share"
+  },
+  "sudden_agg_ci": {
+   "display": "[−0.04, 1.04]",
+   "raw": [
+    -0.04034947210946945,
+    1.0428468603644556
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; agg_share_ci_low, agg_share_ci_high"
+  },
+  "sudden_mean": {
+   "display": "−0.23",
+   "raw": -0.22602736107470672,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; mean_share"
+  },
+  "sudden_mean_ci": {
+   "display": "[−1.15, 0.53]",
+   "raw": [
+    -1.153345629734726,
+    0.532942406533642
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; mean_share_ci_low, mean_share_ci_high (bootstrap)"
+  },
+  "sudden_price_bp": {
+   "display": "+36.4",
+   "raw": 36.36937952049301,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; mean_RP_bp"
+  },
+  "sudden_price_bp_abs": {
+   "display": "36.4",
+   "raw": 36.36937952049301,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; mean_RP_bp (absolute value)"
+  },
+  "sudden_price_ci": {
+   "display": "[−2.5, 75.4]",
+   "raw": [
+    -2.5050270101812586,
+    75.3669605579797
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; mean_RP_bp_ci_low, mean_RP_bp_ci_high"
+  },
+  "sudden_nav_bp": {
+   "display": "+30.3",
+   "raw": 30.318631841697556,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; mean_negRN_bp"
+  },
+  "sudden_nav_bp_abs": {
+   "display": "30.3",
+   "raw": 30.318631841697556,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; mean_negRN_bp (absolute value)"
+  },
+  "sudden_nav_ci": {
+   "display": "[−3.1, 66.0]",
+   "raw": [
+    -3.111576598098353,
+    65.9782900274272
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; mean_negRN_bp_ci_low, mean_negRN_bp_ci_high"
+  },
+  "sudden_dg_bp": {
+   "display": "66.7",
+   "raw": 66.70771283573036,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=sudden; mean_dg_bp"
+  },
+  "slow_n": {
+   "display": "52",
+   "raw": 52,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; n_events"
+  },
+  "slow_weeks": {
+   "display": "43",
+   "raw": 43,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; n_weeks"
+  },
+  "slow_median": {
+   "display": "0.55",
+   "raw": 0.5450967167812805,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; median_share"
+  },
+  "slow_median_ci": {
+   "display": "[−1.34, 1.26]",
+   "raw": [
+    -1.3388932433947676,
+    1.2610228036911635
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; median_share_ci_low, median_share_ci_high"
+  },
+  "slow_agg": {
+   "display": "0.26",
+   "raw": 0.2641982155719716,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; agg_share"
+  },
+  "slow_agg_ci": {
+   "display": "[−0.93, 1.02]",
+   "raw": [
+    -0.9341453143393024,
+    1.0163582281447912
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; agg_share_ci_low, agg_share_ci_high"
+  },
+  "slow_mean": {
+   "display": "−1.17",
+   "raw": -1.165694555502312,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; mean_share"
+  },
+  "slow_mean_ci": {
+   "display": "[−2.51, 0.05]",
+   "raw": [
+    -2.5070029927572386,
+    0.0520312964497424
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; mean_share_ci_low, mean_share_ci_high (bootstrap)"
+  },
+  "slow_price_bp": {
+   "display": "+17.6",
+   "raw": 17.587996395087853,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; mean_RP_bp"
+  },
+  "slow_price_bp_abs": {
+   "display": "17.6",
+   "raw": 17.587996395087853,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; mean_RP_bp (absolute value)"
+  },
+  "slow_price_ci": {
+   "display": "[−50.0, 83.8]",
+   "raw": [
+    -49.97793725729022,
+    83.83089606046208
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; mean_RP_bp_ci_low, mean_RP_bp_ci_high"
+  },
+  "slow_nav_bp": {
+   "display": "+49.0",
+   "raw": 48.98712228606654,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; mean_negRN_bp"
+  },
+  "slow_nav_bp_abs": {
+   "display": "49.0",
+   "raw": 48.98712228606654,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; mean_negRN_bp (absolute value)"
+  },
+  "slow_nav_ci": {
+   "display": "[−1.3, 105.8]",
+   "raw": [
+    -1.3203766543458586,
+    105.832519404439
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; mean_negRN_bp_ci_low, mean_negRN_bp_ci_high"
+  },
+  "slow_dg_bp": {
+   "display": "66.6",
+   "raw": 66.57121569504551,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=formation, level=slow buildup; mean_dg_bp"
+  },
+  "flagged_n": {
+   "display": "42",
+   "raw": 42,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; n_events"
+  },
+  "flagged_weeks": {
+   "display": "40",
+   "raw": 40,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; n_weeks"
+  },
+  "flagged_median": {
+   "display": "0.99",
+   "raw": 0.9889013925887834,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; median_share"
+  },
+  "flagged_median_ci": {
+   "display": "[−0.79, 3.38]",
+   "raw": [
+    -0.786774250620626,
+    3.3832775294770414
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; median_share_ci_low, median_share_ci_high"
+  },
+  "flagged_agg": {
+   "display": "0.79",
+   "raw": 0.7860936475850219,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; agg_share"
+  },
+  "flagged_agg_ci": {
+   "display": "[−0.72, 2.21]",
+   "raw": [
+    -0.7206906046547593,
+    2.2100546583903955
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; agg_share_ci_low, agg_share_ci_high"
+  },
+  "flagged_mean": {
+   "display": "1.07",
+   "raw": 1.0671242875120057,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; mean_share"
+  },
+  "flagged_mean_ci": {
+   "display": "[−0.90, 3.01]",
+   "raw": [
+    -0.9026284787039879,
+    3.0129301915428237
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; mean_share_ci_low, mean_share_ci_high (bootstrap)"
+  },
+  "flagged_price_bp": {
+   "display": "+31.8",
+   "raw": 31.752709163729588,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; mean_RP_bp"
+  },
+  "flagged_price_bp_abs": {
+   "display": "31.8",
+   "raw": 31.752709163729588,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; mean_RP_bp (absolute value)"
+  },
+  "flagged_price_ci": {
+   "display": "[−29.1, 88.5]",
+   "raw": [
+    -29.13783971948996,
+    88.48516673417215
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; mean_RP_bp_ci_low, mean_RP_bp_ci_high"
+  },
+  "flagged_nav_bp": {
+   "display": "+8.6",
+   "raw": 8.63978954824624,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; mean_negRN_bp"
+  },
+  "flagged_nav_bp_abs": {
+   "display": "8.6",
+   "raw": 8.63978954824624,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; mean_negRN_bp (absolute value)"
+  },
+  "flagged_nav_ci": {
+   "display": "[−48.1, 69.8]",
+   "raw": [
+    -48.072795647717626,
+    69.82803555954335
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; mean_negRN_bp_ci_low, mean_negRN_bp_ci_high"
+  },
+  "flagged_dg_bp": {
+   "display": "40.4",
+   "raw": 40.393036200302454,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "final-results",
+   "ref": "row predictor=treasury_timing_affected, level=flagged, excluded from price-share summaries; mean_dg_bp"
+  },
+  "b_all_n": {
+   "display": "234",
+   "raw": 234,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; n_events"
+  },
+  "b_all_weeks": {
+   "display": "145",
+   "raw": 145,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; n_weeks"
+  },
+  "b_all_median": {
+   "display": "0.80",
+   "raw": 0.8014786223331529,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; median_share"
+  },
+  "b_all_median_ci": {
+   "display": "[0.45, 1.10]",
+   "raw": [
+    0.45476718512162423,
+    1.0975510942876203
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; median_share_ci_low, median_share_ci_high"
+  },
+  "b_all_agg": {
+   "display": "0.51",
+   "raw": 0.5062947944169525,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; agg_share"
+  },
+  "b_all_agg_ci": {
+   "display": "[−0.02, 0.97]",
+   "raw": [
+    -0.02109740908330994,
+    0.9731127718749703
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; agg_share_ci_low, agg_share_ci_high"
+  },
+  "b_all_mean": {
+   "display": "−0.20",
+   "raw": -0.20273815111570478,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; mean_share"
+  },
+  "b_all_mean_ci": {
+   "display": "[−0.96, 0.53]",
+   "raw": [
+    -0.9616512188882224,
+    0.5289848750760358
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; mean_share_ci_low, mean_share_ci_high (bootstrap)"
+  },
+  "b_all_price_bp": {
+   "display": "+31.4",
+   "raw": 31.367105685001,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; mean_RP_bp"
+  },
+  "b_all_price_bp_abs": {
+   "display": "31.4",
+   "raw": 31.367105685001,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; mean_RP_bp (absolute value)"
+  },
+  "b_all_price_ci": {
+   "display": "[−1.2, 64.8]",
+   "raw": [
+    -1.2318253668766814,
+    64.84474305930192
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; mean_RP_bp_ci_low, mean_RP_bp_ci_high"
+  },
+  "b_all_nav_bp": {
+   "display": "+30.6",
+   "raw": 30.5761110159806,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; mean_negRN_bp"
+  },
+  "b_all_nav_bp_abs": {
+   "display": "30.6",
+   "raw": 30.5761110159806,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; mean_negRN_bp (absolute value)"
+  },
+  "b_all_nav_ci": {
+   "display": "[1.8, 60.2]",
+   "raw": [
+    1.773426319528417,
+    60.1690654535206
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; mean_negRN_bp_ci_low, mean_negRN_bp_ci_high"
+  },
+  "b_all_dg_bp": {
+   "display": "62.0",
+   "raw": 61.95423304939025,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=all, level=all narrowed events; mean_dg_bp"
+  },
+  "b_calm_n": {
+   "display": "170",
+   "raw": 170,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; n_events"
+  },
+  "b_calm_weeks": {
+   "display": "110",
+   "raw": 110,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; n_weeks"
+  },
+  "b_calm_median": {
+   "display": "0.99",
+   "raw": 0.9936214474966039,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; median_share"
+  },
+  "b_calm_median_ci": {
+   "display": "[0.70, 1.38]",
+   "raw": [
+    0.699700435499754,
+    1.3773828064590896
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; median_share_ci_low, median_share_ci_high"
+  },
+  "b_calm_agg": {
+   "display": "0.81",
+   "raw": 0.8057545250377727,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; agg_share"
+  },
+  "b_calm_agg_ci": {
+   "display": "[0.36, 1.24]",
+   "raw": [
+    0.36431090289553075,
+    1.243334219812478
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; agg_share_ci_low, agg_share_ci_high"
+  },
+  "b_calm_mean": {
+   "display": "0.52",
+   "raw": 0.5210822150389464,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; mean_share"
+  },
+  "b_calm_mean_ci": {
+   "display": "[−0.21, 1.27]",
+   "raw": [
+    -0.21257425441495972,
+    1.2724281175494063
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; mean_share_ci_low, mean_share_ci_high (bootstrap)"
+  },
+  "b_calm_price_bp": {
+   "display": "+44.7",
+   "raw": 44.740008425414445,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; mean_RP_bp"
+  },
+  "b_calm_price_bp_abs": {
+   "display": "44.7",
+   "raw": 44.740008425414445,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; mean_RP_bp (absolute value)"
+  },
+  "b_calm_price_ci": {
+   "display": "[19.8, 69.5]",
+   "raw": [
+    19.83489479280761,
+    69.49540444373582
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; mean_RP_bp_ci_low, mean_RP_bp_ci_high"
+  },
+  "b_calm_nav_bp": {
+   "display": "+10.8",
+   "raw": 10.776533895717915,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; mean_negRN_bp"
+  },
+  "b_calm_nav_bp_abs": {
+   "display": "10.8",
+   "raw": 10.776533895717915,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; mean_negRN_bp (absolute value)"
+  },
+  "b_calm_nav_ci": {
+   "display": "[−13.5, 34.7]",
+   "raw": [
+    -13.54609336895358,
+    34.74800052909199
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; mean_negRN_bp_ci_low, mean_negRN_bp_ci_high"
+  },
+  "b_calm_dg_bp": {
+   "display": "55.5",
+   "raw": 55.52560616810324,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=calm; mean_dg_bp"
+  },
+  "b_rate_n": {
+   "display": "48",
+   "raw": 48,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; n_events"
+  },
+  "b_rate_weeks": {
+   "display": "28",
+   "raw": 28,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; n_weeks"
+  },
+  "b_rate_median": {
+   "display": "−0.67",
+   "raw": -0.6698896509829899,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; median_share"
+  },
+  "b_rate_median_ci": {
+   "display": "[−1.45, 0.67]",
+   "raw": [
+    -1.4517530148984545,
+    0.6658856312396614
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; median_share_ci_low, median_share_ci_high"
+  },
+  "b_rate_agg": {
+   "display": "−0.51",
+   "raw": -0.5106221015190279,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; agg_share"
+  },
+  "b_rate_agg_ci": {
+   "display": "[−1.49, 0.42]",
+   "raw": [
+    -1.4945447167195616,
+    0.42429386503572386
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; agg_share_ci_low, agg_share_ci_high"
+  },
+  "b_rate_mean": {
+   "display": "−1.70",
+   "raw": -1.6952590113111452,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; mean_share"
+  },
+  "b_rate_mean_ci": {
+   "display": "[−3.08, −0.31]",
+   "raw": [
+    -3.076555516468072,
+    -0.30969608890208444
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; mean_share_ci_low, mean_share_ci_high (bootstrap)"
+  },
+  "b_rate_price_bp": {
+   "display": "−32.1",
+   "raw": -32.134043923094985,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; mean_RP_bp"
+  },
+  "b_rate_price_bp_abs": {
+   "display": "32.1",
+   "raw": -32.134043923094985,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; mean_RP_bp (absolute value)"
+  },
+  "b_rate_price_ci": {
+   "display": "[−88.9, 27.6]",
+   "raw": [
+    -88.90532367059774,
+    27.57640337969814
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; mean_RP_bp_ci_low, mean_RP_bp_ci_high"
+  },
+  "b_rate_nav_bp": {
+   "display": "+95.0",
+   "raw": 95.0259453200968,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; mean_negRN_bp"
+  },
+  "b_rate_nav_bp_abs": {
+   "display": "95.0",
+   "raw": 95.0259453200968,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; mean_negRN_bp (absolute value)"
+  },
+  "b_rate_nav_ci": {
+   "display": "[38.7, 150.8]",
+   "raw": [
+    38.66492526491658,
+    150.84100460438586
+   ],
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; mean_negRN_bp_ci_low, mean_negRN_bp_ci_high"
+  },
+  "b_rate_dg_bp": {
+   "display": "62.9",
+   "raw": 62.931165391197894,
+   "file": "data/clean/analysis/price_share_robust.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row predictor=conditions, level=rate stress; mean_dg_bp"
+  },
+  "flagged_events": {
+   "display": "44",
+   "raw": 44,
+   "file": "data/clean/analysis/treasury_flagged_summary.csv",
+   "tag": "final-results",
+   "ref": "row threshold=primary -0.25%; n_flagged"
+  },
+  "flagged_tlt": {
+   "display": "42",
+   "raw": 42,
+   "file": "data/clean/analysis/treasury_flagged_summary.csv",
+   "tag": "final-results",
+   "ref": "row primary; n_flagged_by_fund (TLT)"
+  },
+  "flagged_ief": {
+   "display": "2",
+   "raw": 2,
+   "file": "data/clean/analysis/treasury_flagged_summary.csv",
+   "tag": "final-results",
+   "ref": "row primary; n_flagged_by_fund (IEF)"
+  },
+  "treasury_kept_credit": {
+   "display": "6",
+   "raw": 6,
+   "file": "data/clean/analysis/treasury_flagged_summary.csv",
+   "tag": "final-results",
+   "ref": "row primary; n_treasury_kept_credit_stress"
+  },
+  "flagged_narrowed": {
+   "display": "42",
+   "raw": 42,
+   "file": "data/clean/analysis/treasury_flagged_summary.csv",
+   "tag": "final-results",
+   "ref": "row primary; n_flagged_narrowed"
+  },
+  "flagged_first_date": {
+   "display": "2015-01-13",
+   "raw": "2015-01-13",
+   "file": "data/clean/analysis/treasury_flagged_summary.csv",
+   "tag": "final-results",
+   "ref": "row primary; first_date"
+  },
+  "flagged_last_date": {
+   "display": "2020-10-30",
+   "raw": "2020-10-30",
+   "file": "data/clean/analysis/treasury_flagged_summary.csv",
+   "tag": "final-results",
+   "ref": "row primary; last_date"
+  },
+  "kept_events": {
+   "display": "212",
+   "raw": 212,
+   "file": "data/clean/analysis/populations.csv",
+   "tag": "final-results",
+   "ref": "row 'price-share means and event regression: baseline'; events"
+  },
+  "kept_weeks": {
+   "display": "127",
+   "raw": 127,
+   "file": "data/clean/analysis/populations.csv",
+   "tag": "final-results",
+   "ref": "row 'price-share means and event regression: baseline'; weeks"
+  },
+  "kept_narrowed": {
+   "display": "192",
+   "raw": 192,
+   "file": "data/clean/analysis/populations.csv",
+   "tag": "final-results",
+   "ref": "row 'price-share means and event regression: baseline'; used_narrowed"
+  },
+  "kept_widened": {
+   "display": "14",
+   "raw": 14,
+   "file": "data/clean/analysis/populations.csv",
+   "tag": "final-results",
+   "ref": "row 'price-share means and event regression: baseline'; excluded_widened"
+  },
+  "kept_insuff": {
+   "display": "6",
+   "raw": 6,
+   "file": "data/clean/analysis/populations.csv",
+   "tag": "final-results",
+   "ref": "row 'price-share means and event regression: baseline'; excluded_insufficiently_narrowed"
+  },
+  "kept_not_narrowed": {
+   "display": "20",
+   "raw": 20,
+   "file": "data/clean/analysis/populations.csv",
+   "tag": "final-results",
+   "ref": "row 'price-share means and event regression: baseline'; excluded_widened + excluded_insufficiently_narrowed"
+  },
+  "b_events": {
+   "display": "256",
+   "raw": 256,
+   "file": "data/clean/analysis/populations.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row baseline; events"
+  },
+  "b_narrowed": {
+   "display": "234",
+   "raw": 234,
+   "file": "data/clean/analysis/populations.csv",
+   "tag": "baseline-pre-rerun",
+   "ref": "row baseline; used_narrowed"
+  },
+  "events_all": {
+   "display": "256",
+   "raw": 256,
+   "file": "data/clean/analysis/event_counts.csv",
+   "tag": "final-results",
+   "ref": "row primary, ticker, ALL; events"
+  },
+  "events_all_weeks": {
+   "display": "146",
+   "raw": 146,
+   "file": "data/clean/analysis/event_counts.csv",
+   "tag": "final-results",
+   "ref": "row primary, ticker, ALL; weeks"
+  },
+  "ec_credit_events": {
+   "display": "22",
+   "raw": 22,
+   "file": "data/clean/analysis/event_counts.csv",
+   "tag": "final-results",
+   "ref": "row primary, ticker, ALL; events_credit stress"
+  },
+  "ec_credit_weeks": {
+   "display": "7",
+   "raw": 7,
+   "file": "data/clean/analysis/event_counts.csv",
+   "tag": "final-results",
+   "ref": "row primary, ticker, ALL; weeks_credit stress"
+  },
+  "ec_rate_events": {
+   "display": "56",
+   "raw": 56,
+   "file": "data/clean/analysis/event_counts.csv",
+   "tag": "final-results",
+   "ref": "row primary, ticker, ALL; events_rate stress"
+  },
+  "ec_rate_weeks": {
+   "display": "29",
+   "raw": 29,
+   "file": "data/clean/analysis/event_counts.csv",
+   "tag": "final-results",
+   "ref": "row primary, ticker, ALL; weeks_rate stress"
+  },
+  "kept_credit_tlt": {
+   "display": "4",
+   "raw": 4,
+   "file": "data/clean/analysis/event_counts.csv",
+   "tag": "final-results",
+   "ref": "row primary, ticker, TLT; after_treatment_events_credit stress"
+  },
+  "kept_credit_ief": {
+   "display": "2",
+   "raw": 2,
+   "file": "data/clean/analysis/event_counts.csv",
+   "tag": "final-results",
+   "ref": "row primary, ticker, IEF; after_treatment_events_credit stress"
+  },
+  "shy_events": {
+   "display": "0",
+   "raw": 0,
+   "file": "data/clean/validation_report.txt",
+   "tag": "final-results",
+   "ref": "line 'SHY (Treasury): ... 0 events'"
+  },
+  "fund_days": {
+   "display": "29,660",
+   "raw": 29660,
+   "file": "data/clean/validation_report.txt",
+   "tag": "final-results",
+   "ref": "10 funds x '2966 days' each (also docs/status_2026-11-30.md, total 29,660)"
+  },
+  "reg_rate": {
+   "display": "−1.93",
+   "raw": -1.9273151802609576,
+   "file": "data/clean/analysis/robustness_regressions.csv",
+   "tag": "final-results",
+   "ref": "check=baseline, term=conditions[rate stress]; estimate"
+  },
+  "reg_rate_se": {
+   "display": "0.76",
+   "raw": 0.7631372769661089,
+   "file": "data/clean/analysis/robustness_regressions.csv",
+   "tag": "final-results",
+   "ref": "check=baseline, term=conditions[rate stress]; se"
+  },
+  "reg_rate_p": {
+   "display": "0.013",
+   "raw": 0.012803182422624624,
+   "file": "data/clean/analysis/robustness_regressions.csv",
+   "tag": "final-results",
+   "ref": "check=baseline, term=conditions[rate stress]; p_value"
+  },
+  "reg_n": {
+   "display": "192",
+   "raw": 192,
+   "file": "data/clean/analysis/robustness_regressions.csv",
+   "tag": "final-results",
+   "ref": "check=baseline; n"
+  },
+  "reg_clusters": {
+   "display": "126",
+   "raw": 126,
+   "file": "data/clean/analysis/robustness_regressions.csv",
+   "tag": "final-results",
+   "ref": "check=baseline; n_clusters"
+  },
+  "r3_sudden": {
+   "display": "+1.50",
+   "raw": 1.5019774777481263,
+   "file": "data/clean/analysis/robustness_regressions.csv",
+   "tag": "final-results",
+   "ref": "check=R3 excluding Mar-Apr 2020, term=formation[sudden]; estimate"
+  },
+  "r3_sudden_p": {
+   "display": "0.030",
+   "raw": 0.029752795307376338,
+   "file": "data/clean/analysis/robustness_regressions.csv",
+   "tag": "final-results",
+   "ref": "check=R3 excluding Mar-Apr 2020, term=formation[sudden]; p_value"
+  },
+  "checks_total": {
+   "display": "5",
+   "raw": 5,
+   "file": "data/clean/analysis/robustness_regressions.csv",
+   "tag": "final-results",
+   "ref": "checks: baseline, R1 q5, R2 h=3, R3 excl. Mar-Apr 2020, R4 split (spec.md section 12 plus baseline)"
+  },
+  "sudden_sig_checks": {
+   "display": "1",
+   "raw": 1,
+   "file": "data/clean/analysis/robustness_regressions.csv",
+   "tag": "final-results",
+   "ref": "count of the 5 checks with formation[sudden] p_value < 0.05"
+  },
+  "rate_neg_checks": {
+   "display": "5",
+   "raw": 5,
+   "file": "data/clean/analysis/robustness_regressions.csv",
+   "tag": "final-results",
+   "ref": "count of the 5 checks with a negative rate-stress estimate"
+  },
+  "rate_sig_checks": {
+   "display": "3",
+   "raw": 3,
+   "file": "data/clean/analysis/robustness_regressions.csv",
+   "tag": "final-results",
+   "ref": "count of the 5 checks with rate-stress p_value < 0.05"
+  },
+  "val_tsy": {
+   "display": "0.951",
+   "raw": 0.9505306596691881,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=Treasury; b_rN_on_rP"
+  },
+  "val_tsy_short": {
+   "display": "0.95",
+   "raw": 0.9505306596691881,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=Treasury; b_rN_on_rP (2 decimals)"
+  },
+  "val_tsy_st": {
+   "display": "0.941",
+   "raw": 0.941,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=Treasury; shim_todorov_b"
+  },
+  "val_ig": {
+   "display": "0.887",
+   "raw": 0.8866721275918132,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=Investment grade; b_rN_on_rP"
+  },
+  "val_ig_short": {
+   "display": "0.89",
+   "raw": 0.8866721275918132,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=Investment grade; b_rN_on_rP (2 decimals)"
+  },
+  "val_hy": {
+   "display": "0.459",
+   "raw": 0.45871561386957366,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=High yield; b_rN_on_rP"
+  },
+  "val_hy_short": {
+   "display": "0.46",
+   "raw": 0.45871561386957366,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=High yield; b_rN_on_rP (2 decimals)"
+  },
+  "val_hy_st": {
+   "display": "0.545",
+   "raw": 0.545,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=High yield; shim_todorov_b"
+  },
+  "val_muni": {
+   "display": "0.485",
+   "raw": 0.4848458263196994,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=Muni; b_rN_on_rP"
+  },
+  "val_muni_short": {
+   "display": "0.48",
+   "raw": 0.4848458263196994,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=Muni; b_rN_on_rP (2 decimals)"
+  },
+  "val_em": {
+   "display": "0.606",
+   "raw": 0.6058739496007625,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=Emerging markets; b_rN_on_rP"
+  },
+  "val_em_short": {
+   "display": "0.61",
+   "raw": 0.6058739496007625,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=Emerging markets; b_rN_on_rP (2 decimals)"
+  },
+  "ves_hy_disc_price": {
+   "display": "+32.7",
+   "raw": 32.67589669327532,
+   "file": "data/clean/analysis/validation_event_study.csv",
+   "tag": "final-results",
+   "ref": "category=High yield, side=bottom 5% (discount), k=5; mean_cum_price_bp"
+  },
+  "ves_hy_disc_nav": {
+   "display": "−10.5",
+   "raw": -10.473645551677608,
+   "file": "data/clean/analysis/validation_event_study.csv",
+   "tag": "final-results",
+   "ref": "category=High yield, side=bottom 5% (discount), k=5; mean_cum_nav_bp"
+  },
+  "ves_hy_prem_price": {
+   "display": "−2.5",
+   "raw": -2.549134058297154,
+   "file": "data/clean/analysis/validation_event_study.csv",
+   "tag": "final-results",
+   "ref": "category=High yield, side=top 5% (premium), k=5; mean_cum_price_bp"
+  },
+  "ves_hy_prem_nav": {
+   "display": "+22.4",
+   "raw": 22.39363109813979,
+   "file": "data/clean/analysis/validation_event_study.csv",
+   "tag": "final-results",
+   "ref": "category=High yield, side=top 5% (premium), k=5; mean_cum_nav_bp"
+  },
+  "tsy_before_bN_h1": {
+   "display": "0.64",
+   "raw": 0.6379058266364671,
+   "file": "data/clean/analysis/alldays_regressions.csv",
+   "tag": "final-results",
+   "ref": "Treasury, before 2021-01-11, h=1; bN"
+  },
+  "tsy_before_bP_h1": {
+   "display": "0.05",
+   "raw": 0.04747412131969905,
+   "file": "data/clean/analysis/alldays_regressions.csv",
+   "tag": "final-results",
+   "ref": "Treasury, before 2021-01-11, h=1; bP"
+  },
+  "tsy_after_bP_h1": {
+   "display": "−0.93",
+   "raw": -0.9344413046297921,
+   "file": "data/clean/analysis/alldays_regressions.csv",
+   "tag": "final-results",
+   "ref": "Treasury, from 2021-01-11, h=1; bP"
+  },
+  "muni_share_calm": {
+   "display": "0.00",
+   "raw": 0.000971723600188697,
+   "file": "data/clean/analysis/alldays_interactions.csv",
+   "tag": "final-results",
+   "ref": "category=Muni, h=5, kind=implied share, term=calm; estimate"
+  },
+  "muni_share_credit": {
+   "display": "1.40",
+   "raw": 1.3960381223399927,
+   "file": "data/clean/analysis/alldays_interactions.csv",
+   "tag": "final-results",
+   "ref": "category=Muni, h=5, kind=implied share, term=credit stress; estimate"
+  },
+  "muni_share_rate": {
+   "display": "−0.97",
+   "raw": -0.9686526852507952,
+   "file": "data/clean/analysis/alldays_interactions.csv",
+   "tag": "final-results",
+   "ref": "category=Muni, h=5, kind=implied share, term=rate stress; estimate"
+  },
+  "muni_cr_diff": {
+   "display": "2.36",
+   "raw": 2.364690807590788,
+   "file": "data/clean/analysis/alldays_interactions.csv",
+   "tag": "final-results",
+   "ref": "Muni, h=5, credit stress minus rate stress; estimate"
+  },
+  "muni_cr_p_dk": {
+   "display": "< 0.001",
+   "raw": 1.2622783978613551e-05,
+   "file": "data/clean/analysis/alldays_interactions.csv",
+   "tag": "final-results",
+   "ref": "Muni, h=5, credit stress minus rate stress; p_value (Driscoll-Kraay)"
+  },
+  "muni_cr_p_nw": {
+   "display": "< 0.001",
+   "raw": 6.06094937524243e-07,
+   "file": "data/clean/analysis/alldays_interactions.csv",
+   "tag": "final-results",
+   "ref": "Muni, h=5, credit stress minus rate stress; p_value_nw (Newey-West)"
+  },
+  "path_sudden_price_k5": {
+   "display": "+8.7",
+   "raw": 8.686554707549,
+   "file": "data/clean/analysis/event_paths.csv",
+   "tag": "final-results",
+   "ref": "formation=sudden, k=5, series=price; mean_bp"
+  },
+  "path_sudden_nav_k5": {
+   "display": "−48.4",
+   "raw": -48.438916107354636,
+   "file": "data/clean/analysis/event_paths.csv",
+   "tag": "final-results",
+   "ref": "formation=sudden, k=5, series=nav; mean_bp"
+  },
+  "path_sudden_n": {
+   "display": "152",
+   "raw": 152,
+   "file": "data/clean/analysis/event_paths.csv",
+   "tag": "final-results",
+   "ref": "formation=sudden; n_events"
+  },
+  "path_sudden_weeks": {
+   "display": "99",
+   "raw": 99,
+   "file": "data/clean/analysis/event_paths.csv",
+   "tag": "final-results",
+   "ref": "formation=sudden; n_weeks"
+  },
+  "path_slow_price_k5": {
+   "display": "+4.5",
+   "raw": 4.502489653413327,
+   "file": "data/clean/analysis/event_paths.csv",
+   "tag": "final-results",
+   "ref": "formation=slow buildup, k=5, series=price; mean_bp"
+  },
+  "path_slow_nav_k5": {
+   "display": "−50.5",
+   "raw": -50.53953427469882,
+   "file": "data/clean/analysis/event_paths.csv",
+   "tag": "final-results",
+   "ref": "formation=slow buildup, k=5, series=nav; mean_bp"
+  },
+  "path_slow_n": {
+   "display": "60",
+   "raw": 60,
+   "file": "data/clean/analysis/event_paths.csv",
+   "tag": "final-results",
+   "ref": "formation=slow buildup; n_events"
+  },
+  "path_slow_weeks": {
+   "display": "47",
+   "raw": 47,
+   "file": "data/clean/analysis/event_paths.csv",
+   "tag": "final-results",
+   "ref": "formation=slow buildup; n_weeks"
+  },
+  "hyg_discount_pct": {
+   "display": "0.83%",
+   "raw": -0.008290155788473808,
+   "file": "data/clean/analysis/event_outcomes.csv",
+   "tag": "final-results",
+   "ref": "ticker=HYG, date=2016-11-10; discount (x100, absolute)"
+  },
+  "hyg_price_pct": {
+   "display": "0.44%",
+   "raw": 0.004381499324301839,
+   "file": "data/clean/analysis/event_outcomes.csv",
+   "tag": "final-results",
+   "ref": "ticker=HYG, date=2016-11-10; RP_5 (x100)"
+  },
+  "hyg_nav_pct": {
+   "display": "0.35%",
+   "raw": -0.003549116917007801,
+   "file": "data/clean/analysis/event_outcomes.csv",
+   "tag": "final-results",
+   "ref": "ticker=HYG, date=2016-11-10; RN_5 (x100, absolute: NAV fell)"
+  },
+  "hyg_dg_pct": {
+   "display": "0.79%",
+   "raw": 0.00793061624130972,
+   "file": "data/clean/analysis/event_outcomes.csv",
+   "tag": "final-results",
+   "ref": "ticker=HYG, date=2016-11-10; dg_5 (x100)"
+  },
+  "hyg_share": {
+   "display": "0.55",
+   "raw": 0.5524790496707033,
+   "file": "data/clean/analysis/event_outcomes.csv",
+   "tag": "final-results",
+   "ref": "ticker=HYG, date=2016-11-10; price_share_5"
+  },
+  "hyg_date": {
+   "display": "2016-11-10",
+   "raw": "2016-11-10",
+   "file": "data/clean/analysis/event_outcomes.csv",
+   "tag": "final-results",
+   "ref": "row ticker=HYG, date=2016-11-10; date"
+  },
+  "tlt_sd_before": {
+   "display": "0.183%",
+   "raw": "0.183%",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "section 1, Evidence 1 table, TLT; SD before"
+  },
+  "tlt_sd_after": {
+   "display": "0.038%",
+   "raw": "0.038%",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "section 1, Evidence 1 table, TLT; SD after"
+  },
+  "lqd_sd_ratio": {
+   "display": "0.62",
+   "raw": "0.62",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "section 1, Evidence 1 table, LQD; SD after / before"
+  },
+  "tlt_drop_pct": {
+   "display": "80%",
+   "raw": 80,
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "section 1, Evidence 1 bullet: 'IEF and TLT spreads fell by about 70% and 80%'"
+  },
+  "om_python": {
+   "display": "3.15.0",
+   "raw": "3.15.0",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "section 7: 'On Om's machine (Python 3.15.0, pandas 3.1.1)'"
+  },
+  "final_python": {
+   "display": "3.13.5",
+   "raw": "3.13.5",
+   "file": "README.md",
+   "tag": "final-results",
+   "ref": "Setup: 'Outputs were produced with Python 3.13.5'"
+  },
+  "lqd_ex_price": {
+   "display": "−873",
+   "raw": -873,
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 3: 'LQD on 2020-03-06: price -873bp'"
+  },
+  "lqd_ex_nav": {
+   "display": "−900",
+   "raw": -900,
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 3: 'NAV -900bp'"
+  },
+  "lqd_ex_gap": {
+   "display": "+27",
+   "raw": 27,
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 3: 'gap +27bp'"
+  },
+  "lqd_ex_share": {
+   "display": "−31.8",
+   "raw": -31.8,
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 3: 'share -31.8'"
+  },
+  "median_range": {
+   "display": "0.76 to 0.87",
+   "raw": [
+    0.76,
+    0.87
+   ],
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 7: 'The median stays between 0.76 and 0.87'"
+  },
+  "r4_before_events": {
+   "display": "6",
+   "raw": 6,
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 7, R4 row: 'before: -15.6 (0.041; 6 events, 3 weeks)'"
+  },
+  "r4_before_weeks": {
+   "display": "3",
+   "raw": 3,
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 7, R4 row: 'before: -15.6 (0.041; 6 events, 3 weeks)'"
+  },
+  "mean_range": {
+   "display": "−0.48 to 0.43",
+   "raw": [
+    -0.48,
+    0.43
+   ],
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 7: 'the mean ranges from -0.48 to 0.43'"
+  },
+  "disclosure_text": {
+   "display": "The original plan used the mean price share. The mean proved unreliable because price share is a ratio that becomes unstable when the gap change is small (mean -0.20 vs median 0.80 in the original results). The switch to the median and aggregate share was logged in `spec.md` at 19:56 on 2026-11-30, after the original mean results were seen and before the robust results existed (committed 20:04). The median share, the aggregate share and the price and NAV contributions in basis points are now the primary summaries; the mean share and the price_share regression are secondary.",
+   "raw": "The original plan used the mean price share. The mean proved unreliable because price share is a ratio that becomes unstable when the gap change is small (mean -0.20 vs median 0.80 in the original results). The switch to the median and aggregate share was logged in `spec.md` at 19:56 on 2026-11-30, after the original mean results were seen and before the robust results existed (committed 20:04). The median share, the aggregate share and the price and NAV contributions in basis points are now the primary summaries; the mean share and the price_share regression are secondary.",
+   "file": "docs/price_share_robustness.md",
+   "tag": "final-results",
+   "ref": "first paragraph, verbatim (the closing 'Generated by ...' command sentence omitted)"
+  },
+  "orig_mean": {
+   "display": "−0.20",
+   "raw": -0.2,
+   "file": "docs/price_share_robustness.md",
+   "tag": "final-results",
+   "ref": "first paragraph: 'mean -0.20 vs median 0.80 in the original results'"
+  },
+  "orig_median": {
+   "display": "0.80",
+   "raw": 0.8,
+   "file": "docs/price_share_robustness.md",
+   "tag": "final-results",
+   "ref": "first paragraph: 'median 0.80'"
+  },
+  "threshold": {
+   "display": "0.25%",
+   "raw": 0.25,
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 8, rule 1: d_t <= -0.25%"
+  },
+  "horizon": {
+   "display": "5",
+   "raw": 5,
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 9: primary horizon h = 5 sessions"
+  },
+  "sample": {
+   "display": "2015-2026",
+   "raw": "2015-01-02 to 2026-11-18",
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 5: 'Sample: 2015-01-02 to 2026-11-18'"
+  },
+  "funds": {
+   "display": "10",
+   "raw": 10,
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 4 universe table: 10 tickers"
+  },
+  "predictors": {
+   "display": "four",
+   "raw": 4,
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 10: 'Predictors (exactly four)'"
+  },
+  "bis_wp": {
+   "display": "975",
+   "raw": 975,
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 2: 'Shim and Todorov (2021), ... BIS Working Paper 975'"
+  },
+  "sample_span": {
+   "display": "2015 to 2026",
+   "raw": "2015-01-02 to 2026-11-18",
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 5: 'Sample: 2015-01-02 to 2026-11-18'"
+  },
+  "n_categories": {
+   "display": "five",
+   "raw": 5,
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 10, Category: 'Treasury, investment grade, high yield, muni, emerging markets'"
+  },
+  "n_checks": {
+   "display": "Seven",
+   "raw": 7,
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "Summary table: 7 checks; 'No data errors were found. The only check that changes the analysis is #1.'"
+  },
+  "n_summaries": {
+   "display": "Three",
+   "raw": 3,
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 2: 'Calm vs rate stress holds under all three summaries' (median, aggregate, mean)"
+  },
+  "ex_price": {
+   "display": "$99",
+   "raw": 99,
+   "file": "presentation/assets/How Bond ETF Discounts Narrow — Maanya Jagannathan and Om Patel.pptx",
+   "tag": "HEAD (commit 73b3a6e)",
+   "ref": "slide 2: 'ETF price: $99'"
+  },
+  "ex_nav": {
+   "display": "$100",
+   "raw": 100,
+   "file": "presentation/assets/How Bond ETF Discounts Narrow — Maanya Jagannathan and Om Patel.pptx",
+   "tag": "HEAD (commit 73b3a6e)",
+   "ref": "slide 2: 'Reported NAV: $100'"
+  },
+  "ex_gap": {
+   "display": "$1",
+   "raw": 1,
+   "file": "presentation/assets/How Bond ETF Discounts Narrow — Maanya Jagannathan and Om Patel.pptx",
+   "tag": "HEAD (commit 73b3a6e)",
+   "ref": "slide 2: 'Starting gap: $1, or 1% of NAV'"
+  },
+  "ex_gap_pct": {
+   "display": "1%",
+   "raw": 1,
+   "file": "presentation/assets/How Bond ETF Discounts Narrow — Maanya Jagannathan and Om Patel.pptx",
+   "tag": "HEAD (commit 73b3a6e)",
+   "ref": "slide 2: 'Starting gap: $1, or 1% of NAV'"
+  },
+  "ex_both": {
+   "display": "$99.50",
+   "raw": 99.5,
+   "file": "presentation/assets/How Bond ETF Discounts Narrow — Maanya Jagannathan and Om Patel.pptx",
+   "tag": "HEAD (commit 73b3a6e)",
+   "ref": "slide 2: 'Both move: $99.50 / $99.50'"
+  },
+  "val_fund_sub": {
+   "display": "0.21",
+   "raw": 0.21159609844030813,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=fund, group=SUB; b_rN_on_rP"
+  },
+  "val_fund_mub": {
+   "display": "0.53",
+   "raw": 0.5327771703478746,
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=fund, group=MUB; b_rN_on_rP"
+  },
+  "sub_benchmark_switch": {
+   "display": "2021-09-15",
+   "raw": "2021-09-15",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "Limitations: 'SUB switched benchmarks on 2021-09-15'"
+  },
+  "treasury_events": {
+   "display": "50",
+   "raw": 50,
+   "file": "data/clean/analysis/event_counts.csv",
+   "tag": "final-results",
+   "ref": "row primary, category, Treasury; events"
+  },
+  "tsy_after_zero": {
+   "display": "zero",
+   "raw": 0,
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 6, H5: 'With 4pm pricing (from 2021-01-11), Treasuries produce zero primary events'"
+  },
+  "tsy_small": {
+   "display": "4–6",
+   "raw": [
+    4,
+    6
+   ],
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 9, item 1: 'Treasury summaries rest on 4-6 events'"
+  },
+  "approx_events": {
+   "display": "58",
+   "raw": 58,
+   "file": "data/clean/analysis/populations.csv",
+   "tag": "final-results",
+   "ref": "row 'approximation check'; events"
+  },
+  "approx_max": {
+   "display": "0.90",
+   "raw": 0.903,
+   "file": "data/clean/analysis/populations.csv",
+   "tag": "final-results",
+   "ref": "row 'approximation check'; notes 'max |(RP-RN)-dg| = 0.903 bp'"
+  },
+  "val_hy_ci": {
+   "display": "[0.377, 0.541]",
+   "raw": [
+    0.3765930772103466,
+    0.5408381505288007
+   ],
+   "file": "data/clean/analysis/validation_regressions.csv",
+   "tag": "final-results",
+   "ref": "row level=category, group=High yield; ci_low, ci_high"
+  },
+  "ief_sd_after": {
+   "display": "0.017%",
+   "raw": "0.017%",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "section 1, Evidence 1 table, IEF; SD after"
+  },
+  "doc_3pm_end": {
+   "display": "March 1, 2021",
+   "raw": "March 1, 2021",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "text: 'Index data prior to March 1, 2021 is for the Index's standard pricing ...'"
+  },
+  "doc_4pm_custom_end": {
+   "display": "November 30, 2023",
+   "raw": "November 30, 2023",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "text: 'Index data from March 1, 2021 through November 30, 2023 is for a custo...'"
+  },
+  "doc_4pm_standard": {
+   "display": "December 1, 2023",
+   "raw": "December 1, 2023",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "text: 'IEF's report adds that from December 1, 2023 the index's new standard ...'"
+  },
+  "tlt_listing": {
+   "display": "2016-02-02",
+   "raw": "2016-02-02",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "text: 'TLT moved from NYSE Arca to Nasdaq on 2016-02-02...'"
+  },
+  "ief_listing": {
+   "display": "2017-08-01",
+   "raw": "2017-08-01",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "text: 'IEF and SHY moved from NYSE Arca to Nasdaq around 2017-08-01...'"
+  },
+  "ishares_report_date": {
+   "display": "2026-02-28",
+   "raw": "2026-02-28",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "text: 'annual shareholder reports (2026-02-28)...'"
+  },
+  "holidays_range": {
+   "display": "2015–2025",
+   "raw": "2015–2025",
+   "file": "docs/data_checks.md",
+   "tag": "final-results",
+   "ref": "text: 'Every Columbus Day and\nVeterans Day closure for 2015–2025 matches...'"
+  },
+  "episodes_blocked": {
+   "display": "77",
+   "raw": 77,
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "change log 2026-11-30: 'removes 77 of 336 qualifying episodes'"
+  },
+  "episodes_total": {
+   "display": "336",
+   "raw": 336,
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "change log 2026-11-30: 'removes 77 of 336 qualifying episodes'"
+  },
+  "st_sample": {
+   "display": "September 2017 to February 2020",
+   "raw": "2017-09..2020-02",
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 2: 'Their main sample runs from September 2017 to February 2020'"
+  },
+  "sample_end_month": {
+   "display": "November 2026",
+   "raw": "2026-11",
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 2, item 2"
+  },
+  "sample_full": {
+   "display": "2015-01-02 to 2026-11-18",
+   "raw": "2015-01-02..2026-11-18",
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 5: 'Sample: 2015-01-02 to 2026-11-18'"
+  },
+  "prices_pulled": {
+   "display": "2026-11-19",
+   "raw": "2026-11-19",
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 5: 'Prices pulled on 2026-11-19'"
+  },
+  "nav_retrieved": {
+   "display": "2026-11-19",
+   "raw": "2026-11-19",
+   "file": "data/raw/nav/SOURCES.md",
+   "tag": "final-results",
+   "ref": "'Retrieved: 2026-11-19 by Maanya' (nine original files)"
+  },
+  "sub_committed": {
+   "display": "2026-11-26",
+   "raw": "2026-11-26",
+   "file": "data/raw/nav/SOURCES.md",
+   "tag": "final-results",
+   "ref": "SUB section: 'First committed: afb299c, 2026-11-26'"
+  },
+  "sub_prices_pulled": {
+   "display": "2026-11-26",
+   "raw": "2026-11-26",
+   "file": "README.md",
+   "tag": "final-results",
+   "ref": "Data: 'cached yfinance closes and dividends, pulled 2026-11-19 (SUB 2026-11-26)'"
+  },
+  "div_supp_shyg": {
+   "display": "2",
+   "raw": 2,
+   "file": "data/clean/validation_report.txt",
+   "tag": "final-results",
+   "ref": "'SHYG: 2 distribution(s) added per dividend_supplements.csv'"
+  },
+  "div_supp_sub": {
+   "display": "2",
+   "raw": 2,
+   "file": "data/clean/validation_report.txt",
+   "tag": "final-results",
+   "ref": "'SUB: 2 distribution(s) added per dividend_supplements.csv'"
+  },
+  "boot_n": {
+   "display": "10,000",
+   "raw": 10000,
+   "file": "docs/price_share_robustness.md",
+   "tag": "final-results",
+   "ref": "'Intervals: 10,000 bootstrap resamples, seed 42'"
+  },
+  "boot_seed": {
+   "display": "42",
+   "raw": 42,
+   "file": "docs/price_share_robustness.md",
+   "tag": "final-results",
+   "ref": "'Intervals: 10,000 bootstrap resamples, seed 42'"
+  },
+  "baseline_commit": {
+   "display": "781a117",
+   "raw": "781a117",
+   "file": "git log -1 baseline-pre-rerun",
+   "tag": "baseline-pre-rerun",
+   "ref": "commit message: '781a117 Sign spec; regenerate baseline on Om's machine (floating-point differences only)'"
+  },
+  "research_question": {
+   "display": "When a bond ETF trades at a large discount, which features of that discount predict whether the gap closes through the ETF price recovering or through the NAV falling?",
+   "raw": null,
+   "file": "spec.md",
+   "tag": "final-results",
+   "ref": "section 1 (verbatim)"
+  },
+  "other_cat_p": {
+   "display": "0.4",
+   "raw": 0.4,
+   "file": "docs/results.md",
+   "tag": "final-results",
+   "ref": "section 5: 'No other category shows a condition difference with p < 0.4 under either SE type'"
+  }
+ },
+ "tables": {
+  "summary_cat_size": {
+   "head": [
+    "Group",
+    "Events (weeks)",
+    "Median share [95% CI]",
+    "Aggregate share [95% CI]",
+    "Mean",
+    "Price, bp",
+    "NAV, bp"
+   ],
+   "rows": [
+    [
+     "All narrowed",
+     "192 (126)",
+     "0.79 [0.43, 1.07]",
+     "0.47 [−0.07, 0.92]",
+     "−0.48",
+     "+31.3",
+     "+35.4"
+    ],
+    [
+     "Treasury *",
+     "4 (4)",
+     "1.57 [−7.49, 3.68]",
+     "0.10 [−4.87, 3.61]",
+     "−0.17",
+     "+4.6",
+     "+40.7"
+    ],
+    [
+     "Investment grade",
+     "29 (28)",
+     "0.39 [−3.14, 1.65]",
+     "−0.39 [−3.05, 1.39]",
+     "−1.68",
+     "−16.5",
+     "+58.4"
+    ],
+    [
+     "High yield",
+     "85 (65)",
+     "0.80 [0.31, 1.19]",
+     "0.67 [−0.16, 1.28]",
+     "−0.42",
+     "+49.9",
+     "+24.8"
+    ],
+    [
+     "Muni",
+     "19 (19)",
+     "0.88 [0.13, 1.50]",
+     "0.33 [−1.05, 1.33]",
+     "0.04",
+     "+13.2",
+     "+27.0"
+    ],
+    [
+     "Emerging markets",
+     "55 (55)",
+     "0.94 [0.12, 1.20]",
+     "0.46 [0.01, 0.87]",
+     "−0.14",
+     "+35.8",
+     "+42.1"
+    ],
+    [
+     "25–50 bp",
+     "154 (116)",
+     "0.81 [0.43, 1.12]",
+     "0.48 [−0.02, 0.91]",
+     "−0.33",
+     "+26.4",
+     "+28.8"
+    ],
+    [
+     "50–100 bp",
+     "34 (27)",
+     "0.63 [0.12, 1.07]",
+     "0.26 [−0.79, 0.93]",
+     "−1.10",
+     "+26.3",
+     "+74.6"
+    ],
+    [
+     "Over 100 bp *",
+     "4 (3)",
+     "1.08 [−9.48, 2.62]",
+     "1.21 [−9.48, 2.64]",
+     "−1.09",
+     "+261.0",
+     "−45.4"
+    ]
+   ],
+   "source": "data/clean/analysis/price_share_robust.csv @ final-results: n_events, n_weeks, median_share(+ci), agg_share(+ci), mean_share, mean_RP_bp, mean_negRN_bp; * = flag 'limited information: fewer than 10 weeks'"
+  },
+  "summary_form_cond": {
+   "head": [
+    "Group",
+    "Events (weeks)",
+    "Median share [95% CI]",
+    "Aggregate share [95% CI]",
+    "Mean",
+    "Price, bp",
+    "NAV, bp"
+   ],
+   "rows": [
+    [
+     "Sudden",
+     "140 (97)",
+     "0.82 [0.43, 1.11]",
+     "0.55 [−0.04, 1.04]",
+     "−0.23",
+     "+36.4",
+     "+30.3"
+    ],
+    [
+     "Slow buildup",
+     "52 (43)",
+     "0.55 [−1.34, 1.26]",
+     "0.26 [−0.93, 1.02]",
+     "−1.17",
+     "+17.6",
+     "+49.0"
+    ],
+    [
+     "Calm",
+     "128 (91)",
+     "0.99 [0.71, 1.37]",
+     "0.81 [0.46, 1.14]",
+     "0.34",
+     "+49.0",
+     "+11.5"
+    ],
+    [
+     "2020 credit stress *",
+     "16 (7)",
+     "1.17 [−9.48, 2.95]",
+     "0.63 [−8.29, 2.08]",
+     "−3.42",
+     "+79.8",
+     "+47.6"
+    ],
+    [
+     "2022 rate stress",
+     "48 (28)",
+     "−0.67 [−1.45, 0.67]",
+     "−0.51 [−1.49, 0.42]",
+     "−1.70",
+     "−32.1",
+     "+95.0"
+    ],
+    [
+     "Flagged Treasury",
+     "42 (40)",
+     "0.99 [−0.79, 3.38]",
+     "0.79 [−0.72, 2.21]",
+     "1.07",
+     "+31.8",
+     "+8.6"
+    ]
+   ],
+   "source": "data/clean/analysis/price_share_robust.csv @ final-results: n_events, n_weeks, median_share(+ci), agg_share(+ci), mean_share, mean_RP_bp, mean_negRN_bp; * = flag 'limited information: fewer than 10 weeks'"
+  },
+  "event_counts": {
+   "head": [
+    "Fund",
+    "Category",
+    "Events",
+    "Calm / credit / rate",
+    "Flagged",
+    "Kept"
+   ],
+   "rows": [
+    [
+     "SHY",
+     "Treasury",
+     "0",
+     "0 / 0 / 0",
+     "0",
+     "0"
+    ],
+    [
+     "IEF",
+     "Treasury",
+     "4",
+     "2 / 2 / 0",
+     "2",
+     "2"
+    ],
+    [
+     "TLT",
+     "Treasury",
+     "46",
+     "42 / 4 / 0",
+     "42",
+     "4"
+    ],
+    [
+     "IGSB",
+     "Investment grade",
+     "5",
+     "3 / 1 / 1",
+     "0",
+     "5"
+    ],
+    [
+     "LQD",
+     "Investment grade",
+     "26",
+     "16 / 2 / 8",
+     "0",
+     "26"
+    ],
+    [
+     "SHYG",
+     "High yield",
+     "35",
+     "19 / 3 / 13",
+     "0",
+     "35"
+    ],
+    [
+     "HYG",
+     "High yield",
+     "58",
+     "39 / 4 / 15",
+     "0",
+     "58"
+    ],
+    [
+     "SUB",
+     "Muni",
+     "6",
+     "4 / 1 / 1",
+     "0",
+     "6"
+    ],
+    [
+     "MUB",
+     "Muni",
+     "18",
+     "12 / 3 / 3",
+     "0",
+     "18"
+    ],
+    [
+     "EMB",
+     "Emerging markets",
+     "58",
+     "41 / 2 / 15",
+     "0",
+     "58"
+    ],
+    [
+     "All",
+     "",
+     "256",
+     "178 / 22 / 56",
+     "44",
+     "212"
+    ]
+   ],
+   "source": "data/clean/analysis/event_counts.csv @ final-results (threshold 'primary -0.25%', by ticker): events, events_calm, events_credit stress, events_rate stress, treasury_timing_affected; Kept = sum of after_treatment_events_* columns. SHY row: data/clean/validation_report.txt ('0 events')."
+  },
+  "robustness": {
+   "head": [
+    "Check",
+    "Sudden (p)",
+    "Credit stress (p)",
+    "Rate stress (p)",
+    "Mean / median share"
+   ],
+   "rows": [
+    [
+     "Baseline (5 days)",
+     "+0.43 (0.607)",
+     "−5.20 (0.315)",
+     "−1.93 (0.013)",
+     "−0.48 / 0.79"
+    ],
+    [
+     "R1: bottom-5% cutoff",
+     "−0.30 (0.593)",
+     "−0.03 (0.982)",
+     "−2.00 (0.063)",
+     "0.13 / 0.87"
+    ],
+    [
+     "R2: 3 days",
+     "−0.26 (0.489)",
+     "+0.21 (0.834)",
+     "−0.60 (0.129)",
+     "0.43 / 0.80"
+    ],
+    [
+     "R3: no Mar–Apr 2020",
+     "+1.50 (0.030)",
+     "not identified",
+     "−1.81 (0.016)",
+     "−0.21 / 0.76"
+    ],
+    [
+     "R4: split at 3/23",
+     "+0.80 (0.262)",
+     "before −15.55 (0.041); from −1.26 (0.627)",
+     "−1.83 (0.017)",
+     "−0.48 / 0.79"
+    ]
+   ],
+   "source": "data/clean/analysis/robustness_regressions.csv @ final-results: estimate and p_value for formation[sudden], conditions[credit stress] (R4: conditions_split[...before/from 3/23]), conditions[rate stress] (R4: conditions_split[rate stress]); data/clean/analysis/robustness_group_means.csv: mean_price_share, median_price_share for predictor=all."
+  },
+  "validation": {
+   "head": [
+    "Category",
+    "Funds",
+    "Our slope",
+    "SE",
+    "95% CI",
+    "Shim & Todorov"
+   ],
+   "rows": [
+    [
+     "Treasury",
+     "IEF, SHY, TLT",
+     "0.951",
+     "0.013",
+     "[0.924, 0.977]",
+     "0.941"
+    ],
+    [
+     "Investment grade",
+     "IGSB, LQD",
+     "0.887",
+     "0.023",
+     "[0.842, 0.931]",
+     "not reported"
+    ],
+    [
+     "High yield",
+     "HYG, SHYG",
+     "0.459",
+     "0.042",
+     "[0.377, 0.541]",
+     "0.545"
+    ],
+    [
+     "Muni",
+     "MUB, SUB",
+     "0.485",
+     "0.041",
+     "[0.404, 0.565]",
+     "not reported"
+    ],
+    [
+     "Emerging markets",
+     "EMB",
+     "0.606",
+     "0.026",
+     "[0.555, 0.657]",
+     "not reported"
+    ]
+   ],
+   "source": "data/clean/analysis/validation_regressions.csv @ final-results (level=category): funds, b_rN_on_rP, se, ci_low, ci_high, shim_todorov_b. Same-day NAV return on price return, 2017-09-01 to 2020-02-29, Driscoll-Kraay SE, 0 lags."
+  },
+  "alldays": {
+   "head": [
+    "Category (period)",
+    "1 day: share (DK / NW SE)",
+    "5 days: share (DK / NW SE)"
+   ],
+   "rows": [
+    [
+     "Treasury, before 2021-01-11",
+     "−0.08 (0.52 / 0.48)",
+     "0.09 (1.00 / 0.95)"
+    ],
+    [
+     "Treasury, from 2021-01-11",
+     "1.61 (0.78 / 0.72)",
+     "1.90 (2.26 / 2.10)"
+    ],
+    [
+     "Investment grade",
+     "−0.27 (0.68 / 0.54)",
+     "0.07 (0.77 / 0.57)"
+    ],
+    [
+     "High yield",
+     "0.15 (0.16 / 0.12)",
+     "0.20 (0.17 / 0.13)"
+    ],
+    [
+     "Muni",
+     "0.14 (0.40 / 0.31)",
+     "0.88 (0.56 / 0.41)"
+    ],
+    [
+     "Emerging markets",
+     "−0.09 (0.29 / 0.29)",
+     "−0.09 (0.66 / 0.66)"
+    ]
+   ],
+   "source": "data/clean/analysis/alldays_regressions.csv @ final-results: implied_price_share, share_se (Driscoll-Kraay), share_se_nw (Newey-West), h = 1 and 5."
+  },
+  "treasury_split": {
+   "head": [
+    "Treasury period",
+    "Days ahead",
+    "Price slope (DK / NW SE)",
+    "NAV slope (DK / NW SE)",
+    "Price share (DK / NW SE)"
+   ],
+   "rows": [
+    [
+     "Before 2021-01-11",
+     "1",
+     "0.05 (0.30 / 0.28)",
+     "0.64 (0.27 / 0.25)",
+     "−0.08 (0.52 / 0.48)"
+    ],
+    [
+     "Before 2021-01-11",
+     "5",
+     "−0.06 (0.73 / 0.69)",
+     "0.66 (0.67 / 0.63)",
+     "0.09 (1.00 / 0.95)"
+    ],
+    [
+     "From 2021-01-11",
+     "1",
+     "−0.93 (0.46 / 0.42)",
+     "−0.35 (0.46 / 0.42)",
+     "1.61 (0.78 / 0.72)"
+    ],
+    [
+     "From 2021-01-11",
+     "5",
+     "−1.08 (1.30 / 1.20)",
+     "−0.51 (1.29 / 1.20)",
+     "1.90 (2.26 / 2.10)"
+    ]
+   ],
+   "source": "data/clean/analysis/alldays_regressions.csv @ final-results, category=Treasury, period before/from 2021-01-11, h=1 and 5: bP, bP_se, bP_se_nw, bN, bN_se, bN_se_nw, implied_price_share, share_se, share_se_nw."
+  },
+  "muni": {
+   "head": [
+    "Horizon",
+    "Difference in implied price share",
+    "Estimate",
+    "p (DK)",
+    "p (NW)"
+   ],
+   "rows": [
+    [
+     "3 days",
+     "Credit stress minus calm",
+     "+0.73",
+     "0.081",
+     "0.025"
+    ],
+    [
+     "3 days",
+     "Rate stress minus calm",
+     "−0.54",
+     "0.141",
+     "0.114"
+    ],
+    [
+     "3 days",
+     "Credit minus rate stress",
+     "+1.28",
+     "0.016",
+     "0.004"
+    ],
+    [
+     "5 days",
+     "Credit stress minus calm",
+     "+1.40",
+     "< 0.001",
+     "< 0.001"
+    ],
+    [
+     "5 days",
+     "Rate stress minus calm",
+     "−0.97",
+     "0.040",
+     "0.026"
+    ],
+    [
+     "5 days",
+     "Credit minus rate stress",
+     "+2.36",
+     "< 0.001",
+     "< 0.001"
+    ]
+   ],
+   "source": "data/clean/analysis/alldays_interactions.csv @ final-results: category=Muni, kind=share difference, h=3 and 5: estimate, p_value (DK), p_value_nw."
+  },
+  "dollar": {
+   "head": [
+    "Group",
+    "Events",
+    "Price",
+    "NAV",
+    "Discount change",
+    "Smaller / fully gone"
+   ],
+   "rows": [
+    [
+     "All kept events",
+     "212",
+     "+$0.10",
+     "−$0.47",
+     "−$0.57",
+     "199 / 140"
+    ],
+    [
+     "Calm",
+     "134",
+     "+$0.43",
+     "−$0.15",
+     "−$0.58",
+     "131 / 94"
+    ],
+    [
+     "2020 credit stress",
+     "22",
+     "−$0.66",
+     "−$1.32",
+     "−$0.66",
+     "17 / 9"
+    ],
+    [
+     "2022 rate stress",
+     "56",
+     "−$0.38",
+     "−$0.91",
+     "−$0.53",
+     "51 / 37"
+    ]
+   ],
+   "source": "data/clean/analysis/exploratory_group_dollar_outcomes.csv @ final-results: n_events, price_change_mean, nav_change_mean, discount_change_mean, n_smaller, n_fully_closed (per $100 of starting NAV, 5 sessions, all closure groups)."
+  },
+  "sd_break": {
+   "head": [
+    "Fund",
+    "Category",
+    "SD before",
+    "SD after",
+    "After ÷ before"
+   ],
+   "rows": [
+    [
+     "SHY",
+     "Treasury (short)",
+     "0.013%",
+     "0.011%",
+     "0.85"
+    ],
+    [
+     "IEF",
+     "Treasury (intermediate)",
+     "0.055%",
+     "0.017%",
+     "0.31"
+    ],
+    [
+     "TLT",
+     "Treasury (long)",
+     "0.183%",
+     "0.038%",
+     "0.21"
+    ],
+    [
+     "LQD",
+     "Investment grade",
+     "0.191%",
+     "0.118%",
+     "0.62"
+    ],
+    [
+     "IGSB",
+     "Investment grade",
+     "0.054%",
+     "0.037%",
+     "0.69"
+    ],
+    [
+     "HYG",
+     "High yield",
+     "0.291%",
+     "0.150%",
+     "0.52"
+    ],
+    [
+     "SHYG",
+     "High yield",
+     "0.232%",
+     "0.116%",
+     "0.50"
+    ],
+    [
+     "MUB",
+     "Muni",
+     "0.111%",
+     "0.090%",
+     "0.81"
+    ],
+    [
+     "SUB",
+     "Muni",
+     "0.073%",
+     "0.055%",
+     "0.75"
+    ],
+    [
+     "EMB",
+     "Emerging markets",
+     "0.249%",
+     "0.280%",
+     "1.12"
+    ]
+   ],
+   "source": "docs/data_checks.md @ final-results, section 1, Evidence 1 table (2020-07-01..2021-01-08 vs 2021-01-11..2021-06-30): SD before, SD after, SD after / before."
+  },
+  "nav_catchup": {
+   "head": [
+    "Fund",
+    "NAV slope before",
+    "NAV slope after",
+    "Correlation before",
+    "Correlation after"
+   ],
+   "rows": [
+    [
+     "TLT",
+     "0.95",
+     "−0.32",
+     "0.22",
+     "−0.02"
+    ],
+    [
+     "IEF",
+     "1.07",
+     "(unstable)",
+     "0.24",
+     "0.07"
+    ],
+    [
+     "SHY",
+     "0.62",
+     "0.28",
+     "0.18",
+     "0.04"
+    ],
+    [
+     "LQD",
+     "0.58",
+     "0.62",
+     "0.29",
+     "0.18"
+    ],
+    [
+     "HYG",
+     "0.49",
+     "0.54",
+     "0.48",
+     "0.38"
+    ],
+    [
+     "MUB",
+     "0.24",
+     "0.48",
+     "0.28",
+     "0.37"
+    ]
+   ],
+   "source": "docs/data_checks.md @ final-results, section 1, Evidence 3 table (next-day NAV return on today's log gap, 2018-2019 vs 2021-02 to 2023, all days)."
+  },
+  "falsification": {
+   "head": [
+    "Fund",
+    "Jun–Nov 2023",
+    "Dec 2023–May 2024"
+   ],
+   "rows": [
+    [
+     "SHY",
+     "0.017%",
+     "0.021%"
+    ],
+    [
+     "IEF",
+     "0.019%",
+     "0.022%"
+    ],
+    [
+     "TLT",
+     "0.038%",
+     "0.039%"
+    ]
+   ],
+   "source": "docs/data_checks.md @ final-results, section 1, Falsification check table (2023-06..2023-11 vs 2023-12..2024-05)."
+  },
+  "data_checks": {
+   "head": [
+    "#",
+    "Check",
+    "Result",
+    "Action"
+   ],
+   "rows": [
+    [
+     "1",
+     "Treasury premium break, 2021-01-11",
+     "Explained: a 3pm-to-4pm pricing change for the Treasury funds, supported by iShares documents, a direct data test and a falsification check",
+     "Treatment planned in the spec.md change log, applied in the rerun"
+    ],
+    [
+     "2",
+     "SUB snapshot",
+     "SUB added after the other nine funds; capped at the same end date",
+     "None needed"
+    ],
+    [
+     "3",
+     "SUB dividends",
+     "Two distributions missing from Yahoo (March and April 2016), already supplemented and independently confirmed",
+     "None needed"
+    ],
+    [
+     "4",
+     "EMB extra dividend",
+     "A real third December 2024 distribution, not a duplicate",
+     "None needed"
+    ],
+    [
+     "5",
+     "Price spikes",
+     "All three confirmed as real official closes by a second source",
+     "None needed; kept"
+    ],
+    [
+     "6",
+     "Bond-market holidays",
+     "Every Columbus Day and Veterans Day closure for 2015–2025 matches SIFMA",
+     "None needed"
+    ],
+    [
+     "7",
+     "Reproducibility",
+     "Rerunning the merge reproduces the committed outputs exactly",
+     "None needed"
+    ]
+   ],
+   "source": "docs/data_checks.md @ final-results, Summary table."
+  },
+  "universe": {
+   "head": [
+    "Category",
+    "Funds"
+   ],
+   "rows": [
+    [
+     "Treasury",
+     "SHY, IEF, TLT"
+    ],
+    [
+     "Investment grade",
+     "IGSB, LQD"
+    ],
+    [
+     "High yield",
+     "SHYG, HYG"
+    ],
+    [
+     "Muni",
+     "SUB, MUB"
+    ],
+    [
+     "Emerging markets",
+     "EMB"
+    ]
+   ],
+   "source": "spec.md @ final-results, section 4 universe table (ticker and category)."
+  },
+  "changelog_raw": {
+   "rows": [
+    [
+     "2026-11-30",
+     "Spec to be signed after Day 2 results existed (PR #2, merged 2026-11-28). All 34 deviations and judgment calls are listed in docs/status_2026-11-30.md, section 2; the material ones are logged below.",
+     "Results were produced before sign-off.",
+     "No"
+    ],
+    [
+     "2026-11-26",
+     "Added SUB (short-term muni). Downloaded about a week after the other funds; capped at the same 2026-11-18 end date.",
+     "A second muni fund, so muni results don't rest on MUB alone.",
+     "Yes"
+    ],
+    [
+     "2026-11-28",
+     "SUB distributions for 2016-03-01 and 2016-04-01 added to dividend_supplements.csv.",
+     "Missing from Yahoo; present in iShares' official records.",
+     "Unclear (same day as PR #2)"
+    ],
+    [
+     "2026-11-30",
+     "Treasury events before 2021-01-11 are flagged as measurement-affected and excluded from price-share comparisons, except events inside the credit-stress window. Treasury all-days regressions are split at 2021-01-11.",
+     "Data checks found a sharp, Treasury-only, duration-scaled drop in premium dispersion on 2021-01-11. iShares documents show TLT's and IEF's benchmarks priced bonds at 3pm before March 2021, then moved to 4pm. A data test shows next-day NAV made up about the whole Treasury gap before the break and none of TLT's after. See docs/data_checks.md §1.",
+     "No. Decided from data-quality evidence, not from its effect on results."
+    ],
+    [
+     "2026-11-30",
+     "Price share is summarized primarily by the median and the aggregate share per group (sum of RP ÷ sum of Δg), plus price and NAV contributions in basis points. The price_share regression is secondary.",
+     "The ratio is unbounded: a mean of −0.20 against a median of 0.80 shows a few events dominate. The spec didn't guard against this.",
+     "No"
+    ],
+    [
+     "2026-11-30",
+     "All-days regressions report both Newey-West (as specified) and Driscoll-Kraay standard errors.",
+     "Driscoll-Kraay was implemented because funds in a category share dates. Both are reported for transparency.",
+     "No"
+    ],
+    [
+     "2026-11-30",
+     "Clarified section 8, rule 2: an episode whose first qualifying session falls within 5 sessions of a prior event is a continuation and never generates its own event. This removes 77 of 336 qualifying episodes.",
+     "Treats a gap that reopens quickly as one disturbance. Documents existing behavior.",
+     "No (clarification of existing code)"
+    ],
+    [
+     "2026-11-30",
+     "Deliverable changed from poster to presentation (section 17).",
+     "Club format change. Not a method change.",
+     "n/a"
+    ]
+   ],
+   "source": "spec.md @ final-results, Change log table."
+  }
+ }
+}

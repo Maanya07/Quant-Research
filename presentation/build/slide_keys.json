@@ -1,0 +1,713 @@
+[
+ {
+  "no": 1,
+  "id": "title",
+  "title": "Price Recovery or NAV Adjustment? How Bond ETF Discounts Close",
+  "kind": "main",
+  "section": "Main talk",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [
+   "sample"
+  ],
+  "tables": [],
+  "images": [
+   {
+    "file": "assets/neudisrupt_logo.jpeg",
+    "alt": "NU Disrupt logo"
+   }
+  ]
+ },
+ {
+  "no": 2,
+  "id": "question",
+  "title": "A bond ETF discount can signal a bargain, or a stale price tag",
+  "kind": "main",
+  "section": "Main talk",
+  "tracker": "Question",
+  "presenter": "Om",
+  "keys": [
+   "ex_price",
+   "ex_nav",
+   "ex_gap",
+   "ex_gap_pct",
+   "predictors",
+   "bis_wp"
+  ],
+  "tables": [],
+  "images": []
+ },
+ {
+  "no": 3,
+  "id": "data",
+  "title": "We used free public data on 10 iShares bond ETFs, 2015 to 2026",
+  "kind": "main",
+  "section": "Main talk",
+  "tracker": "Data",
+  "presenter": "Om",
+  "keys": [
+   "funds",
+   "sample_span",
+   "fund_days",
+   "n_categories",
+   "div_supp_sub",
+   "div_supp_shyg"
+  ],
+  "tables": [
+   "universe"
+  ],
+  "images": []
+ },
+ {
+  "no": 4,
+  "id": "quality",
+  "title": "Seven checks found no data errors; one found fake Treasury discounts, which we removed",
+  "kind": "main",
+  "section": "Main talk",
+  "tracker": "Data",
+  "presenter": "Om",
+  "keys": [
+   "n_checks",
+   "tlt_drop_pct",
+   "tlt_sd_before",
+   "tlt_sd_after",
+   "flagged_events",
+   "flagged_tlt",
+   "flagged_ief",
+   "treasury_kept_credit"
+  ],
+  "tables": [],
+  "images": [
+   {
+    "file": "fig_tlt_lqd_volatility.png",
+    "alt": "Line chart of the weekly 10-day standard deviation of the daily gap, in percent, for TLT (Treasury) and LQD (corporate), November 2020 to March 2021, with a dashed line at 11 January 2021. TLT falls from about 0.1 to 0.3 before the line to about 0.02 to 0.05 after it and stays low; LQD shows no lasting drop.",
+    "x": 5.232999999999999,
+    "y": 2.92,
+    "w": 7.4,
+    "h": 3.5
+   }
+  ]
+ },
+ {
+  "no": 5,
+  "id": "methods",
+  "title": "A discount closes when the price rises, NAV falls, or both",
+  "kind": "main",
+  "section": "Main talk",
+  "tracker": "Methods",
+  "presenter": "Maanya",
+  "keys": [
+   "ex_price",
+   "ex_nav",
+   "ex_both",
+   "ex_gap",
+   "horizon",
+   "threshold",
+   "n_summaries",
+   "hyg_discount_pct",
+   "hyg_price_pct",
+   "hyg_nav_pct",
+   "hyg_dg_pct",
+   "hyg_share",
+   "val_tsy",
+   "val_tsy_st",
+   "hyg_date"
+  ],
+  "tables": [],
+  "images": [
+   {
+    "file": "fig_two_paths.png",
+    "alt": "Diagram of three ways a $1 gap closes over 5 days, starting from an ETF price of $99 and a NAV of $100. Price rises to $100 with NAV unchanged: price share 1. NAV falls to $99 with the price unchanged: price share 0. Both move to $99.50: price share 0.5.",
+    "x": 0.7,
+    "y": 2.18,
+    "w": 11.927272727272728,
+    "h": 2.95
+   }
+  ]
+ },
+ {
+  "no": 6,
+  "id": "results",
+  "title": "In calm markets the price rose; in the 2022 rate shock, NAV fell",
+  "kind": "main",
+  "section": "Main talk",
+  "tracker": "Results",
+  "presenter": "Maanya",
+  "keys": [
+   "calm_n",
+   "calm_weeks",
+   "rate_n",
+   "rate_weeks",
+   "calm_price_bp",
+   "calm_nav_bp",
+   "rate_price_bp",
+   "rate_nav_bp",
+   "calm_price_ci",
+   "calm_nav_ci",
+   "rate_price_ci",
+   "rate_nav_ci",
+   "rate_price_bp_abs",
+   "kept_events",
+   "flagged_events"
+  ],
+  "tables": [],
+  "images": [
+   {
+    "file": "fig_calm_vs_rate_contributions.png",
+    "alt": "Bar chart of price and NAV contributions to closing the gap over 5 trading days, in basis points, with 95% intervals. Calm markets (128 events): price +49.0, interval excludes zero; NAV +11.5, interval includes zero. 2022 rate shock (48 events): price −32.1, interval includes zero; NAV +95.0, interval excludes zero.",
+    "x": 0.7,
+    "y": 2.15,
+    "w": 11.927272727272728,
+    "h": 4.05
+   }
+  ]
+ },
+ {
+  "no": 7,
+  "id": "summaries",
+  "title": "The calm vs rate-stress difference holds however we average it",
+  "kind": "main",
+  "section": "Main talk",
+  "tracker": "Results",
+  "presenter": "Maanya",
+  "keys": [
+   "calm_median",
+   "calm_agg",
+   "calm_mean",
+   "rate_median",
+   "rate_agg",
+   "rate_mean",
+   "calm_median_ci",
+   "calm_agg_ci",
+   "calm_mean_ci",
+   "rate_median_ci",
+   "rate_agg_ci",
+   "rate_mean_ci",
+   "flagged_events",
+   "b_calm_median",
+   "b_calm_agg",
+   "credit_n",
+   "credit_weeks",
+   "r3_sudden",
+   "r3_sudden_p",
+   "sudden_median",
+   "slow_median",
+   "lqd_ex_share",
+   "sudden_sig_checks",
+   "checks_total"
+  ],
+  "tables": [],
+  "images": [
+   {
+    "file": "fig_three_summaries.png",
+    "alt": "Dot plot of the price share for calm markets and the 2022 rate shock under three summaries, with 95% intervals. Median: calm 0.99, 2022 −0.67. Aggregate: calm 0.81, 2022 −0.51. Mean (secondary): calm 0.34, 2022 −1.70. Calm is higher on all three; the 2022 median and aggregate intervals include zero.",
+    "x": 0.7,
+    "y": 2.27,
+    "w": 7.3,
+    "h": 3.55
+   }
+  ]
+ },
+ {
+  "no": 8,
+  "id": "conclusion",
+  "title": "Of four features we tested, only market conditions lined up with how discounts closed",
+  "kind": "main",
+  "section": "Main talk",
+  "tracker": "Conclusion",
+  "presenter": "Om",
+  "keys": [
+   "predictors"
+  ],
+  "tables": [],
+  "images": []
+ },
+ {
+  "no": 9,
+  "id": "questions",
+  "title": "Questions?",
+  "kind": "main",
+  "section": "Main talk",
+  "tracker": null,
+  "presenter": "Maanya (both on stage)",
+  "keys": [],
+  "tables": [],
+  "images": [
+   {
+    "file": "assets/neudisrupt_logo.jpeg",
+    "alt": "NU Disrupt logo"
+   }
+  ]
+ },
+ {
+  "no": 10,
+  "id": "nav",
+  "title": "Backup slides for questions",
+  "kind": "divider",
+  "section": "Backup slides",
+  "tracker": null,
+  "presenter": "Either",
+  "keys": [],
+  "tables": [],
+  "images": []
+ },
+ {
+  "no": 11,
+  "id": "bk_hypotheses",
+  "title": "Of our five hypotheses, only the replication check is fully supported",
+  "kind": "backup",
+  "section": "Backup: question and hypotheses",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [
+   "research_question",
+   "val_tsy",
+   "val_hy",
+   "val_muni",
+   "val_em",
+   "sudden_sig_checks",
+   "checks_total",
+   "credit_n",
+   "credit_weeks",
+   "credit_median_ci",
+   "muni_cr_diff",
+   "muni_cr_p_dk",
+   "muni_cr_p_nw",
+   "treasury_events",
+   "flagged_events",
+   "tsy_after_zero"
+  ],
+  "tables": [],
+  "images": []
+ },
+ {
+  "no": 12,
+  "id": "bk_prior",
+  "title": "We extend Shim & Todorov to munis, the 2022 rate shock and free data",
+  "kind": "backup",
+  "section": "Backup: question and hypotheses",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [
+   "bis_wp",
+   "st_sample",
+   "sample_end_month"
+  ],
+  "tables": [],
+  "images": []
+ },
+ {
+  "no": 13,
+  "id": "bk_funds",
+  "title": "Ten iShares bond ETFs, 29,660 daily observations, all free data",
+  "kind": "backup",
+  "section": "Backup: data and data quality",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [
+   "fund_days",
+   "funds",
+   "nav_retrieved",
+   "sub_committed",
+   "prices_pulled",
+   "sub_prices_pulled",
+   "div_supp_shyg",
+   "div_supp_sub",
+   "sample_full"
+  ],
+  "tables": [
+   "universe"
+  ],
+  "images": []
+ },
+ {
+  "no": 14,
+  "id": "bk_checks",
+  "title": "Seven data checks found no errors; only one changed the analysis",
+  "kind": "backup",
+  "section": "Backup: data and data quality",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [
+   "holidays_range",
+   "n_checks"
+  ],
+  "tables": [
+   "data_checks"
+  ],
+  "images": []
+ },
+ {
+  "no": 15,
+  "id": "bk_sd",
+  "title": "On 2021-01-11, only the longer Treasury funds’ gap swings collapsed",
+  "kind": "backup",
+  "section": "Backup: data and data quality",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [],
+  "tables": [
+   "sd_break"
+  ],
+  "images": []
+ },
+ {
+  "no": 16,
+  "id": "bk_catchup",
+  "title": "Before 2021, next-day NAV closed the whole Treasury gap; after, none of TLT’s",
+  "kind": "backup",
+  "section": "Backup: data and data quality",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [
+   "ief_sd_after"
+  ],
+  "tables": [
+   "nav_catchup"
+  ],
+  "images": []
+ },
+ {
+  "no": 17,
+  "id": "bk_docs",
+  "title": "iShares documents and a 2023 check both back the timing story",
+  "kind": "backup",
+  "section": "Backup: data and data quality",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [
+   "ishares_report_date",
+   "doc_3pm_end",
+   "doc_4pm_custom_end",
+   "doc_4pm_standard",
+   "tlt_listing",
+   "ief_listing"
+  ],
+  "tables": [
+   "falsification"
+  ],
+  "images": []
+ },
+ {
+  "no": 18,
+  "id": "bk_tsy_split",
+  "title": "Split at 2021-01-11, Treasury gaps switch from NAV catch-up to price moves",
+  "kind": "backup",
+  "section": "Backup: data and data quality",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [
+   "tsy_before_bN_h1",
+   "tsy_before_bP_h1",
+   "tsy_after_bP_h1"
+  ],
+  "tables": [
+   "treasury_split"
+  ],
+  "images": []
+ },
+ {
+  "no": 19,
+  "id": "bk_before_after",
+  "title": "Removing 44 timing-affected Treasury events left the calm result unchanged",
+  "kind": "backup",
+  "section": "Backup: data and data quality",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [
+   "flagged_events",
+   "b_events",
+   "kept_events",
+   "b_narrowed",
+   "kept_narrowed",
+   "b_calm_n",
+   "calm_n",
+   "b_calm_median",
+   "calm_median",
+   "b_calm_agg",
+   "calm_agg",
+   "b_calm_mean",
+   "calm_mean",
+   "b_calm_price_bp",
+   "calm_price_bp",
+   "b_calm_nav_bp",
+   "calm_nav_bp",
+   "rate_n",
+   "b_rate_median",
+   "b_rate_agg",
+   "rate_median",
+   "rate_agg",
+   "b_all_median",
+   "b_all_agg",
+   "all_median",
+   "all_agg",
+   "b_rate_n"
+  ],
+  "tables": [],
+  "images": []
+ },
+ {
+  "no": 20,
+  "id": "bk_definitions",
+  "title": "Price share is the price’s part of how much the gap closed in 5 days",
+  "kind": "backup",
+  "section": "Backup: methods and definitions",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [
+   "threshold",
+   "horizon"
+  ],
+  "tables": [],
+  "images": []
+ },
+ {
+  "no": 21,
+  "id": "bk_event_counts",
+  "title": "256 events in 146 weeks; 212 remain after the Treasury fix",
+  "kind": "backup",
+  "section": "Backup: methods and definitions",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [
+   "events_all",
+   "events_all_weeks",
+   "kept_events",
+   "ec_credit_events",
+   "ec_credit_weeks",
+   "ec_rate_events",
+   "ec_rate_weeks"
+  ],
+  "tables": [
+   "event_counts"
+  ],
+  "images": []
+ },
+ {
+  "no": 22,
+  "id": "bk_mean_median",
+  "title": "We made the median primary because a few extreme events swing the mean",
+  "kind": "backup",
+  "section": "Backup: methods and definitions",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [
+   "lqd_ex_price",
+   "lqd_ex_nav",
+   "lqd_ex_gap",
+   "lqd_ex_share",
+   "all_mean",
+   "all_median",
+   "all_n",
+   "median_range",
+   "mean_range",
+   "disclosure_text",
+   "orig_mean",
+   "orig_median",
+   "calm_mean",
+   "rate_mean"
+  ],
+  "tables": [],
+  "images": []
+ },
+ {
+  "no": 23,
+  "id": "bk_validation",
+  "title": "Our same-day NAV slopes replicate Shim & Todorov for Treasuries",
+  "kind": "backup",
+  "section": "Backup: methods and definitions",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [
+   "val_hy",
+   "val_hy_st",
+   "val_hy_ci",
+   "st_sample",
+   "ves_hy_disc_price",
+   "ves_hy_disc_nav"
+  ],
+  "tables": [
+   "validation"
+  ],
+  "images": []
+ },
+ {
+  "no": 24,
+  "id": "bk_summary_cat",
+  "title": "No fund type or discount size reliably changes how the gap closes",
+  "kind": "backup",
+  "section": "Backup: results and robustness",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [],
+  "tables": [
+   "summary_cat_size"
+  ],
+  "images": []
+ },
+ {
+  "no": 25,
+  "id": "bk_summary_form",
+  "title": "By formation and conditions, only calm vs 2022 stands out",
+  "kind": "backup",
+  "section": "Backup: results and robustness",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [],
+  "tables": [
+   "summary_form_cond"
+  ],
+  "images": []
+ },
+ {
+  "no": 26,
+  "id": "bk_robustness",
+  "title": "Rate stress is negative in all five checks; formation and credit stress flip",
+  "kind": "backup",
+  "section": "Backup: results and robustness",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [
+   "rate_neg_checks",
+   "rate_sig_checks",
+   "reg_n",
+   "reg_clusters",
+   "r4_before_events",
+   "r4_before_weeks"
+  ],
+  "tables": [
+   "robustness"
+  ],
+  "images": []
+ },
+ {
+  "no": 27,
+  "id": "bk_paths",
+  "title": "Sudden and slow discounts follow similar price and NAV paths",
+  "kind": "backup",
+  "section": "Backup: results and robustness",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [
+   "path_sudden_n",
+   "path_sudden_weeks",
+   "path_slow_n",
+   "path_slow_weeks",
+   "path_sudden_price_k5",
+   "path_sudden_nav_k5",
+   "path_slow_price_k5",
+   "path_slow_nav_k5",
+   "kept_events",
+   "kept_not_narrowed"
+  ],
+  "tables": [],
+  "images": [
+   {
+    "file": "fig_formation_paths.png",
+    "alt": "Two line charts of mean cumulative price and NAV returns from 5 days before to 5 days after the event, in basis points, with 95% bands. Sudden (152 events): price +8.7, NAV −48.4 at day 5. Slow buildup (60 events): price +4.5, NAV −50.5. The paths look alike.",
+    "x": 0.7,
+    "y": 1.95,
+    "w": 11.927272727272728,
+    "h": 4.3
+   }
+  ]
+ },
+ {
+  "no": 28,
+  "id": "bk_alldays",
+  "title": "On ordinary days NAV does most of the closing; only high yield is precise",
+  "kind": "backup",
+  "section": "Backup: results and robustness",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [],
+  "tables": [
+   "alldays"
+  ],
+  "images": []
+ },
+ {
+  "no": 29,
+  "id": "bk_muni",
+  "title": "Munis are the only category whose split differs between 2020 and 2022",
+  "kind": "backup",
+  "section": "Backup: results and robustness",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [
+   "muni_share_calm",
+   "muni_share_credit",
+   "muni_share_rate",
+   "other_cat_p"
+  ],
+  "tables": [
+   "muni"
+  ],
+  "images": []
+ },
+ {
+  "no": 30,
+  "id": "bk_dollar",
+  "title": "Exploratory: the discount shrank by similar dollar amounts in every condition",
+  "kind": "backup",
+  "section": "Backup: results and robustness",
+  "tracker": null,
+  "presenter": "Maanya",
+  "keys": [],
+  "tables": [
+   "dollar"
+  ],
+  "images": []
+ },
+ {
+  "no": 31,
+  "id": "bk_changelog",
+  "title": "Every change is logged, including those made after seeing results",
+  "kind": "backup",
+  "section": "Backup: change log, reproducibility, limitations",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [
+   "episodes_blocked",
+   "episodes_total"
+  ],
+  "tables": [],
+  "images": []
+ },
+ {
+  "no": 32,
+  "id": "bk_repro",
+  "title": "Anyone can rerun the pipeline from the frozen snapshot and pinned packages",
+  "kind": "backup",
+  "section": "Backup: change log, reproducibility, limitations",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [
+   "final_python",
+   "om_python",
+   "baseline_commit",
+   "boot_n",
+   "boot_seed"
+  ],
+  "tables": [],
+  "images": []
+ },
+ {
+  "no": 33,
+  "id": "bk_limits",
+  "title": "Small stress samples, an unstable ratio and one issuer limit what we can claim",
+  "kind": "backup",
+  "section": "Backup: change log, reproducibility, limitations",
+  "tracker": null,
+  "presenter": "Om",
+  "keys": [
+   "credit_weeks",
+   "credit_n",
+   "tsy_small",
+   "approx_events",
+   "approx_max"
+  ],
+  "tables": [],
+  "images": []
+ }
+]
