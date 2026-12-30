@@ -1,0 +1,589 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\setstretch{1.2}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\bibliographystyle{plainnat}
+
+\newcommand{\bp}{\,bp}
+
+\title{\textbf{Price Recovery or NAV Adjustment?\\How Bond ETF Discounts Close}}
+\author{Om Patel\thanks{Northeastern University and NU Disrupt Research. Email: \href{mailto:patel.o3@northeastern.edu}{\mbox{patel.o3@northeastern.edu}}. Corresponding author. All data come from free public sources, and the analysis is fully reproducible from a frozen data snapshot.} \and Maanya Jagannathan\thanks{Northeastern University and NU Disrupt Research. Email: \href{mailto:jagannathan.maa@northeastern.edu}{\mbox{jagannathan.maa@northeastern.edu}}.}}
+\date{Working paper, December 2026}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent When a bond exchange-traded fund (ETF) trades below its net asset value (NAV), the gap can close in two ways: the ETF price recovers, or the NAV falls toward the price. We ask which features of a discount line up with how it closes. Using daily NAVs and closing prices for ten iShares bond ETFs from January 2015 to November 2026 (29,660 fund-days), we study 212 large-discount events, defined as the first day of a discount of at least 25 basis points, and track the price and NAV over the following five trading days. Our estimates cover the 192 events whose gap narrowed by at least a quarter. In calm markets, discounts closed mainly through the price: the ETF price rose 49.0\bp\ on average (95\% CI 27.0 to 70.2) while the NAV contribution was small and not distinguishable from zero. In the 2022 rate shock, discounts closed through the NAV falling 95.0\bp\ (95\% CI 38.7 to 150.8) while the price drifted lower, though not distinguishably from zero. This ordering holds under the median and aggregate price share and also under the originally planned mean (0.34 versus $-1.70$). Discount size, fund type, and how quickly the discount formed show no reliable differences, and the 2020 credit-stress window is too thin to support a conclusion. The evidence also strongly suggests that before 2021, the measured premiums of iShares' intermediate and long Treasury ETFs were contaminated by a pricing-time mismatch, consistent with benchmark bond prices taken at 3pm against a 4pm ETF close, which likely produced spurious discounts. Excluding the 44 flagged events leaves our main finding unchanged.
+
+\vspace{0.8em}
+\noindent\textbf{Keywords:} exchange-traded funds, bond ETFs, net asset value, premiums and discounts, stale pricing, arbitrage\\
+\noindent\textbf{JEL classification:} G12, G14, G23
+\end{abstract}
+
+\newpage
+\setcounter{page}{1}
+\hypersetup{pageanchor=true}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+A bond ETF can hold hundreds or thousands of bonds, but its shares trade on a stock exchange throughout the day. Two numbers therefore describe what one share is worth. The \emph{market price} is what investors pay for the share, and it updates with every trade. The \emph{net asset value} (NAV) is the fund's own valuation of its holdings, computed once a day. Because many bonds do not trade on a given day, the NAV relies partly on estimated prices. Most of the time the two numbers are nearly identical, since authorized participants can exchange ETF shares for the underlying bonds and profit from any gap. Sometimes, however, the ETF trades noticeably below its NAV.
+
+Such a discount has two competing interpretations. It may be a \emph{bargain}: the ETF price is temporarily too low, perhaps because of concentrated selling, and it recovers toward the NAV. Or it may be a \emph{stale price tag}: the NAV reflects estimated bond prices that have not yet caught up with the market, the ETF price is the more accurate number, and the NAV falls toward it. The distinction matters to investors deciding whether a discount is a buying opportunity, and to anyone assessing whether bond ETF prices or official NAVs better reflect the value of the underlying bonds during stress.
+
+Prior work shows that on average, discounts close through a mix of both channels \citep{shim2021}. An average, however, says little about the discount in front of an investor. We ask a more specific question: \emph{when a bond ETF trades at a large discount, which features of that discount predict whether the gap closes through the ETF price recovering or through the NAV falling?} We examine four candidate features: how quickly the discount formed, its size, the type of bonds the fund holds, and market conditions (calm markets, the 2020 credit crisis, and the 2022 rate shock).
+
+Our main finding is that market conditions are the one feature that clearly separates the two outcomes. In calm markets, discounts behaved like bargains: among the events whose gap narrowed, over the next five trading days the price rose 49.0\bp\ on average, while the NAV contribution was small and statistically indistinguishable from zero, and the median event closed almost entirely through the price (median price share 0.99). In the 2022 rate shock, discounts behaved like stale price tags: the NAV fell 95.0\bp\ on average while the price drifted lower (a decline not distinguishable from zero), so the gap closed because the NAV fell further than the price. This ordering holds under the median and aggregate price share, and also under the mean, the measure in our original analysis plan (0.34 in calm markets versus $-1.70$ in the rate shock). The other features (formation speed, size, and fund type) do not reliably separate the two outcomes, and the 2020 credit-stress episode contains too few events to support a conclusion.
+
+Along the way we document a likely measurement problem that matters for studies of Treasury ETF premiums. Before January 2021, the daily premiums of iShares' intermediate and long Treasury ETFs were far noisier than the liquidity of Treasuries would suggest, and in 2018--2019 next-day NAV changes made up essentially the entire gap. Several pieces of evidence point to a pricing-time mismatch: the funds' benchmark indices priced bonds at 3pm, an hour before the 4pm ETF close, until early 2021. A gap measured this way partly reflects market moves in the final hour rather than mispricing, and the next day's NAV ``catches up'' mechanically, mimicking the stale-NAV pattern we aim to measure. We flag and exclude the 44 events that fall under this concern and show that our main finding does not depend on them.
+
+We contribute in five ways. First, we move from the average to the distribution of outcomes, asking which discounts close through which channel. Second, our sample runs through November 2026 and covers the 2022 rate shock, a period of rapidly rising interest rates. Third, we compare credit stress (2020) with rate stress (2022). Fourth, we include municipal bond and emerging-market ETFs. Fifth, we use only free public data and a fully reproducible pipeline, and we document a likely pricing-time artifact in official NAV data that can otherwise be mistaken for NAV staleness.
+
+The rest of the paper proceeds as follows. Section~\ref{sec:lit} reviews related work. Section~\ref{sec:data} describes the data. Section~\ref{sec:quality} presents our data checks, including the likely Treasury pricing-time artifact. Section~\ref{sec:method} defines our events, outcomes, and predictors. Section~\ref{sec:results} reports results, Section~\ref{sec:robust} robustness checks, and Section~\ref{sec:discussion} discusses interpretation and limitations. Section~\ref{sec:conclusion} concludes.
+
+%=====================================================================
+\section{Background and related literature}\label{sec:lit}
+%=====================================================================
+
+\paragraph{ETF arbitrage and the liquidity mismatch.} ETF shares trade between investors on an exchange, and these trades do not involve the fund's holdings. The link between the two markets is the creation and redemption mechanism, through which authorized participants (APs) exchange blocks of ETF shares for baskets of the underlying securities. For bond ETFs, this mechanism operates across a liquidity mismatch: the ETF trades continuously on an exchange, while the underlying bonds trade bilaterally in opaque over-the-counter markets. \citet{pan2017} show that APs' dual roles as bond dealers and ETF arbitrageurs can limit arbitrage capacity and even distort it, leading to large relative mispricing. \citet{rappoport2020} study the relationship between arbitrage and liquidity across a panel of equity and corporate bond ETFs.
+
+\paragraph{Measuring premiums and discounts.} \citet{engle2006} provide an early comprehensive study of ETF premiums. They emphasize that measured premiums can mislead when the NAV does not accurately represent the portfolio or when the fund's price is not accurately recorded, and they find that domestic equity ETF premiums are small and transient once timing mismatches are accounted for, while international ETF premiums are larger and more persistent. \citet{petajisto2017} finds that price deviations are larger in ETFs holding international or illiquid securities, and introduces a peer-group method to control for stale pricing of underlying assets. Our Treasury finding in Section~\ref{sec:quality} is likely a concrete instance of the timing problem that \citet{engle2006} warn about.
+
+\paragraph{Stale NAVs and ETF price discovery.} A growing literature argues that bond ETF prices can be more informative than NAVs in volatile markets. \citet{aramonte2020} document that corporate bond ETFs traded at steep discounts to NAV in March 2020 and argue that ETF prices are likely more accurate than relatively stale bond benchmarks. \citet{shim2021} find that NAV returns imperfectly follow ETF returns for corporate bond ETFs but not for Treasury ETFs, consistent with lagged NAV adjustment, and that large premiums close mostly through NAV catching up, while large discounts close partly through slow NAV adjustment and partly through an initial ETF price overreaction that reverses. \citet{todorov2021} describes the mechanics of bond ETF arbitrage in detail.
+
+\paragraph{March 2020.} \citet{haddad2021} document extreme dislocations in debt markets during the COVID-19 crisis, including bond ETFs trading at discounts to NAV that were larger for safer bonds, and show that these dislocations disappeared after the Federal Reserve announced corporate bond purchases.
+
+\paragraph{Our position.} We build most directly on \citet{shim2021}. Their main sample runs from September 2017 to February 2020, uses commercial data, and does not include municipal bond ETFs. We extend the question from how discounts close on average to which discounts close through which channel, extend the sample through 2026, compare two kinds of stress, add munis and emerging markets, and use only free data.
+
+%=====================================================================
+\section{Data}\label{sec:data}
+%=====================================================================
+
+\paragraph{Funds.} We study ten iShares bond ETFs in five categories (Table~\ref{tab:funds}). The Treasury funds hold the most actively traded bonds in the world and serve as a natural benchmark for accurate NAVs. The investment-grade, high-yield, municipal, and emerging-market funds hold bonds that trade less frequently. Within most categories we pair a short-duration fund with a broader one, so that a category result does not rest on a single fund. Using a single issuer ensures that every NAV file has the same format.
+
+\paragraph{Sources.} NAV histories come from the ``Data Download'' spreadsheet on each fund's official iShares product page, which reports daily NAV per share. Market prices and distributions come from Yahoo Finance. We use raw closing prices, never prices adjusted for distributions: adjusted series retroactively lower past prices by every subsequent payout, which for monthly-paying bond funds would create large artificial discounts against the unadjusted NAV. Bond-market holidays are generated by SIFMA's Columbus Day and Veterans Day rules and checked against the \citet{sifma} holiday archive.
+
+\paragraph{Sample and construction.} The sample runs from January 2, 2015 to November 18, 2026. We join price and NAV by fund and date, and drop Columbus Day and Veterans Day as observed by SIFMA, the days when the bond market is closed but stocks trade. On those days the ETF trades while the NAV generally does not meaningfully update, which would create artificial gaps. Each fund has 2,966 trading days in the merged panel, for 29,660 fund-days in total. As a check on the pipeline, LQD's discount on March 19, 2020 is $-5.08\%$, consistent with the large ETF--NAV dislocations documented for that period \citep{haddad2021}.
+
+\paragraph{Frozen snapshot and corrections.} All raw files are saved once and never edited; each NAV file is recorded with its SHA-256 hash. Yahoo Finance is missing four distributions (two each for SHYG and SUB, in March and April 2016) that appear in iShares' own records; we add these through a separate, documented corrections file. Every correction is applied in code with a written reason, so the raw data remain untouched.
+
+\paragraph{Summary statistics.} Table~\ref{tab:summary} describes each fund's daily premium over the full sample. All ten funds trade at a small premium on average, from 0.022\% for SHY to 0.284\% for EMB, and close below their NAV on 10.7\% to 24.7\% of days. Premiums vary most for EMB and HYG and least for SHY. For nine of the ten funds, the deepest discount falls between March 11 and March 20, 2020; SHY's deepest, $-0.11\%$, never reaches the event threshold. The IEF and TLT figures combine the periods before and after January 11, 2021, and the earlier period likely includes the pricing-time artifact described in Section~\ref{sec:quality}.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Funds, categories, and discount events}\label{tab:funds}
+\small
+\begin{tabular}{llL{5.3cm}rrr}
+\toprule
+Ticker & Category & Fund & Events & Calm / credit / rate & Flagged \\
+\midrule
+SHY  & Treasury & iShares 1-3 Year Treasury Bond ETF & 0 & 0 / 0 / 0 & 0 \\
+IEF  & Treasury & iShares 7-10 Year Treasury Bond ETF & 4 & 2 / 2 / 0 & 2 \\
+TLT  & Treasury & iShares 20+ Year Treasury Bond ETF & 46 & 42 / 4 / 0 & 42 \\
+IGSB & Investment grade & iShares 1-5 Year Investment Grade Corporate Bond ETF & 5 & 3 / 1 / 1 & 0 \\
+LQD  & Investment grade & iShares iBoxx \$ Investment Grade Corporate Bond ETF & 26 & 16 / 2 / 8 & 0 \\
+SHYG & High yield & iShares 0-5 Year High Yield Corporate Bond ETF & 35 & 19 / 3 / 13 & 0 \\
+HYG  & High yield & iShares iBoxx \$ High Yield Corporate Bond ETF & 58 & 39 / 4 / 15 & 0 \\
+SUB  & Muni & iShares Short-Term National Muni Bond ETF & 6 & 4 / 1 / 1 & 0 \\
+MUB  & Muni & iShares National Muni Bond ETF & 18 & 12 / 3 / 3 & 0 \\
+EMB  & Emerging markets & iShares J.P. Morgan USD Emerging Markets Bond ETF & 58 & 41 / 2 / 15 & 0 \\
+\midrule
+All  & & & 256 & 178 / 22 / 56 & 44 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Events are primary discount events as defined in Section~\ref{sec:method}, over January 2, 2015 to November 18, 2026. Conditions are calm, 2020 credit stress (March 1 to April 30, 2020), and 2022 rate stress (calendar year 2022). Flagged events are Treasury events before January 11, 2021 that fall outside the credit-stress window, excluded from all event-level price-share analysis for the reasons in Section~\ref{sec:quality}. After exclusion, 212 events remain.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Summary statistics of the daily premium, full sample}\label{tab:summary}
+\small
+\begin{tabular}{lrrrrcrr}
+\toprule
+& Mean & Median & SD & Minimum & Date of & Days at a & Primary \\
+Ticker & (\%) & (\%) & (\%) & (\%) & minimum & discount (\%) & events \\
+\midrule
+SHY  & 0.022 & 0.021 & 0.022 & $-$0.11 & 2025-04-04 & 12.0 & 0 \\
+IEF  & 0.025 & 0.029 & 0.066 & $-$1.08 & 2020-03-11 & 19.6 & 4 \\
+TLT  & 0.036 & 0.047 & 0.206 & $-$4.98 & 2020-03-11 & 24.7 & 46 \\
+IGSB & 0.055 & 0.054 & 0.229 & $-$6.93 & 2020-03-19 & 15.2 & 5 \\
+LQD  & 0.108 & 0.088 & 0.285 & $-$5.08 & 2020-03-19 & 21.5 & 26 \\
+SHYG & 0.239 & 0.231 & 0.262 & $-$1.59 & 2020-03-20 & 10.7 & 35 \\
+HYG  & 0.208 & 0.188 & 0.303 & $-$1.28 & 2020-03-20 & 16.7 & 58 \\
+SUB  & 0.105 & 0.100 & 0.204 & $-$5.90 & 2020-03-19 & 19.0 & 6 \\
+MUB  & 0.089 & 0.090 & 0.228 & $-$5.77 & 2020-03-18 & 24.3 & 18 \\
+EMB  & 0.284 & 0.274 & 0.417 & $-$7.72 & 2020-03-18 & 11.5 & 58 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} The premium is the closing price divided by the NAV, minus one; negative values are discounts. Each fund has 2,966 trading days, January 2, 2015 to November 18, 2026. Days at a discount are days with a closing price below the NAV. Primary events are counted before the 44 flagged Treasury events are excluded, as in Table~\ref{tab:funds}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+%=====================================================================
+\section{Data quality and a likely Treasury pricing-time artifact}\label{sec:quality}
+%=====================================================================
+
+We ran seven checks on the data, most of them after the first results had been produced: a structural break in Treasury premiums, the timing of the SUB download, missing SUB distributions, an apparent extra EMB distribution, three one-day price spikes, the bond-holiday calendar, and reproducibility. Six of these confirmed the data or required only a documented correction. Yahoo Finance was missing four distributions, which we restore from iShares' records (Section~\ref{sec:data}). The apparent extra EMB distribution is a genuine third December 2024 payment. The three price spikes (MUB on July 7, 2016 and October 23, 2018, and SHY on October 4, 2017) are confirmed as official closing prices by a second source and are retained; all three are premium days and cannot create discount events. The holiday calendar matches SIFMA for every year from 2015 to 2025. The seventh check, described in this section, changed the analysis.
+
+\subsection{A break in Treasury premiums on January 11, 2021}
+
+Table~\ref{tab:sd} compares the dispersion of each fund's daily premium in the six months before and after January 11, 2021. For the intermediate and long Treasury funds, the standard deviation fell by about 70\% (IEF) and 80\% (TLT), while their average premiums were essentially unchanged. The dispersion of the short Treasury fund (SHY) fell by about 20\%, from an already very low level. The size of the drop scales with duration, which is what a timing mismatch would produce: longer-duration bonds move more over any given hour. The credit and muni funds show smaller declines than IEF and TLT, together with falling average premiums, consistent with the fading of the unusually high premiums that followed the Federal Reserve's 2020 corporate bond backstop; EMB's dispersion rose.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Dispersion of the daily premium around January 11, 2021}\label{tab:sd}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Fund & Category & SD before (\%) & SD after (\%) & After / before \\
+\midrule
+SHY  & Treasury (short) & 0.013 & 0.011 & 0.80 \\
+IEF  & Treasury (intermediate) & 0.055 & 0.017 & \textbf{0.31} \\
+TLT  & Treasury (long) & 0.183 & 0.038 & \textbf{0.21} \\
+LQD  & Investment grade & 0.191 & 0.118 & 0.62 \\
+IGSB & Investment grade & 0.054 & 0.037 & 0.69 \\
+HYG  & High yield & 0.291 & 0.150 & 0.51 \\
+SHYG & High yield & 0.232 & 0.116 & 0.50 \\
+MUB  & Muni & 0.111 & 0.090 & 0.81 \\
+SUB  & Muni & 0.073 & 0.055 & 0.75 \\
+EMB  & Emerging markets & 0.249 & 0.280 & 1.12 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Standard deviation of the daily premium, close/NAV $-$ 1. Before: July 1, 2020 to January 8, 2021. After: January 11, 2021 to June 30, 2021. Ratios are computed from unrounded standard deviations.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The break is sudden rather than gradual (Figure~\ref{fig:break}). TLT's rolling dispersion fell within about two weeks of January 11 and stayed low through the violent Treasury selloff of February and March 2021. Over the same weeks, LQD's dispersion rose, as one would expect for a fund holding less liquid bonds under stress. A market-wide calming would have lowered both series; only TLT's dispersion fell and stayed low.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig2_treasury_break.pdf}
+\caption{Day-to-day variability of the premium, TLT versus LQD. Each point is the 10-day rolling standard deviation of the daily premium at the end of a week, November 2020 to April 2021. The dotted line marks January 11, 2021. Because each point looks back ten trading days, the drop appears spread over about two weeks.}\label{fig:break}
+\end{figure}
+
+\subsection{Evidence that the break reflects a pricing-time change}
+
+\paragraph{A direct test.} If the NAV is computed from bond prices taken before the ETF's 4pm close, market moves in the interval appear in the price but not in the NAV, creating a gap; the next day's NAV then incorporates those moves. Today's gap should therefore predict tomorrow's NAV return. Table~\ref{tab:catchup} regresses the next-day NAV return on today's log gap. Before the break (2018--2019), the next-day NAV made up essentially the entire gap for TLT and IEF (slopes of 0.95 and 1.07) while the price barely moved. For the most liquid bonds in the world, a full one-day NAV lag is hard to explain except as a timing artifact. After the break, TLT's NAV catch-up disappears ($-0.32$), and its remaining small gaps close through the price instead. LQD and HYG show NAV catch-up of roughly half the gap in both periods, and MUB about a quarter before and half after, consistent with genuine staleness that did not disappear at the break.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Next-day NAV catch-up before and after the break}\label{tab:catchup}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{NAV slope} & \multicolumn{2}{c}{Correlation} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Fund & 2018--2019 & 2021--2023 & 2018--2019 & 2021--2023 \\
+\midrule
+TLT & 0.95 & $-0.32$ & 0.22 & $-0.02$ \\
+IEF & 1.07 & unstable & 0.24 & 0.07 \\
+SHY & 0.62 & 0.28 & 0.18 & 0.04 \\
+LQD & 0.58 & 0.62 & 0.29 & 0.18 \\
+HYG & 0.49 & 0.54 & 0.48 & 0.38 \\
+MUB & 0.24 & 0.48 & 0.28 & 0.37 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Slope of the next-day NAV total return on today's log gap, all fund-days. Before: 2018--2019. After: February 2021 to December 2023. IEF's post-break gaps are so small (SD 0.025\%) that its slope is unstable; its correlation is the reliable signal.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Fund documents.} The 2026 annual shareholder reports for TLT and IEF state that the funds' benchmark index data before March 1, 2021 used the index's standard pricing time of 3pm, followed by a custom 4pm pricing variant from March 1, 2021 to November 30, 2023 \citep{blackrockTLT,blackrockIEF}. The IEF report adds that the index's standard pricing time itself then became 4pm \citep{blackrockIEF}.
+
+\paragraph{A falsification check.} If the funds had continued to price at 3pm until the index changed its standard time, a second break would appear on December 1, 2023. None does: the premium dispersion of SHY, IEF, and TLT shows no drop between the six months before and the six months after that date (0.017\% vs.\ 0.021\%, 0.019\% vs.\ 0.022\%, and 0.038\% vs.\ 0.039\%). The funds' move to 4pm pricing therefore likely occurred around January 2021.
+
+\paragraph{Alternatives considered.} A change in primary listing exchange can alter how closing prices are set, but TLT moved exchanges in February 2016 and IEF and SHY around August 2017, years before the break. A full-text search of iShares Trust filings with the SEC from November 2020 to February 2021 found no prospectus supplement announcing a valuation change.
+
+\paragraph{What remains uncertain.} The documented benchmark change is dated March 1, 2021, seven weeks after the January 11 break observed in the data. The most plausible reading is that the funds' own NAV pricing moved first, but the exact date of that change is not documented. We describe the cause as likely rather than established.
+
+\subsection{Treatment}
+
+We flag as \emph{timing-affected} every Treasury event dated before January 11, 2021 that falls outside the credit-stress window: 44 events (TLT 42, IEF 2). We exclude these from all event-level price-share analysis and report them separately. We keep the six Treasury events from March and April 2020 by a date rule: they fall inside the credit-stress window, when Treasury ETF dislocations were large and documented \citep{haddad2021}. Their discounts range from 0.44\% to 0.85\%, which overlaps the range of the excluded events (0.26\% to 0.76\%), so they may also contain some timing noise. Many, though not necessarily all, of the 44 flagged events are likely artifacts. We do not delete the underlying daily data, which the evidence above relies on; for analyses that use every fund-day, we split the Treasury sample at January 11, 2021. Treasury funds produce no primary discount events after the break.
+
+%=====================================================================
+\section{Methodology}\label{sec:method}
+%=====================================================================
+
+\subsection{Definitions}
+
+Let $P_t$ and $N_t$ denote a fund's closing price and NAV on trading day $t$, and $D_t$ its distribution per share if day $t$ is an ex-distribution date (zero otherwise). The discount and log gap are
+\begin{equation}
+d_t = \frac{P_t}{N_t} - 1, \qquad g_t = \ln\frac{P_t}{N_t}.
+\end{equation}
+Daily total log returns add the distribution back to both series, so that a payout is not mistaken for a loss:
+\begin{equation}
+r^P_s = \ln\frac{P_s + D_s}{P_{s-1}}, \qquad r^N_s = \ln\frac{N_s + D_s}{N_{s-1}}.
+\end{equation}
+Over a horizon of $h$ trading days after day $t$, the price and NAV returns are $R^P_{t,h} = \sum_{s=t+1}^{t+h} r^P_s$ and $R^N_{t,h} = \sum_{s=t+1}^{t+h} r^N_s$, and the change in the gap is
+\begin{equation}
+\Delta g_{t,h} = g_{t+h} - g_t \approx R^P_{t,h} - R^N_{t,h}.
+\end{equation}
+For a discount ($g_t < 0$), a positive $\Delta g$ means the price rose relative to the NAV, closing the gap and possibly overshooting it. The approximation is exact except when a distribution falls inside the window; 58 of the 256 primary events have one, and the largest discrepancy is 0.90\bp.
+
+\subsection{Events}
+
+A session $t$ is a primary discount event if (i) $d_t \le -0.25\%$, the same threshold for every fund; (ii) it is the first qualifying session of a continuous episode, and the fund's previous event occurred at session $t-6$ or earlier, so that five-day outcome windows never overlap; and (iii) at least five sessions of data precede and follow it. An episode whose first qualifying session falls within five sessions of a prior event is treated as a continuation and generates no event; this applies to 77 of 336 qualifying episodes, and three more fall within five sessions of the start of the sample. The rule yields 256 events in 146 calendar weeks, and 212 after the Treasury treatment.
+
+\subsection{Outcome}
+
+Our primary horizon is $h = 5$ trading days. The \emph{price share} of an event is
+\begin{equation}
+\pi_t = \frac{R^P_{t,5}}{\Delta g_{t,5}},
+\end{equation}
+the fraction of the gap's narrowing that came from the price. A value near 1 means the price did the work (a bargain); a value near 0 means the NAV did (a stale price tag). Values outside $[0,1]$ arise when price and NAV move in the same direction; for example, a negative share means the price fell but the NAV fell further. The price share is meaningful only when the gap actually narrows, so we restrict it to \emph{narrowed} events, defined as those with $\Delta g_{t,5} \ge 0.25\,|g_t|$: the gap moved toward zero, or through it, by at least a quarter of its starting size. The rule has no upper limit, so it includes events that overshoot into a premium. Of the 212 events, 192 narrowed (in 126 calendar weeks), 6 moved in the same direction by less than a quarter, and 14 widened. Of the 192 narrowed events, 140 ended the window at a premium, and in 56 the ending gap was farther from NAV than the starting discount (measured by the log gap).
+
+\paragraph{Summary measures.} Because $\pi_t$ is a ratio, it becomes extreme when $\Delta g$ is small relative to the price move. For instance, LQD on March 6, 2020 had a price return of $-873$\bp\ and a NAV return of $-900$\bp, so its gap narrowed by only 27\bp\ and its price share is $-31.8$. A handful of such events dominate the mean. We therefore report three summaries for each group of events: the \emph{median} price share; the \emph{aggregate} price share, $\sum R^P / \sum \Delta g$, which weights each event by its gap change; and the \emph{contributions}, the mean of $R^P$ and the mean of $-R^N$ in basis points, which require no division. The mean price share is reported as a secondary measure. Confidence intervals come from a block bootstrap that resamples calendar weeks within each group (10,000 draws, seed 42), which keeps events from the same week together.
+
+\subsection{Predictors}
+
+\begin{itemize}
+\item \textbf{Formation.} An event is \emph{sudden} if at least half of the gap's widening over the prior five sessions occurred on the event day, $(g_t - g_{t-1}) \le 0.5\,(g_t - g_{t-5})$, and a \emph{slow buildup} otherwise, including when the gap did not widen over the five sessions.
+\item \textbf{Size.} The discount on the event day: 25--50\bp, 50--100\bp, or more than 100\bp.
+\item \textbf{Fund type.} Treasury, investment grade, high yield, muni, or emerging markets.
+\item \textbf{Market conditions.} \emph{Credit stress}: March 1 to April 30, 2020. \emph{Rate stress}: calendar year 2022. \emph{Calm}: all other dates.
+\end{itemize}
+
+\paragraph{Hypotheses.} We expected sudden discounts to close more through the price, since a sudden drop is consistent with temporary selling pressure (H2), and credit stress to close more through the NAV, since bond trading thins in a crisis and NAVs fall behind (H3). Appendix~\ref{app:hyp} lists all five hypotheses with their outcomes.
+
+\subsection{Secondary analyses}
+
+\paragraph{Event regression.} For the narrowed events, we regress $\pi_t$ on indicators for the four predictors, with standard errors clustered by calendar week. Because $\pi_t$ is unbounded, this regression inherits the instability of the mean and is secondary.
+
+\paragraph{All-days regressions.} Using every fund-day rather than events, we regress $R^P_{t,h}$ and $R^N_{t,h}$ on $g_t$ by fund category, giving slopes $b_P$ and $b_N$ and an implied price share $b_P / (b_P - b_N)$. We report \citet{driscoll1998} standard errors, which allow for correlation across funds that share dates, alongside \citet{newey1987} standard errors computed within each fund, both with $h-1$ lags. To compare market conditions, we add indicators for credit and rate stress and their interactions with $g_t$.
+
+\paragraph{Validation.} To validate the pipeline, we replicate the regression of daily NAV returns on same-day ETF returns in \citet{shim2021}, over their main sample window, September 2017 to February 2020.
+
+\subsection{Analysis plan and deviations}
+
+Before running the main analysis, we wrote an analysis plan specifying the funds, sample, event rule, outcome, predictors, stress windows, and statistical methods. We finalized and signed the plan after the first results had been produced, and we record each material change with its date and whether it was made before the affected results were seen (Appendix~\ref{app:changelog}). We therefore do not describe the analysis as pre-registered. Two changes bear most on the results. First, the Treasury treatment in Section~\ref{sec:quality}, decided from data-quality evidence after the first results had been seen. Second, the choice of the median, aggregate, and contribution summaries as primary measures: the original plan used the mean price share, which proved unreliable (mean $-0.20$ against median 0.80 in the original results). This switch was made after the first results were seen, including the medians by market condition already reported in our first results document on November 28, 2026. Our main finding does not depend on it: calm markets also rank above the rate shock under the originally planned mean (0.34 versus $-1.70$).
+
+%=====================================================================
+\section{Results}\label{sec:results}
+%=====================================================================
+
+\subsection{Validation}
+
+Table~\ref{tab:validation} reports our replication of \citet{shim2021}. For Treasury ETFs, our slope of 0.951 closely matches their 0.941. For high-yield ETFs, our slope of 0.459 is lower than their 0.545, and our 95\% interval (0.377 to 0.541) just excludes their value; the difference plausibly reflects different funds and data vendors. The qualitative pattern is the same: NAV tracks the ETF price closely for Treasuries, somewhat less for investment grade, and far less for funds holding less liquid bonds. In the same window, on the days in the bottom 5\% of each high-yield fund's premium (64 fund-days), the gap closed mainly through the price, which rose 32.7\bp\ over five days while the NAV fell 10.5\bp.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Replication of \citet{shim2021}: same-day NAV response to ETF returns}\label{tab:validation}
+\small
+\begin{tabular}{llrrcr}
+\toprule
+Category & Funds & Slope & SE & 95\% CI & Shim--Todorov \\
+\midrule
+Treasury & IEF, SHY, TLT & 0.951 & 0.013 & [0.924, 0.977] & 0.941 \\
+Investment grade & IGSB, LQD & 0.887 & 0.023 & [0.842, 0.931] & 0.897 / 0.783 \\
+High yield & HYG, SHYG & 0.459 & 0.042 & [0.377, 0.541] & 0.545 \\
+Muni & MUB, SUB & 0.485 & 0.041 & [0.404, 0.565] & n/r \\
+Emerging markets & EMB & 0.606 & 0.026 & [0.555, 0.657] & n/r \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Regression of daily NAV returns on same-day ETF price returns by category, September 2017 to February 2020. Standard errors are clustered by date. For investment grade, \citet{shim2021} report 0.897 for funds holding bonds longer than five years and 0.783 for 1--5 year funds; our category pools one fund of each kind. n/r: not reported, because these categories are outside their sample.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{How discounts close overall}
+
+Across all 192 narrowed events, the gap closed roughly evenly through the two channels: on average the price contributed 31.3\bp\ and the NAV 35.4\bp. The median price share is 0.79 (95\% CI 0.43 to 1.07) and the aggregate share 0.47 (95\% CI $-0.07$ to 0.92). The difference between the two is informative: the typical discount closes mostly through the price, but in a minority of events (66 of 192) the price and NAV both fell, and these pull the aggregate share down. The mean price share, $-0.48$, illustrates why the mean is unsuitable as a primary measure.
+
+\subsection{Market conditions}
+
+Table~\ref{tab:conditions} and Figure~\ref{fig:contrib} present the main result. In calm markets (128 narrowed events in 91 weeks), the price rose 49.0\bp\ over five trading days (95\% CI 27.0 to 70.2), while the NAV contribution of 11.5\bp\ is not distinguishable from zero (CI $-8.3$ to 32.6). The median event closed almost entirely through the price (median share 0.99, CI 0.71 to 1.37), and the price accounted for 81\% of total narrowing (aggregate share 0.81, CI 0.46 to 1.14). Calm-market discounts behaved like bargains.
+
+In the 2022 rate shock (48 narrowed events in 28 weeks), the pattern reverses. The NAV fell 95.0\bp\ (CI 38.7 to 150.8), while the price fell 32.1\bp, which is not distinguishable from zero (CI $-88.9$ to 27.6), so on average the gap closed because the NAV fell further than the price. The median and aggregate price shares are negative ($-0.67$ and $-0.51$), but both intervals include zero, so we do not claim that the share is significantly negative; the claim rests on the contributions and on the ordering relative to calm markets. Rate-shock discounts behaved like stale price tags catching up.
+
+The ordering of calm markets above the rate shock holds under the median, the aggregate, and the mean price share. The mean matters here because it was the measure in our original analysis plan: it is 0.34 in calm markets versus $-1.70$ in the rate shock. The 2020 credit-stress window contains only 16 narrowed events in 7 weeks, and its intervals are too wide to support any conclusion.
+
+Figure~\ref{fig:paths} traces the average paths around all calm and rate-shock events kept in the analysis, including those that did not narrow, so its day-five values differ from those in Table~\ref{tab:conditions}. Over the five days before the event, the two groups look similar: the price fell 90.1\bp\ in calm markets and 97.4\bp\ in the rate shock, and the NAV fell 34.4\bp\ and 50.3\bp. Afterward they separate: by day five in calm markets, the price had recovered 42.0\bp\ (95\% CI 19.2 to 64.8) and the NAV was down 15.5\bp, not distinguishable from zero, whereas in the rate shock the NAV had fallen 92.6\bp\ (CI 37.7 to 147.4) and the price had not recovered ($-39.5$\bp, CI $-96.7$ to 17.7).
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Price-share summaries by market conditions and formation}\label{tab:conditions}
+\small
+\begin{tabular}{lcccrrr}
+\toprule
+Group & Events & Median share & Aggregate share & Mean & Price & NAV \\
+& (weeks) & [95\% CI] & [95\% CI] & & (bp) & (bp) \\
+\midrule
+All narrowed & 192 (126) & 0.79 [0.43, 1.07] & 0.47 [$-$0.07, 0.92] & $-$0.48 & 31.3 & 35.4 \\
+\addlinespace
+Calm & 128 (91) & 0.99 [0.71, 1.37] & 0.81 [0.46, 1.14] & 0.34 & 49.0 & 11.5 \\
+2020 credit stress$^\dagger$ & 16 (7) & 1.17 [$-$9.48, 2.95] & 0.63 [$-$8.29, 2.08] & $-$3.42 & 79.8 & 47.6 \\
+2022 rate stress & 48 (28) & $-$0.67 [$-$1.45, 0.67] & $-$0.51 [$-$1.49, 0.42] & $-$1.70 & $-$32.1 & 95.0 \\
+\addlinespace
+Sudden & 140 (97) & 0.82 [0.43, 1.11] & 0.55 [$-$0.04, 1.04] & $-$0.23 & 36.4 & 30.3 \\
+Slow buildup & 52 (43) & 0.55 [$-$1.34, 1.26] & 0.26 [$-$0.93, 1.02] & $-$1.17 & 17.6 & 49.0 \\
+\addlinespace
+Flagged Treasury & 42 (40) & 0.99 [$-$0.79, 3.38] & 0.79 [$-$0.72, 2.21] & 1.07 & 31.8 & 8.6 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Narrowed primary events at a five-day horizon. Price: mean $R^P$; NAV: mean $-R^N$, so a positive value means the NAV fell. Intervals from a block bootstrap over calendar weeks (10,000 draws). The mean is a secondary summary. $^\dagger$Fewer than ten weeks. The flagged Treasury row is reported for transparency and is excluded from every other row.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig3_contributions.pdf}
+\caption{Price and NAV contributions to closing the gap over five trading days for narrowed events, calm markets versus the 2022 rate shock. The NAV contribution is $-R^N$, so a positive bar means the NAV fell. Error bars are 95\% block-bootstrap intervals.}\label{fig:contrib}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_event_paths.pdf}
+\caption{Average cumulative price and NAV total log returns from five trading days before to five days after a discount event, measured relative to the event day (day 0), for calm markets and the 2022 rate shock. All kept events, whether or not the gap narrowed. Shaded bands are pointwise 95\% intervals with standard errors clustered by calendar week.}\label{fig:paths}
+\end{figure}
+
+\subsection{Other predictors}
+
+\paragraph{Formation.} Sudden discounts rank above slow buildups under all three summaries (median 0.82 versus 0.55; aggregate 0.55 versus 0.26), in the direction H2 predicts, and slow buildups on average lean on the NAV (49.0\bp\ against 17.6\bp\ from the price). However, the intervals overlap widely, the ordering reverses in two robustness checks (R1 and R2), and only one of five regression specifications shows a significant formation effect (Section~\ref{sec:robust}). We grade H2 as inconclusive.
+
+\paragraph{Size and fund type.} Table~\ref{tab:category} reports summaries by fund type and discount size. Orderings change across summaries and the intervals overlap, so neither predictor reliably separates the two outcomes. Discounts of 50--100\bp\ lean more on the NAV in the aggregate than smaller ones (0.26 versus 0.48 for 25--50\bp), though the four above 100\bp\ do not, and investment-grade discounts lean on the NAV while high-yield discounts lean on the price, but none of these differences is statistically reliable. After the treatment, the Treasury category retains only four narrowed events.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Price-share summaries by fund type and discount size}\label{tab:category}
+\small
+\begin{tabular}{lcccrrr}
+\toprule
+Group & Events & Median share & Aggregate share & Mean & Price & NAV \\
+& (weeks) & [95\% CI] & [95\% CI] & & (bp) & (bp) \\
+\midrule
+Treasury$^\dagger$ & 4 (4) & 1.57 [$-$7.49, 3.68] & 0.10 [$-$4.87, 3.61] & $-$0.17 & 4.6 & 40.7 \\
+Investment grade & 29 (28) & 0.39 [$-$3.14, 1.65] & $-$0.39 [$-$3.05, 1.39] & $-$1.68 & $-$16.5 & 58.4 \\
+High yield & 85 (65) & 0.80 [0.31, 1.19] & 0.67 [$-$0.16, 1.28] & $-$0.42 & 49.9 & 24.8 \\
+Muni & 19 (19) & 0.88 [0.13, 1.50] & 0.33 [$-$1.05, 1.33] & 0.04 & 13.2 & 27.0 \\
+Emerging markets & 55 (55) & 0.94 [0.12, 1.20] & 0.46 [0.01, 0.87] & $-$0.14 & 35.8 & 42.1 \\
+\addlinespace
+25--50\bp & 154 (116) & 0.81 [0.43, 1.12] & 0.48 [$-$0.02, 0.91] & $-$0.33 & 26.4 & 28.8 \\
+50--100\bp & 34 (27) & 0.63 [0.12, 1.07] & 0.26 [$-$0.79, 0.93] & $-$1.10 & 26.3 & 74.6 \\
+Over 100\bp$^\dagger$ & 4 (3) & 1.08 [$-$9.48, 2.62] & 1.21 [$-$9.48, 2.64] & $-$1.09 & 261.0 & $-$45.4 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} As in Table~\ref{tab:conditions}. $^\dagger$Fewer than ten weeks. Treasury events are credit-stress events only, after the treatment in Section~\ref{sec:quality}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Ordinary days versus large discounts}
+
+The all-days regressions describe how gaps of every size, including premiums, close on ordinary days (Table~\ref{tab:alldays}). Implied price shares are generally small, except for munis at five days (0.88) and Treasuries after the break, and the only reasonably precise estimate, for high yield, is 0.15 to 0.20: on an ordinary day, most of the high-yield gap closes through the NAV. This contrasts with large discounts in calm markets, which close mostly through the price. The two findings are consistent with \citet{shim2021}, who find that premiums close mostly through NAV catching up while large discounts partly reflect a price overreaction that reverses. Splitting the Treasury sample at January 11, 2021 gives results consistent with the likely pricing-time mismatch: before the break, the NAV did the closing (NAV slope 0.64 at one day, price slope 0.05); after it, the price moves to close the now-tiny gaps (price slope $-0.93$), though these estimates are imprecise.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{All-days regressions: implied price share of gap closing}\label{tab:alldays}
+\small
+\begin{tabular}{lcc}
+\toprule
+Category (period) & 1 day: share (DK / NW SE) & 5 days: share (DK / NW SE) \\
+\midrule
+Treasury, before 2021-01-11 & $-$0.08 (0.52 / 0.48) & 0.09 (1.00 / 0.95) \\
+Treasury, from 2021-01-11 & 1.61 (0.78 / 0.72) & 1.90 (2.26 / 2.10) \\
+Investment grade & $-$0.27 (0.68 / 0.54) & 0.07 (0.77 / 0.57) \\
+High yield & 0.15 (0.16 / 0.12) & 0.20 (0.17 / 0.13) \\
+Muni & 0.14 (0.40 / 0.31) & 0.88 (0.56 / 0.41) \\
+Emerging markets & $-$0.09 (0.29 / 0.29) & $-$0.09 (0.66 / 0.66) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Every fund-day. One- and five-day price and NAV returns are regressed on today's log gap; implied share $= b_P/(b_P - b_N)$. DK: \citet{driscoll1998}; NW: \citet{newey1987} within fund. Both use $h-1$ lags, and standard errors of the shares use the delta method. Newey--West errors are smaller where a category pools several funds, because they ignore correlation across funds on the same date; the two coincide for single-fund EMB.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+%=====================================================================
+\section{Robustness}\label{sec:robust}
+%=====================================================================
+
+\paragraph{Summary measures.} Across all robustness specifications, the overall median price share stays between 0.76 and 0.87, while the mean ranges from $-0.48$ to 0.43, confirming that the overall median is more stable than the mean. The median was made primary after the first results were seen, including the medians by condition, so we stress that the main ordering does not rely on it: calm markets rank above the rate shock under the originally planned mean as well (0.34 versus $-1.70$).
+
+\paragraph{Event regression specifications.} Table~\ref{tab:robust} reports the secondary event regression under five specifications. The rate-stress coefficient is negative in all five and significant at the 5\% level in three. The formation coefficient is negative in R1 and R2 and significant only when March and April 2020 are excluded (R3: $+1.50$, $p = 0.030$); because this is one of five checks, on the secondary measure, we do not treat it as support for H2. The credit-stress coefficient changes sign across specifications and is not identified when the crisis window is excluded.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Event regression across specifications (secondary measure)}\label{tab:robust}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Specification & Sudden ($p$) & Credit stress ($p$) & Rate stress ($p$) & Mean / median share \\
+\midrule
+Baseline (5 days) & 0.43 (0.607) & $-$5.20 (0.315) & $-$1.93 (0.013) & $-$0.48 / 0.79 \\
+R1: bottom-5\% threshold & $-$0.30 (0.593) & $-$0.03 (0.982) & $-$2.00 (0.063) & 0.13 / 0.87 \\
+R2: 3-day horizon & $-$0.26 (0.489) & 0.21 (0.834) & $-$0.60 (0.129) & 0.43 / 0.80 \\
+R3: excluding Mar--Apr 2020 & 1.50 (0.030) & not identified & $-$1.81 (0.016) & $-$0.21 / 0.76 \\
+R4: credit split at Mar 23 & 0.80 (0.262) & see note & $-$1.83 (0.017) & $-$0.48 / 0.79 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Regression of the price share on predictor indicators; standard errors clustered by calendar week (192 events in 126 weeks at baseline). Reference groups: investment grade, 25--50\bp, slow buildup, calm. R1 uses each fund's bottom-5\% discount quantile as the threshold, which uses the full sample and so involves look-ahead. R4 splits credit stress at the Federal Reserve's March 23, 2020 announcement: before, $-15.55$ ($p = 0.041$, six events in three weeks); from, $-1.26$ ($p = 0.627$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{The Treasury treatment.} Excluding the 44 flagged events reduces the primary events in the price-share analysis from 256 to 212 and the narrowed events from 234 to 192; the 42 narrowed events removed all come from the calm group. The calm result is essentially unchanged: the median share is 0.99 and the aggregate share 0.81 both before and after, and the price contribution moves from 44.7\bp\ to 49.0\bp. The mean share falls from 0.52 to 0.34 but stays far above the rate shock's $-1.70$. The rate-stress summaries are mechanically unaffected, as that window contains no Treasury events.
+
+\paragraph{Standard errors.} \citet{newey1987} errors computed within each fund are smaller than \citet{driscoll1998} errors wherever a category pools several funds. With one exception, conclusions about condition differences at the 5\% level do not depend on the error type: the three-day muni credit-minus-calm difference has $p = 0.081$ under Driscoll--Kraay and $p = 0.025$ under Newey--West.
+
+\paragraph{Municipal bonds and stress type.} In the all-days interaction model, munis are the only category whose split detectably differs between the two stress episodes. At five days, the muni implied price share is 0.00 in calm markets, 1.40 in the 2020 credit stress, and $-0.97$ in the 2022 rate shock; the credit-minus-rate difference of 2.36 is significant under both error types ($p < 0.001$). This supports H4 for munis only, and runs opposite to H3: in 2020, more of the muni gap closed through the price. Given the number of comparisons, we treat it as a lead rather than an established effect (Appendix Table~\ref{tab:muni}).
+
+\paragraph{Event paths.} Across all 212 kept events, including the 20 that did not narrow by at least a quarter, average paths are similar for sudden and slow discounts: by day five, the price had risen 8.7\bp\ and 4.5\bp\ and the NAV had fallen 48.4\bp\ and 50.5\bp, respectively. For sudden discounts, the NAV-led average in this broader set is driven by the events that did not narrow (12 of the 20); across all 20, the price fell 221\bp\ and the NAV 180\bp\ on average. Slow buildups lean on the NAV even among narrowed events.
+
+\paragraph{An exploratory dollar view.} As an exploratory check added after the main results were seen, we measure outcomes per \$100 of starting NAV over five days for all kept events. The discount shrank by similar dollar amounts in every condition (by \$0.58 in calm markets, \$0.66 in credit stress, and \$0.53 in the rate shock). What differed across conditions is not how much the discount shrank but whether the price and NAV fell together: in calm markets the price rose \$0.43 and the NAV fell \$0.15, while in the rate shock both fell (\$0.38 and \$0.91).
+
+%=====================================================================
+\section{Discussion and limitations}\label{sec:discussion}
+%=====================================================================
+
+\paragraph{Interpretation.} The calm-market result is consistent with temporary price pressure: a discount opens when selling pressure pushes the ETF price below a broadly accurate NAV, and the price recovers. The rate-shock result is consistent with stale valuation. When interest rates rise quickly, the prices of all bonds fall together. The ETF price, set by continuous trading, reflects this immediately, while a NAV built partly from estimated prices for bonds that did not trade adjusts over the following days. On this reading, the ETF price was the more accurate number in 2022, in line with the view of \citet{aramonte2020} that bond ETF prices can lead stale bond valuations in volatile markets. These interpretations are consistent with our evidence but not directly tested by it.
+
+\paragraph{Implications.} For investors, a discount on a bond ETF is not a uniform signal. In calm markets it has typically been a temporary dislocation in the price; in the fast-moving rate environment of 2022, it was more consistent with a NAV that was out of date. For researchers, our Treasury finding strongly suggests that measured premiums can contain pricing-time artifacts that mimic NAV staleness, echoing the warning of \citet{engle2006}; studies using pre-2021 iShares Treasury NAVs, including samples covering 2017 to 2020, may be affected, although we have not tested other studies' data directly.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item \textbf{Associations, not forecasts.} Our results describe patterns in past data. We do not test out-of-sample prediction or account for transaction costs, so they do not constitute a trading strategy.
+\item \textbf{One rate-shock episode.} All rate-stress events come from 2022. A different rate shock could behave differently.
+\item \textbf{Thin stress samples.} The 2020 credit-stress window has 16 narrowed events in 7 weeks, too few to give a test of H3 any power, and post-treatment Treasury summaries rest on four to six events.
+\item \textbf{An unstable ratio.} The price share is unbounded, which is why the median and aggregate are primary; that choice was made after the first results were seen, including the medians by condition.
+\item \textbf{Overshooting.} Our definition of a narrowed event has no upper limit: 140 of the 192 narrowed events ended at a premium, and 56 ended farther from NAV than they started, so ``closing'' a discount often means passing through NAV rather than settling at it.
+\item \textbf{Timing.} The NAV and closing price are not struck at exactly the same moment for any fund, and the date of the Treasury funds' NAV pricing change is undocumented.
+\item \textbf{Look-ahead in one check.} The bottom-5\% threshold in R1 uses the full sample.
+\item \textbf{Multiple comparisons.} The rate-stress and muni findings should be read as leads, not confirmed effects.
+\item \textbf{Scope.} All funds come from one issuer, munis rest on two funds and emerging markets on one, and fund histories were not fully audited; for example, IGSB previously traded under another ticker, and SUB changed benchmarks in September 2021.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}\label{sec:conclusion}
+%=====================================================================
+
+When a bond ETF trades at a large discount, is it a bargain or a stale price tag? In our sample of ten iShares bond ETFs from 2015 to 2026, the answer depends on market conditions. In calm markets, discounts closed mainly through the ETF price recovering. In the 2022 rate shock, they closed through the NAV falling to meet the price. This ordering holds under the median, aggregate, and originally planned mean price share, and it survives the removal of the flagged Treasury events. How quickly a discount formed, its size, and the type of fund do not reliably distinguish the two outcomes, and the 2020 credit crisis offers too few events to support a conclusion. The evidence also strongly suggests that a one-hour pricing-time mismatch created spurious discounts in iShares' intermediate and long Treasury ETFs before 2021, a reminder that apparent NAV staleness can sometimes be an artifact of measurement. Extending the analysis to other issuers and to future stress episodes would test whether the rate-shock pattern is general.
+
+\paragraph{Data availability.} All data come from free public sources: iShares fund pages (NAV), Yahoo Finance (prices and distributions, with four distributions added from iShares), and SIFMA (used to check bond-market holidays). The analysis code, documentation of every data check and deviation, and instructions for reproducing all results are available from the authors.
+
+\newpage
+{\raggedright\bibliography{references}\par}
+
+\newpage
+\appendix
+\section{Hypotheses and outcomes}\label{app:hyp}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{L{6.4cm}L{2.6cm}L{5.6cm}}
+\toprule
+Hypothesis & Verdict & Evidence \\
+\midrule
+H1. NAV tracks the ETF price closely for Treasury funds, and much less for high-yield, muni, and emerging-market funds. & Supported & Slopes of 0.951 (Treasury) versus 0.459 (high yield), 0.485 (muni), and 0.606 (EM). \\
+H2. Sudden discounts close more through the price than slow buildups. & Inconclusive & Expected direction under all three summaries at baseline, reversed in two robustness checks; one of five regression checks significant. \\
+H3. In credit stress, more of the gap closes through NAV falling. & Not supported; underpowered (16 events in 7 weeks) & Median price share 1.17, on the price side rather than the NAV side, but with an interval of [$-$9.48, 2.95]. \\
+H4. The split differs between credit stress (2020) and rate stress (2022). & Supported for munis only & Muni difference 2.36, $p < 0.001$ under both error types. \\
+H5. Treasury funds rarely reach the threshold, and their gaps close quickly. & Partly supported & All 50 Treasury events predate the 2021 break; 44 flagged; none after. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analysis plan: change log}\label{app:changelog}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{L{2.0cm}L{8.6cm}L{4.0cm}}
+\toprule
+Date & Change & Before affected results seen? \\
+\midrule
+2026-11-26 & Added SUB, a second muni fund, capped at the same end date. & Yes \\
+2026-11-28 & Two SUB distributions added from iShares records. & Unclear \\
+2026-11-30 & Analysis plan signed after the first results existed. & No \\
+2026-11-30 & Pre-2021 Treasury events excluded (credit-stress window kept); Treasury all-days regressions split at 2021-01-11. & No; decided from data-quality evidence \\
+2026-11-30 & Median, aggregate share, and bp contributions made primary; mean secondary. Medians by condition had already been reported on 2026-11-28. & No \\
+2026-11-30 & Driscoll--Kraay standard errors, which were not in the plan, reported alongside the planned Newey--West errors. & No \\
+2026-11-30 & Event rule clarified: 77 of 336 qualifying episodes are continuations. & No (documents existing code) \\
+2026-11-30 & H2 regraded from ``Not supported'' to ``Inconclusive'' after the primary summaries changed. & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Municipal bonds: credit versus rate stress}
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Differences in muni implied price share between conditions, all-days interaction model}\label{tab:muni}
+\small
+\begin{tabular}{llrcc}
+\toprule
+Horizon & Difference in implied price share & Estimate & $p$ (DK) & $p$ (NW) \\
+\midrule
+3 days & Credit stress minus calm & 0.73 & 0.081 & 0.025 \\
+3 days & Rate stress minus calm & $-$0.54 & 0.141 & 0.114 \\
+3 days & Credit minus rate stress & 1.28 & 0.016 & 0.004 \\
+5 days & Credit stress minus calm & 1.40 & $<$0.001 & $<$0.001 \\
+5 days & Rate stress minus calm & $-$0.97 & 0.040 & 0.026 \\
+5 days & Credit minus rate stress & 2.36 & $<$0.001 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} No other category differs by condition with $p < 0.4$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{How a gap closes: illustration}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig1_gap_closing.pdf}
+\caption{Three ways a \$1 discount can close over five days, starting from an ETF price of \$99 and a NAV of \$100. The price share is the fraction of the narrowing that came from the price.}
+\end{figure}
+
+\section{Reproducibility}
+
+The pipeline runs from a frozen, fingerprinted data snapshot with pinned package versions (Python 3.13.5). Data are merged offline by default, so rerunning the analysis cannot overwrite the snapshot. The bootstrap uses 10,000 resamples with seed 42. Every data correction lives in a separate file with a documented reason. As reported in Section 7 of the project's data-check document (\texttt{docs/data\_checks.md}), one of the authors reran all four pipeline commands at the final version on a second machine with a different Python version (3.15.0) and unpinned package versions. Of 95 tests, 93 passed; the two failures were the environment tests flagging the different Python and package versions. Seven output files differed from the committed versions, only at the floating-point level (maximum relative difference $1.9 \times 10^{-12}$). A text-column difference in \texttt{alldays\_interactions.csv} was a comparison artifact (matching empty cells), confirmed by a direct check showing no differences.
+
+\end{document}
