@@ -1,83 +1,103 @@
-# Bond ETF discount project
+# Price Recovery or NAV Adjustment? How Bond ETF Discounts Close
 
-Research question, rules and change log: `spec.md` (signed 2026-11-30). Results:
-`docs/results.md`. Input checks: `docs/data_checks.md`.
+**Om Patel and Maanya Jagannathan**, NU Disrupt Research, Northeastern University
 
-## Setup
-Outputs were produced with **Python 3.13.5** and the exact package versions pinned in
-`requirements.txt` (openpyxl is not imported directly; pandas uses it to read Excel files;
-certifi is used by `edgar_search.py`, the SEC search script behind `docs/data_checks.md`).
+Working paper: [`paper/main.pdf`](paper/main.pdf) (this version: December 30, 2026)
+
+## Summary
+
+When a bond ETF trades below its net asset value (NAV), the gap can close because the ETF
+price recovers or because the NAV falls to meet it. We study 212 large-discount events in
+ten iShares bond ETFs from 2015 to 2026 and ask which features of a discount predict how
+the gap closes. The estimates cover the 192 events whose gap narrowed by at least a quarter.
+
+- **Calm markets:** discounts close mainly through the price, which rises 49 bp over five
+  trading days while the NAV contribution is indistinguishable from zero.
+- **The 2022 rate shock:** discounts close mainly through the NAV, which falls 95 bp while
+  the price change is indistinguishable from zero.
+- **Other features** (formation speed, discount size, asset class) do not reliably
+  predict how the gap closes, and the 2020 credit-stress window is too thin to support
+  conclusions.
+- **A measurement finding:** the evidence strongly suggests a pricing-time mismatch in
+  pre-2021 Treasury ETF data, consistent with benchmark bond prices struck an hour before
+  the ETF close, that likely produced spurious discounts. Excluding the 44 suspect events
+  leaves the main result unchanged.
+
+These are associations in historical data, not a trading strategy. The rate-shock evidence
+comes from a single episode and should be read as a lead, not a confirmed effect.
+
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| `paper/` | The working paper (LaTeX source, figures, compiled PDF, and `sources.md` mapping every number to its source file) |
+| `spec.md` | The analysis plan, with a dated log of every deviation |
+| `merge_data.py` | Builds the daily fund panel from the raw data |
+| `analysis.py` | The main analysis, robustness checks, and price-share summaries |
+| `exploratory.py` | The exploratory dollar-outcome view |
+| `test_*.py` | The test suite |
+| `data/raw/` | The frozen NAV and price downloads, with sources and fingerprints |
+| `data/corrections/` | Documented corrections, each with its source and reason |
+| `data/clean/` | The merged panel and all analysis outputs |
+| `docs/` | Results, data checks, and robustness documentation |
+
+## Reproducing the results
+
+The outputs were produced with Python 3.13.5 and the package versions pinned in
+`requirements.txt`.
+
 ```
 python3.13 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-source .venv/bin/activate        # so `python` below is this environment
+source .venv/bin/activate
 ```
 
-## Data (frozen snapshot)
-- `data/raw/nav/`: one iShares download per fund (10 funds), named by ticker (`LQD.xls`, ...).
-  Provenance in `data/raw/nav/SOURCES.md`.
-- `data/raw/prices/`: cached yfinance closes and dividends, pulled 2026-11-19 (SUB 2026-11-26).
-- Nothing in `data/raw/` is ever edited. Documented fixes live in `data/corrections/`
-  (excluded prices, verified missing distributions) and are applied at processing time.
-- The sample is frozen at 2015-01-02 to 2026-11-18 (spec section 5); the data is not refreshed.
+**Data.** All data come from free public sources. The frozen snapshot used in the paper is
+included, so no download is needed.
 
-## Run everything
-Run from the repository root, in this order:
+- **NAVs:** each fund's historical data file from its iShares product page is saved as
+  `data/raw/nav/<TICKER>.xls`. `data/raw/nav/SOURCES.md` lists the source and SHA-256
+  fingerprint of each file.
+- **Prices and distributions:** the Yahoo Finance downloads are saved in `data/raw/prices/`.
+  `python merge_data.py --refresh` downloads them again and **overwrites** the snapshot. Data
+  providers occasionally revise history, so a fresh download may differ slightly.
+
+**Run everything**, from the repository root, in this order:
+
 ```
-python merge_data.py                          # 1. merge: cached data only, no network
-python analysis.py                            # 2. full analysis (spec sections 11-13)
-python analysis.py --price-share-robust       # 3. primary price-share summaries
-python exploratory.py                         # 4. exploratory dollar outcomes
-python -m unittest discover -p "test_*.py"    # 5. all tests
+python merge_data.py                          # merge: cached data only
+python analysis.py                            # main analysis
+python analysis.py --price-share-robust       # primary price-share summaries
+python exploratory.py                         # exploratory dollar outcomes
+python -m unittest discover -p "test_*.py"    # tests
 ```
 
-### 1. Merge: `merge_data.py`
-Reads the NAV files and the cached prices, applies `data/corrections/`, drops bond-market
-holidays, computes discounts and flags events. Writes `data/clean/panel.csv`,
-`data/clean/events.csv`, `data/clean/validation_report.txt` and `figures/discount_<TICKER>.png`.
+`merge_data.py` also accepts `--offline` (already the default), `--start`, `--end` and
+`--root`. `docs/running.md` describes each step, its flags and its outputs.
 
-| Flag | Effect |
-|---|---|
-| (none) | Default. Uses only the cached files in `data/raw/prices/`; never downloads. |
-| `--refresh` | Downloads prices from yfinance and **overwrites** `data/raw/prices/`. Not used for the frozen snapshot. |
-| `--offline` | Accepted for compatibility with older instructions; offline is already the default. |
-| `--start`, `--end` | Sample window (defaults 2015-01-01 and 2026-11-18). |
-| `--root` | Project folder containing `data/` and `figures/` (default: current folder). |
+## Documentation
 
-### 2. Full analysis: `python analysis.py`
-Validation (11A), event outcomes, the mean price share and the price_share regression
-(secondary summaries), the all-days regressions with Driscoll-Kraay and Newey-West standard
-errors (11C; Treasury split at 2021-01-11), counts and the section 12 robustness checks.
-Treasury events before 2021-01-11 outside the credit-stress window are flagged
-(`treasury_timing_affected`), excluded from price-share summaries and Figure 1, and reported in
-`treasury_flagged_summary.csv` (spec change log, 2026-11-30). Writes `data/clean/analysis/*.csv`,
-`figures/fig1_event_paths.png` and `figures/fig2_price_share.png`.
+- `spec.md`: the analysis plan and change log, including which decisions were made after
+  results were seen
+- `docs/results.md`: the full results
+- `docs/data_checks.md`: every data check, including the Treasury pricing-time evidence
+- `docs/price_share_robustness.md`: the primary price-share summaries
+- `docs/running.md`: how to run each step, its flags and its outputs
 
-### 3. Primary price-share summaries: `python analysis.py --price-share-robust`
-Median share, aggregate share and price and NAV contributions in basis points, with
-calendar-week bootstrap intervals (10,000 resamples, seed 42). These are the primary summaries
-(spec change log, 2026-11-30). Writes only `data/clean/analysis/price_share_robust.csv`,
-`figures/fig_contributions.png` and `docs/price_share_robustness.md`.
+## Citation
 
-### 4. Exploratory dollar outcomes: `python exploratory.py`
-Exploratory (added after the original results were seen): price, NAV and discount changes per
-$100 of starting NAV. Writes `data/clean/analysis/exploratory_*.csv` and
-`figures/fig3_exploratory_price_nav_change.png`.
-
-### 5. Tests
+```bibtex
+@techreport{patel2026bondetf,
+  author      = {Patel, Om and Jagannathan, Maanya},
+  title       = {Price Recovery or {NAV} Adjustment? How Bond {ETF} Discounts Close},
+  institution = {NU Disrupt Research, Northeastern University},
+  type        = {Working Paper},
+  year        = {2026}
+}
 ```
-python -m unittest discover -p "test_*.py"     # everything
-python -m unittest -v test_merge_data          # one module
-```
-Modules: `test_merge_data`, `test_analysis`, `test_price_share_robust`, `test_exploratory`,
-`test_environment` (pinned versions and this README).
 
-## Outputs
-- `data/clean/panel.csv`: one row per fund per day (ticker, category, date, close, nav, div,
-  discount, log_gap, event, event_q5, q5_threshold)
-- `data/clean/events.csv`: the primary events (discount <= -0.25%, spec section 8)
-- `data/clean/validation_report.txt`: coverage, duplicates, worst discount, the LQD March 2020 check
-- `data/clean/analysis/`: analysis tables; `populations.csv` lists the population and exclusions
-  behind each result
-- `figures/`: discount charts, Figure 1 (price and NAV paths), Figure 2 (mean price share,
-  secondary), the contributions chart and the exploratory chart
+## License
+
+The code is released under the MIT License (see `LICENSE`). The license covers this
+repository's code and documentation only. Fund data belong to their providers (iShares by
+BlackRock, Yahoo Finance, and SIFMA) and are subject to their terms.

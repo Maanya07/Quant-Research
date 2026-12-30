@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the working paper below."
+title: "Price Recovery or NAV Adjustment? How Bond ETF Discounts Close"
+authors:
+  - family-names: Patel
+    given-names: Om
+    affiliation: "Northeastern University; NU Disrupt Research"
+  - family-names: Jagannathan
+    given-names: Maanya
+    affiliation: "Northeastern University; NU Disrupt Research"
+date-released: 2026-12-30
+keywords:
+  - exchange-traded funds
+  - bond ETFs
+  - net asset value
+  - stale pricing
+  - arbitrage
+license: MIT
+preferred-citation:
+  type: report
+  title: "Price Recovery or NAV Adjustment? How Bond ETF Discounts Close"
+  authors:
+    - family-names: Patel
+      given-names: Om
+    - family-names: Jagannathan
+      given-names: Maanya
+  institution:
+    name: "NU Disrupt Research, Northeastern University"
+  year: 2026
+  month: 12
+  notes: "Working paper"
