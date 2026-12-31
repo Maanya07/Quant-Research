@@ -1,0 +1,19 @@
+analysis,role,statistic,group,estimate,ci_low,ci_high,p_value,n_events,n_weeks,n_undefined_draws,verdict,note
+primary,primary,slope_nav_contribution_bp_per_bp_yield,all events,-2.2787993881595137,-8.647932857598953,4.0903340812799245,0.48022079013682334,212,127,,failed,SE 3.2184
+primary,secondary,intercept_nav_contribution_bp,all events,52.60211651730567,3.0994253503260296,102.1048076842853,0.03746612743096301,212,127,,,SE 25.0144
+asset-class fixed effects,secondary,slope_nav_contribution_bp_per_bp_yield,all events,-2.8322418849582576,-9.616603944997353,3.9521201750808377,0.41027873270706827,212,127,,,SE 3.4282
+asset-class fixed effects,secondary,intercept_nav_contribution_bp,Investment grade,72.44354882300934,-6.162244999396734,151.0493426454154,0.07054755343174668,212,127,,,SE 39.7205
+asset-class fixed effects,secondary,asset_class_effect_nav_contribution_bp,Treasury,-0.9046002623406935,-150.08020859126609,148.2710080665847,0.990444220866867,212,127,,,SE 75.3804
+asset-class fixed effects,secondary,asset_class_effect_nav_contribution_bp,High yield,-44.43383277984727,-123.86221469467634,34.99454913498179,0.27037014815126803,212,127,,,SE 40.1362
+asset-class fixed effects,secondary,asset_class_effect_nav_contribution_bp,Muni,-0.2090673502986249,-91.01365466631138,90.59551996571413,0.9963717715093228,212,127,,,SE 45.8848
+asset-class fixed effects,secondary,asset_class_effect_nav_contribution_bp,Emerging markets,2.0715677006037367,-74.26523217173862,78.40836757294609,0.9572562592718116,212,127,,,SE 38.5740
+rate-stress interaction,secondary,slope_nav_contribution_bp_per_bp_yield,outside rate stress,-2.020878570883541,-9.036471928968115,4.994714787201034,0.5696568795267651,156,98,,,SE 3.5451
+rate-stress interaction,secondary,slope_nav_contribution_bp_per_bp_yield,rate stress,-10.360623142840621,-14.981272027245103,-5.73997425843614,1.964430170361726e-05,56,29,,,SE 2.3349
+rate-stress interaction,secondary,slope_difference_nav_contribution_bp_per_bp_yield,all events,-8.33974457195708,-16.740277071682847,0.060787927768686245,0.0516554919888269,212,127,,,SE 4.2449
+rate-stress interaction,secondary,intercept_nav_contribution_bp,outside rate stress,34.47128901979343,-21.251977686412587,90.19455572599945,0.22315247292252016,212,127,,,SE 28.1577
+rate-stress interaction,secondary,rate_stress_indicator_nav_contribution_bp,all events,104.34003323439718,26.815673330944634,181.86439313784973,0.008743495021094854,212,127,,,SE 39.1741
+counts,secondary,events_kept,all events,212.0,,,,,,,,
+counts,secondary,events_removed_missing_outcome,all events,0.0,,,,,,,,
+counts,secondary,events_dropped_no_yield,all events,0.0,,,,,,,,
+counts,secondary,events_used,all events,212.0,,,,,,,,
+counts,secondary,rate_changes_spanning_multiple_weekdays,all events,10.0,,,,,,,,
