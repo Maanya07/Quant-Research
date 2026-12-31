@@ -1,9 +1,10 @@
-"""Builds the paper's four figures from the repo's committed files.
+"""Builds the paper's five figures from the repo's committed files.
 
 Reads data/clean/panel.csv, and price_share_robust.csv and event_outcomes.csv in
-data/clean/analysis/; writes only to paper/figures/. The event-path figure imports its path and
-interval functions from analysis.py. Figure numbers below follow the file names; the paper
-prints fig2, fig3, fig4 and fig1 as Figures 1 to 4. Run from anywhere: python3 paper/make_figures.py
+data/clean/analysis/ and v2/v2_b_rates_events.csv below it; writes only to paper/figures/. The
+event-path figure imports its path and interval functions from analysis.py, and the rate-test
+figure its regression from v2_b_rates.py. Figure numbers below follow the file names; the paper
+prints fig2, fig3, fig4, fig5 and fig1 as Figures 1 to 5. Run from anywhere: python3 paper/make_figures.py
 """
 
 import sys
@@ -13,15 +14,18 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 PAPER = Path(__file__).resolve().parent
 sys.path.insert(0, str(PAPER.parent))
 from analysis import add_returns, clustered_mean, cumulative_paths, price_share_population
+from v2_b_rates import fit_primary, predict_line
 
 PANEL = PAPER.parent / "data/clean/panel.csv"
 PRICE_SHARE = PAPER.parent / "data/clean/analysis/price_share_robust.csv"
 EVENTS = PAPER.parent / "data/clean/analysis/event_outcomes.csv"
+RATE_EVENTS = PAPER.parent / "data/clean/analysis/v2/v2_b_rates_events.csv"
 FIGURES = PAPER / "figures"
 
 plt.rcParams.update({"font.family": "serif",
@@ -145,9 +149,32 @@ def plot_event_paths():
     return table
 
 
+def plot_rate_test():
+    """Figure 5: NAV contribution against the event-day yield change, with the primary fitted line."""
+    events = pd.read_csv(RATE_EVENTS)
+    is_shock = events["conditions"] == "rate stress"
+    changes = np.linspace(events["rate_change_bp"].min(), events["rate_change_bp"].max(), 200)
+    line, low, high = predict_line(fit_primary(events), changes)
+    fig, ax = plt.subplots(figsize=(5.2, 3.0))
+    for is_shown, color, marker, label in ((~is_shock, "#8a8a8a", "o", "Other events"),
+                                           (is_shock, NAV, "^", "2022 rate shock")):
+        shown = events[is_shown]
+        ax.scatter(shown["rate_change_bp"], shown["nav_contribution_bp"], s=11, color=color, marker=marker, lw=0,
+                   alpha=0.8, label=f"{label} ({len(shown)})")
+    ax.fill_between(changes, low, high, color=PRICE, alpha=0.18, lw=0)
+    ax.plot(changes, line, color=PRICE, lw=1.5, label="Fitted line, all events")
+    ax.axhline(0, color="black", lw=0.6)
+    ax.set_xlabel("Event-day change in the 10-year Treasury yield (bp)")
+    ax.set_ylabel("NAV contribution over 5 trading days (bp)")
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    fig.tight_layout()
+    fig.savefig(FIGURES / "fig5_rate_test.pdf")
+
+
 if __name__ == "__main__":
     plot_gap_closing()
     print(plot_treasury_break().round(3).to_string())
     plot_contributions()
     print(plot_event_paths().round(1).to_string(index=False))
-    print(f"Wrote four figures to {FIGURES}")
+    plot_rate_test()
+    print(f"Wrote five figures to {FIGURES}")
