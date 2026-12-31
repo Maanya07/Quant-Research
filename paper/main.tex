@@ -14,6 +14,7 @@
 \usepackage{xcolor}
 \usepackage{float}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\urlstyle{same}
 \hypersetup{pdftitle={Price Recovery or NAV Adjustment? How Bond ETF Discounts Close},
   pdfauthor={Om Patel; Maanya Jagannathan},
   pdfsubject={Bond ETF discounts, NAV staleness, and price discovery},
@@ -23,7 +24,6 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{placeins}
 \setstretch{1.2}
-\setlength{\parskip}{0.35em}
 \setlist{itemsep=0.15em,topsep=0.3em}
 \bibliographystyle{apalike}
 \defcitealias{rappoport2020}{Rappoport and Tuzun (2020)}
@@ -487,7 +487,7 @@ Adjusted for fund mix & $-$1.43 & [$-$1.94, $-$0.91] & $<$0.001 & 212 (127) \\
 \end{threeparttable}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[!tb]
 \centering
 \includegraphics[width=0.78\textwidth]{figures/fig5_rate_test.pdf}
 \caption{Test B: five-day NAV contribution against the event-day change in the 10-year Treasury yield, all 212 events. The NAV contribution is $-R^N$, so a positive value means the NAV fell. The line is the primary regression with its pointwise 95\% band. The prediction was a positive slope.}\label{fig:rates}

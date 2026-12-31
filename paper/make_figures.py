@@ -31,7 +31,8 @@ FIGURES = PAPER / "figures"
 plt.rcParams.update({"font.family": "serif",
                      "font.serif": ["Nimbus Roman", "TeX Gyre Termes", "Times New Roman", "STIXGeneral", "DejaVu Serif"],
                      "font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
-                     "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6})
+                     "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+                     "pdf.fonttype": 42, "ps.fonttype": 42})
 PRICE, NAV = "#1f5fa8", "#d9772b"
 BREAK = pd.Timestamp("2021-01-11")
 
