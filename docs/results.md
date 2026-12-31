@@ -185,8 +185,9 @@ correlation. The two are identical for single-fund EM. Treasury is split at 2021
 - **Treasury after the break:**
   - price slopes are negative, so the price moves to close gaps: bP −0.93 at h = 1 (0.46 / 0.42);
   - gaps are tiny and every share is imprecise.
-- **Across ordinary days:** for IG, HY, muni and EM, gap changes come mainly from NAV (shares
-  well below 0.5). Only high yield is estimated precisely.
+- **Across ordinary days:** for IG, HY and EM, gap changes come mainly from NAV (shares well
+  below 0.5). Munis are the exception: their share is 0.14 at h = 1 but 0.88 at h = 5. Only high
+  yield is estimated precisely.
 - **Condition interactions:** munis are the only category whose share differs by condition. At
   h = 5:
   - credit stress 1.40 against calm 0.00, difference p < 0.001 (DK and NW);
